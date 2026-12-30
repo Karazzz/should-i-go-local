@@ -1,0 +1,52 @@
+.bench {
+  border-top: 1px solid #ffffff35;
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.bench .benchBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  color: #d9eae1;
+}
+.bench code,
+.bench pre,
+.bench .benchComparison {
+  background: #0002;
+  padding: 7px 10px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.bench .benchActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bench label,
+.bench input {
+  max-width: 100%;
+}
+.bench input {
+  display: block;
+}
+.bench button,
+.bench input::file-selector-button {
+  background: #d4f8e4;
+  color: #092f29;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin: 5px 6px 5px 0;
+  cursor: pointer;
+}
+.bench .benchRuns {
+  max-height: 32rem;
+  overflow: auto;
+}
+.bench .benchRuns > div {
+  padding: 6px 0;
+}

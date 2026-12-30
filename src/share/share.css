@@ -1,0 +1,141 @@
+dialog:has(.shareStudio) {
+  width: min(610px, 94vw);
+  padding: clamp(14px, 3vw, 25px);
+  color: #153b31;
+}
+.shareStudio {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.shareStudio img {
+  width: 100%;
+  border-radius: 12px;
+}
+.shareStudio textarea {
+  width: 100%;
+  font: 12px/1.5 monospace;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #bbd1c9;
+  border-radius: 9px;
+  color: #225b49;
+  background: #f4f8f6;
+  overflow-wrap: anywhere;
+}
+.shareStudio .inline {
+  gap: 6px;
+}
+.shareStudio button {
+  padding: 7px 10px;
+}
+.shareStudio summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 13px;
+}
+.shareStudio details .inline {
+  margin: 10px 0;
+}
+.shareStudio small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rigTools,
+.sharedNotice,
+.reportHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.rigTools {
+  justify-content: flex-start;
+}
+.detect .inline {
+  flex-wrap: wrap;
+}
+.detect button {
+  padding: 4px 10px;
+  color: #075c40;
+  background: #e6f6ee;
+}
+.detect [role="status"] {
+  max-width: min(500px, 75vw);
+  overflow-wrap: anywhere;
+}
+.detect [role="status"] small,
+.importInfo {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.rigTools a,
+.sharedNotice a {
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 650;
+  color: #105540;
+}
+.rigTools .repoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9px;
+  background: #182d28;
+  color: white;
+}
+.sharedNotice {
+  padding: 10px 14px;
+  background: #e2f6ed;
+  border: 1px solid #b1dbc5;
+  color: #155b45;
+  border-radius: 12px;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+.sharedNotice strong {
+  min-width: 0;
+}
+.reportHead > div {
+  flex: 1 1 310px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#shareReport {
+  background: #a2facf;
+  color: #092f29;
+  border-color: transparent;
+}
+#shareBuild:disabled {
+  cursor: not-allowed;
+  background: #e6e9e8;
+  border-color: #d8dddb;
+  color: #65716c;
+  transform: none;
+}
+#shareBuild,
+#shareReport {
+  box-shadow: none;
+}
+#performance summary,
+#models summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#performance .bench {
+  margin-bottom: 18px;
+}
+@media (max-width: 620px) {
+  .rigTools {
+    gap: 7px;
+  }
+  .rigTools button {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,74 @@
+name: Standalone local builds
+on:
+  workflow_dispatch:
+    inputs:
+      draft_tag:
+        description: "Optional existing tag checked out for a draft release, e.g. v0.1.0"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  binary:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:public
+        env:
+          VITE_REPO_URL: https://github.com/${{ github.repository }}
+          VITE_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+      - run: node tests/detect-smoke.mjs
+      # Node 26 has a built-in cross-platform SEA packager.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node cli/sea.mjs
+      - shell: bash
+        run: |
+          set -euo pipefail
+          exe="$(find cli/out -name 'should-i-go-local-*' ! -name '*.sha256' -type f)"
+          node tests/detect-smoke.mjs "$exe"
+          curl -fsSL "https://raw.githubusercontent.com/nodejs/node/$(node -v)/LICENSE" -o cli/out/NODE-LICENSE.txt
+          cp docs/cli.md cli/out/
+          mkdir -p cli/out/docs
+          cp dist/docs/*.md cli/out/docs/
+          for notice in LICENSE* NOTICE* THIRD_PARTY*; do
+            if [ -f "$notice" ]; then cp "$notice" cli/out/; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: should-i-go-local-${{ runner.os }}-${{ runner.arch }}
+          path: cli/out/
+          if-no-files-found: error
+  draft:
+    if: inputs.draft_tag != '' && github.ref_type == 'tag' && github.ref_name == inputs.draft_tag
+    needs: binary
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Bundle executables with notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for dir in artifacts/*; do
+            (cd "$dir" && chmod +x should-i-go-local-* && zip -r "../../$(basename "$dir").zip" ./*)
+          done
+          gh release create "$GITHUB_REF_NAME" ./*.zip --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes

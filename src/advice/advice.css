@@ -1,0 +1,119 @@
+.advice {
+  margin: 0 0 16px;
+  background: linear-gradient(120deg, #edf8f2, #f7faf7);
+  border: 1px solid #c8e2d4;
+  border-radius: 13px;
+  container-type: inline-size;
+  color: #194538;
+}
+.advice summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  list-style: none;
+  color: #075e45;
+}
+.advice summary::-webkit-details-marker {
+  display: none;
+}
+.advice summary::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(to top, #168060 45%, transparent 45%) left,
+    linear-gradient(to top, #168060 75%, transparent 75%) center,
+    linear-gradient(#168060, #168060) right;
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+}
+.advice summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 4px 3px auto;
+}
+.advice[open] summary::after {
+  transform: rotate(225deg);
+  margin-block: 3px 0;
+}
+.advice-body,
+.advice-results,
+.advice-fields {
+  display: grid;
+  gap: 8px;
+}
+.advice-body {
+  padding: 0 13px 13px;
+}
+.advice-modes,
+.advice-server {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.advice label,
+.advice small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #446456;
+}
+.advice-modes button,
+.advice select {
+  padding: 5px 9px;
+  min-height: 34px;
+}
+.advice-modes button[aria-pressed="true"] {
+  color: white;
+  background: #09654d;
+  border-color: transparent;
+}
+.advice-fields {
+  grid-template-columns: minmax(160px, 2fr) repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.advice-fields select {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  color: #194538;
+  text-overflow: ellipsis;
+}
+.advice-server input {
+  accent-color: #09654d;
+  margin: 0;
+}
+.advice-results button {
+  text-align: left;
+  justify-content: space-between;
+  min-width: 0;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.advice-results button > span:last-child {
+  flex: none;
+  color: #08664b;
+  font-weight: 650;
+}
+.advice-results span span,
+.advice-results small {
+  display: block;
+}
+@container (width < 600px) {
+  .advice-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .advice-fields label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@container (width < 390px) {
+  .advice-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

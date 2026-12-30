@@ -1,0 +1,15 @@
+.superpowers/
+node_modules/
+dist/
+playwright-report/
+test-results/
+.env*
+*.log
+public/hardware/
+docs/demo.gif
+docs/long-dog.png
+lib/
+*.tgz
+release/
+cli/out/
+*bench.json

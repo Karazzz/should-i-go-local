@@ -1,0 +1,49 @@
+.hub-import,
+.hub-launch {
+  margin: 12px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.hub-import small,
+.hub-import form,
+.hub-import [role="status"]:not(:empty),
+.hub-launch > div {
+  display: block;
+  margin-top: 8px;
+}
+.hub-import form,
+.hub-launch .hub-command {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hub-import input,
+.hub-command code {
+  min-width: 0;
+  flex: 1 1 210px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.hub-import input {
+  border: 1px solid #afc5b9;
+}
+.hub-import button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.hub-launch {
+  color: #d9eae1;
+}
+.hub-launch summary {
+  color: #b6facb;
+}
+.hub-command code {
+  background: #061f1c;
+  color: white;
+  user-select: all;
+}
+.hub-command button {
+  color: #09523f;
+  background: #e4f5ec;
+}

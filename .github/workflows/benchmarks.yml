@@ -1,0 +1,33 @@
+name: Validate community benchmarks
+on:
+  pull_request:
+    paths:
+      - "benchmarks/**"
+      - "src/bench/**"
+      - "src/data/**"
+      - "src/setup/**"
+      - "cli-bench/**"
+      - "tests/bench*"
+      - ".github/workflows/benchmarks.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Only the public database belongs in benchmarks
+        run: |
+          test -f benchmarks/community.json
+          test ! -L benchmarks/community.json
+          test -z "$(find benchmarks -mindepth 1 ! -path benchmarks/community.json -print -quit)"
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/vitest/vitest.mjs run tests/bench.test.ts tests/bench-cli.test.mjs

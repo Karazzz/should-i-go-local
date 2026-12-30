@@ -1,0 +1,54 @@
+{
+  "name": "should-i-go-local",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Check your local AI hardware, compare models and share reproducible builds.",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "should-i-go-local": "lib/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/library.d.ts",
+      "import": "./lib/index.mjs"
+    }
+  },
+  "files": [
+    "lib",
+    "docs/*.md",
+    "docs/share-demo.gif",
+    "THIRD_PARTY.md"
+  ],
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run tools",
+    "build:public": "tsc --noEmit && vite build --mode public && npm run tools && node scripts/check-release.mjs",
+    "tools": "node cli/build.mjs && tsc -p tsconfig.library.json && node scripts/reports.mjs",
+    "start": "node lib/cli.mjs",
+    "binary": "node cli/sea.mjs",
+    "models:scan": "node scripts/scan.mjs",
+    "prepack": "npm run build:public",
+    "preview": "vite preview",
+    "test": "vitest run tests/",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.2",
+    "gpt-tokenizer": "^4.1.2",
+    "papaparse": "^5.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@playwright/test": "^1.56.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}
