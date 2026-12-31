@@ -7,7 +7,7 @@
 <details name="language">
 <summary><strong>简体中文</strong></summary>
 
-**我的电脑能跑哪些模型？想跑更大的模型，要换什么显卡？** 来这里看看你该不该本地部署！无需登录、密钥或下载模型。
+**A➗改变了游戏规则，或许是时候拥有自己的算力了。** 你的电脑现在能跑哪些模型？想跑更大的模型，要换什么显卡？用Should I Go Local一站式搞定！
 
 ![添加 RTX 4090，选择 Qwen3 8B，查看速度与上下文估算，保存 PNG 或复制 HTML 配置卡](docs/share-demo.zh-CN.gif)
 
@@ -62,7 +62,8 @@ npm run dev
 <details name="language" open>
 <summary><strong>English</strong></summary>
 
-**Which models can my computer run? What GPU would I need for a bigger model?** Find out if you should go local! No sign-in, API key or model download required.
+**Anthropic changed the rules.
+Maybe it's time to own your compute.** What models can you run? How to upgrade your build? Find out with should-i-go-local!
 
 ![Add an RTX 4090, select Qwen3 8B, check speed and context estimates, then save a PNG or copy an HTML card](docs/share-demo.gif)
 
