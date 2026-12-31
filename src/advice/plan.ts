@@ -20,6 +20,7 @@ export function gpuPool(parts: Part[], servers: boolean) {
     (p) =>
       p.type === "GPU" &&
       p.segment !== "Industrial" &&
+      p.segment !== "Laptop" &&
       (servers || (p.segment !== "Server" && !server.test(p.name))),
   );
 }
@@ -37,11 +38,11 @@ export function planGpus(
 
   function consider(gpus: Part[], added: number, removed: number) {
     const installed = [...cpus, ...gpus];
-    // Keep a viable CPU/offload setup. New cards must run the workload on GPU.
+    // Try every existing placement before suggesting a GPU purchase.
     const placements =
       added || removed
         ? (["single", "split"] as const)
-        : ([undefined, "single", "split"] as const);
+        : (["single", "split", "cpu", "offload", "expert"] as const);
     for (const deployment of placements) {
       const x = estimate(installed, model, { users, deployment });
       if (!qualifies(installed, x, limits)) continue;

@@ -35,11 +35,21 @@ const tasks: [
   ["Multi-document research", "多文档综合分析", 25, 64, 4, 3],
 ];
 
-function Options({ title, items }: { title: string; items: Option[] }) {
+function Options({
+  title,
+  items,
+  help,
+}: {
+  title: string;
+  items: Option[];
+  help?: string;
+}) {
   const { t } = useLocale();
   return (
     <div className="optionRow">
-      <b>{title}</b>
+      <b>
+        {title} {help && <Help text={help} />}
+      </b>
       <ul aria-label={title}>
         {items.map(({ name, recommended, detail, url }) => {
           const status = recommended
@@ -226,7 +236,14 @@ export function Recommendations({
         <span>– {t("Not recommended", "暂不推荐")}</span>
         <span>{t("Hover or tap for details", "悬停或点按查看依据")}</span>
       </div>
-      <Options title={t("Software", "推理软件")} items={software} />
+      <Options
+        title={t("Software Recommended", "推荐软件")}
+        help={t(
+          "Downloading a model alone isn’t enough. You need compatible software to load the model and give you a chat interface.",
+          "仅仅下载模型还不能使用它。你需要安装配套的软件来加载模型，并提供聊天界面。",
+        )}
+        items={software}
+      />
       <Options title={t("Use cases", "使用场景")} items={scenarios} />
     </div>
   );

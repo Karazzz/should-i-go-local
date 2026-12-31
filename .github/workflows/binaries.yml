@@ -28,7 +28,6 @@ jobs:
       - run: npm run build:public
         env:
           VITE_REPO_URL: https://github.com/${{ github.repository }}
-          VITE_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
       - run: node tests/detect-smoke.mjs
       # Node 26 has a built-in cross-platform SEA packager.
       - uses: actions/setup-node@v4

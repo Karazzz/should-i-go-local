@@ -12,7 +12,7 @@ llama-bench -m "/models/Qwen3-4B-Q4_K_M.gguf" -p 512 -n 128 -d 4096 -ngl 999 -r 
 
 The first two commands request full GPU placement and three repetitions. Use `--cpu` for CPU only (`-ngl 0 -dev none` instead of `-ngl 999` for direct llama-bench), `--threads N` (1–1024) or `--repetitions N` (1–20). The runner accepts a single local `.gguf` path without commas and stops after 30 minutes. Ensure sufficient memory for the model and context. Save stdout as UTF-8 JSON; in Windows PowerShell 5 use `| Set-Content -Encoding utf8 bench.json` instead of `> bench.json`.
 
-**Keep the raw file private.** It may contain full paths, CPU/GPU names, build information and timestamps. In the report, expand **Benchmarks** and import the JSON array (≤1 MB, ≤256 rows). The browser keeps only parsed results in memory; clear them with **Clear** or reload. Each row shows its own measured tokens/s. `pp` measures prompt processing, `tg` generation and `pg` a combined test. Tokenization and sampling are excluded.
+**Keep the raw file private.** It may contain full paths, CPU/GPU names, build information and timestamps. Read the JSON locally. `pp` measures prompt processing, `tg` generation and `pg` a combined test. Tokenization and sampling are excluded.
 
 ### Comparing results
 
@@ -25,9 +25,9 @@ Only generation of 128 tokens at a prefilled depth of 4096 with FP16 KV cache an
 
 ### Contribute through a GitHub pull request
 
-1. For a matching run, choose **Preview contribution**. Check the model, quantization, active devices, build, backend, threads, token counts and rate against your run. Only contribute your own real measurements. If anything differs, stop.
-2. **Download sanitized JSON** saves only the preview. The app makes no submission. Check the public fields again; even a hardware configuration may identify you.
-3. On GitHub, fork this repository, create a branch and append the downloaded object to the array in [`benchmarks/community.json`](../benchmarks/community.json). Keep existing objects. Do not attach the raw file, logs or screenshots. Open **Pull requests → New pull request → compare across forks**. GitHub publicly attributes the contribution to your account.
+1. In a local checkout, `parseBench` in `src/bench/results.ts` reads the JSON. `contribution(run, estimate, parts)` returns a sanitized record for a matching run. If it returns `null`, keep the run private.
+2. Check the model, quantization, active devices, build, backend, threads, token counts and rate against your own run. Even a hardware configuration may identify you.
+3. On GitHub, fork this repository, create a branch and append the sanitized object to the array in [`benchmarks/community.json`](../benchmarks/community.json). Keep existing objects. Do not attach the raw file, logs or screenshots. Open **Pull requests → New pull request → compare across forks**. GitHub publicly attributes the contribution to your account.
 4. The benchmark workflow checks the schema, catalog values and duplicates. Maintainers review provenance in the PR. Validation cannot establish that a run occurred. The database starts empty and receives only reviewed submissions.
 
 ## 简体中文
@@ -36,7 +36,7 @@ Only generation of 128 tokens at a prefilled depth of 4096 with FP16 KV cache an
 
 前两条命令默认请求全 GPU 部署、重复 3 次。纯 CPU 请加 `--cpu`（直接使用 llama-bench 时，将 `-ngl 999` 替换为 `-ngl 0 -dev none`）。可指定 `--threads N`（1–1024）和 `--repetitions N`（1–20）。工具仅接受一个不含逗号的本地 `.gguf` 路径，超时为 30 分钟。请预留足够内存。输出需为 UTF-8 JSON；Windows PowerShell 5 请用 `| Set-Content -Encoding utf8 bench.json` 替代 `> bench.json`。
 
-**请勿公开原始文件。** 其中可能含完整路径、硬件名称、构建信息和时间戳。在报告中展开「实测对比」，导入 JSON 数组（最多 1 MB、256 条）。浏览器仅在内存中保留解析结果，点击「清除」或刷新即可移除。每条记录单独显示实测速度。`pp` 表示提示词处理，`tg` 表示生成，`pg` 表示混合测试；耗时不含分词和采样。
+**请勿公开原始文件。** 其中可能含完整路径、硬件名称、构建信息和时间戳。请在本机查看 JSON。`pp` 表示提示词处理，`tg` 表示生成，`pg` 表示混合测试；耗时不含分词和采样。
 
 ### 对比条件
 
@@ -49,7 +49,7 @@ Only generation of 128 tokens at a prefilled depth of 4096 with FP16 KV cache an
 
 ### 通过 GitHub 拉取请求贡献
 
-1. 对匹配记录点击「预览贡献数据」。核对模型、量化、实际使用的设备、构建号、后端、线程、Token 数和速度。仅贡献自己的真实测量，有疑问请停止。
-2. 「下载脱敏 JSON」仅保存预览内容，应用不会自动提交。请再次确认公开字段，硬件组合也可能暴露身份。
-3. 在 GitHub 派生此仓库，新建分支，将下载的对象追加至 [`benchmarks/community.json`](../benchmarks/community.json) 数组，保留原有记录。请勿附上原始文件、日志或截图。选择 **Pull requests → New pull request → compare across forks** 发起拉取请求。GitHub 会公开显示贡献账号。
+1. 在本地源码目录中，使用 `src/bench/results.ts` 的 `parseBench` 解析 JSON。`contribution(run, estimate, parts)` 会返回匹配的脱敏记录；若返回 `null`，请勿提交。
+2. 请按自己的真实测量核对模型、量化、实际使用的设备、构建号、后端、线程、Token 数和速度。仅硬件组合也可能具备辨识度。
+3. 在 GitHub 派生此仓库，新建分支，将脱敏对象追加至 [`benchmarks/community.json`](../benchmarks/community.json) 数组，保留原有记录。请勿附上原始文件、日志或截图。选择 **Pull requests → New pull request → compare across forks** 发起拉取请求。GitHub 会公开显示贡献账号。
 4. 自动检查会验证结构、目录数据及重复项。维护者通过拉取请求审核来源，程序无法证明测试确实发生。数据库初始为空，仅收录审核通过的贡献。

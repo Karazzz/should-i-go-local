@@ -1,5 +1,37 @@
 import { expect, test } from "vitest";
 import cards from "../src/data/graphics.json";
+import { category, hardware } from "../src/setup/capacity";
+
+test("Max-Q and desktop RTX 2060 cards keep separate power and bandwidth", () => {
+  for (const [name, segment, watts, bandwidth] of [
+    ["RTX 2060 Max-Q 6GB", "Laptop", 65, 264],
+    ["RTX 2060 6GB", "Desktop", 160, 336],
+  ] as const) {
+    const gpu = hardware.find((p) => p.name === name);
+    expect(gpu).toMatchObject({ type: "GPU", vram: 6, watts, bandwidth });
+    expect(category(gpu!)).toBe(segment);
+  }
+});
+
+test("laptop GPU variants expose only their own dedicated memory", () => {
+  const laptops = hardware.filter(
+    (p) => p.type === "GPU" && category(p) === "Laptop",
+  );
+  for (const [name, vram] of [
+    ["RTX 3050 Laptop GPU 4GB", 4],
+    ["RTX 3050 Laptop GPU 6GB", 6],
+    ["RTX 3060 Laptop GPU", 6],
+    ["RTX 3080 Laptop GPU 8GB", 8],
+    ["RTX 3080 Laptop GPU 16GB", 16],
+    ["RTX 4060 Laptop GPU", 8],
+    ["RTX 4090 Laptop GPU", 16],
+    ["RTX 5090 Laptop GPU", 24],
+  ] as const) {
+    expect(laptops.find((p) => p.name === name)?.vram, name).toBe(vram);
+  }
+  for (const gpu of laptops) expect(gpu.ram, gpu.name).toBeUndefined();
+});
+
 test("MI250 modules retain aggregate specs and distinct dense peaks", () => {
   for (const [name, dense] of [
     ["Instinct MI250", "INT4 · 362.1 TOPS"],

@@ -15,6 +15,7 @@ const src = html.match(/<script\b[^>]*\bsrc="([^"]+\.js)"/)?.[1];
 const path = new URL(src, "http://localhost/").pathname;
 if (!path.includes("/assets/")) throw new Error("Build the Vite site first.");
 const site = { "/": html.replace("<html ", "<html data-bundled ") };
+site["/reports/"] = site["/"].replaceAll("./assets/", "../assets/");
 const dir = path.slice(0, path.lastIndexOf("/") + 1);
 for (const file of readdirSync("dist/assets", { withFileTypes: true })) {
   if (file.isFile() && /\.(?:js|css)$/.test(file.name))

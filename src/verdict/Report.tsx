@@ -247,8 +247,8 @@ export function Report({
           }
         />
       </div>
-      {children}
       <Recommendations parts={parts} estimate={x} />
+      {children}
     </section>
   );
 }

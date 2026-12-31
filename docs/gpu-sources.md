@@ -1,6 +1,17 @@
 # GPU catalog sources
 
-[`graphics.json`](../src/data/graphics.json) contains 246 desktop, workstation, embedded and accelerator models and variants (156 NVIDIA, 75 AMD, 15 Intel). Updated 2026-12-30. The first entries are a curated selection for local inference. Each `source` links to a principal reference; the following sources cover additional fields.
+[`graphics.json`](../src/data/graphics.json) contains 268 desktop, laptop, workstation, embedded and accelerator models and variants (178 NVIDIA, 75 AMD, 15 Intel). Updated 2026-12-31. The first entries are a curated selection for local inference. Each `source` links to a principal reference; the following sources cover additional fields.
+
+## Laptop GPUs
+
+The 22 `Laptop` rows describe discrete GPUs. `vram` counts dedicated memory only. For the RTX 3050, 3080 and 5070 Laptop GPUs, select the capacity reported by the machine. The model number alone cannot distinguish these variants or their desktop counterparts. Intel and AMD integrated graphics do not add a second memory pool.
+
+- **RTX 2060 Max-Q 6GB:** [Notebookcheck's specifications](https://www.notebookcheck.net/NVIDIA-GeForce-RTX-2060-Max-Q-Graphics-Card.386286.0.html) and [Zephyrus G14 comparison](https://www.notebookcheck.net/Rare-GeForce-RTX-2060-Max-Q-launches-amidst-the-storm-of-AMD-Renoir-announcements.459509.0.html) give approximately 65 W and 6 GB GDDR6. At 11 Gb/s per pin on a 192-bit bus, peak bandwidth is 11 × 192 ÷ 8 = 264 GB/s. The desktop 6 GB card is rated at 160 W and 336 GB/s. A generic 2060 name and 6 GB alone cannot establish Max-Q.
+- **RTX 30:** [NVIDIA's comparison](https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/) gives memory sizes and power ranges. [ComputerBase's laptop table](https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-4090-4080-laptop-gpu-gaming-notebooks-test.83196/) gives GDDR6 rates and widths: 12 Gb/s × 128 bits for the 3050 4 GB and 3050 Ti; 14 Gb/s × 192 bits for the 3060; 14 Gb/s × 256 bits for the 3070, 3070 Ti and 3080; 16 Gb/s × 256 bits for the 3080 Ti. Divide by eight for GB/s. The [3050 6 GB laptop reference](https://www.eatyourbytes.com/list-of-gpus-by-memory-bandwidth/) gives 144 GB/s.
+- **RTX 40:** [NVIDIA's laptop table](https://www.nvidia.com/en-us/geforce/laptops/compare/) supplies capacity, bus width and power. Use [Notebookcheck's 16 Gb/s](https://www.notebookcheck.net/Mobile-Graphics-Cards-Benchmark-List.844.0.html) for the 4050/4060/4070 (96/128/128 bits) and the 18 Gb/s configurations in the ComputerBase review above for the 4080/4090 (192/256 bits).
+- **RTX 50:** [NVIDIA's specifications](https://www.nvidia.com/en-us/geforce/laptops/50-series/) give capacity and bandwidth directly. The [comparison table](https://www.nvidia.com/en-us/geforce/laptops/compare/) supplies power ranges. Both 5070 capacities have 384 GB/s; the 5070 Ti has 672 GB/s.
+
+For RTX 30–50, `watts` uses the upper end of NVIDIA's GPU Subsystem Power range, with no additional Dynamic Boost allowance. Cooling, power profiles and OEM memory clocks vary. For example, [some RTX 3060 laptops](https://videocardz.com/newz/there-are-28-variants-of-geforce-rtx-30-laptop-gpus) use 12 Gb/s memory (288 GB/s) at 60–70 W. Check the specific laptop before relying on speed or power estimates. Unverified host links and dense peaks are omitted. Laptop parts use the builder's illustrations.
 
 ## Instinct modules and additional desktop cards
 

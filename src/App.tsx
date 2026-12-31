@@ -19,35 +19,14 @@ import {
 import { Report } from "./verdict/Report";
 import { Share, github } from "./share/ShareStudio";
 import { readBuild, validRepo } from "./share/share";
-import { Bench } from "./bench/Bench";
 import { Hub, Launch } from "./hub/Hub";
-import { Detect } from "./detect/Detect";
-import { Advice } from "./advice/Advice";
+import { detectRig, readDetection } from "./detect/match";
+import { QuickReference } from "./QuickReference";
+import { brand, publisher, providers } from "./providers";
 import type { HubModel } from "./hub/import";
 import "./style.css";
 import "./app.css";
 
-const brands: Record<string, string> = {
-  "meta-llama": "Meta",
-  google: "Google",
-  "deepseek-ai": "DeepSeek",
-  "zai-org": "Z.ai",
-  mistralai: "Mistral AI",
-  openai: "OpenAI",
-  microsoft: "Microsoft",
-  MiniMaxAI: "MiniMax",
-  moonshotai: "Moonshot AI",
-  XiaomiMiMo: "Xiaomi MiMo",
-  tencent: "Tencent",
-  baidu: "Baidu",
-  "01-ai": "01.AI",
-  internlm: "InternLM",
-};
-const publisher = (repo: string) => repo.split("/")[0];
-const brand = (id: string) => brands[id] ?? id;
-const providers = [...new Set(models.map((m) => publisher(m.repo)))].sort(
-  (a, b) => brand(a).localeCompare(brand(b), "en"),
-);
 const sortFields: Record<
   string,
   {
@@ -78,32 +57,50 @@ const sortFields: Record<
 };
 
 export function App() {
-  const [zh, switchLanguage] = useState(false),
+  const [zh, switchLanguage] = useState(
+      () => new URLSearchParams(location.search).get("lang") === "zh",
+    ),
     [version, reset] = useState(0);
   const lang = locale(zh),
     { t } = lang;
-  const title = t("Should I Go Local?", "我该在本地跑 AI 吗？");
+  const title = t("Should I Go Local?", "我该本地部署吗？");
+  const reference = location.pathname.match(
+    /\/reports\/(?:([\w.-]+\/[\w.-]+)\/)?(?:index\.html)?$/,
+  );
+  function toggle() {
+    const url = new URL(location.href);
+    if (zh) url.searchParams.delete("lang");
+    else url.searchParams.set("lang", "zh");
+    history.replaceState(history.state, "", url);
+    switchLanguage(!zh);
+  }
   useEffect(() => {
     const restore = () => reset((v) => v + 1);
     window.addEventListener("hashchange", restore);
     return () => window.removeEventListener("hashchange", restore);
   }, []);
   useEffect(() => {
-    document.title = title;
+    document.title = reference
+      ? `${t("Quick reference", "快捷查阅")} · ${title}`
+      : title;
     document.documentElement.lang = zh ? "zh-CN" : "en";
   }, [zh, title]);
   return (
     <Language.Provider value={lang}>
       <main>
-        <Calculator
-          key={version}
-          title={title}
-          toggle={() => switchLanguage(!zh)}
-          reset={() => {
-            history.replaceState(null, "", location.pathname);
-            reset((v) => v + 1);
-          }}
-        />
+        {reference ? (
+          <QuickReference repo={reference[1]} toggle={toggle} />
+        ) : (
+          <Calculator
+            key={version}
+            title={title}
+            toggle={toggle}
+            reset={() => {
+              history.replaceState(null, "", location.pathname);
+              reset((v) => v + 1);
+            }}
+          />
+        )}
       </main>
     </Language.Provider>
   );
@@ -128,16 +125,27 @@ function Calculator({
     );
     return {
       shared,
+      local: readDetection(location.hash, location.hostname),
       model,
       repo,
       error:
         (!shared && location.hash.startsWith("#build=")) || !!(id && !repo),
     };
   });
+  useEffect(() => {
+    if (start.local)
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+  }, [start.local]);
   const [forked, fork] = useState(false);
   const [sharing, share] = useState(false);
   const [rig, setRig] = useState<Rig>(
-    () => start.shared?.rig ?? Array(4).fill(null),
+    () =>
+      start.shared?.rig ??
+      (start.local ? detectRig(start.local) : Array(4).fill(null)),
   );
   const [users, setUsers] = useState<Users>(start.shared?.users ?? 1);
   const [mode, setMode] = useState<Deployment | undefined>(
@@ -156,16 +164,19 @@ function Calculator({
   const [rates, editRate] = useState({ USD: "", CNY: "" });
   const [open, show] = useState(!!(start.shared && start.model));
   const parts = rig.filter((p): p is Part => !!p);
+  const missingRam =
+    parts.length > 0 && parts.every((p) => p.type === "CPU" && !p.ram);
   const choices = catalog
     .filter((m) => !filters.length || filters.includes(publisher(m.repo)))
-    .map((m) => estimate(parts, m))
+    .map((m) => estimate(missingRam ? [] : parts, m))
     .sort((a, b) => {
       const order = sortFields[sortBy].compare(a, b);
       return (descending ? -order : order) || sortFields.release.compare(b, a);
     });
   const pick = choices.find((c) => c.model.name === selected);
-  const result =
-    pick && parts.length
+  const result = missingRam
+    ? undefined
+    : pick && parts.length
       ? estimate(parts, pick.model, {
           deployment: mode && pick.available[mode] ? mode : pick.deployment,
           users,
@@ -174,22 +185,6 @@ function Calculator({
   useEffect(() => {
     if (mode && pick && !pick.available[mode]) setMode(undefined);
   }, [mode, pick]);
-  function selectModel(m: Model, x: Estimate) {
-    setFilters([]);
-    choose(m.name);
-    setMode(x.deployment);
-    setUsers(x.users);
-    show(false);
-    requestAnimationFrame(() =>
-      document.getElementById("reveal")?.scrollIntoView({ block: "center" }),
-    );
-  }
-  function apply(next: Rig) {
-    setRig(next);
-    setMode(undefined);
-    setUsers(1);
-    show(false);
-  }
   function clearSelection() {
     choose(null);
     setMode(undefined);
@@ -209,7 +204,9 @@ function Calculator({
   const rate = rates[currency];
   const hardware = upfront(parts, currency);
   const labels = {
-    unknown: t("Choose hardware", "请选择硬件"),
+    unknown: missingRam
+      ? t("Enter installed RAM", "请填写内存容量")
+      : t("Choose hardware", "请选择硬件"),
     single: t("Single GPU", "单卡可容纳"),
     split: t("Requires splitting", "需跨卡切分"),
     insufficient: t("Not enough memory", "容量不足"),
@@ -320,6 +317,14 @@ function Calculator({
           <button id="reset" onClick={reset}>
             {t("Reset", "重置")}
           </button>
+          <a
+            className="quickLink"
+            href={`./reports/${zh ? "?lang=zh" : ""}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("Quick reference", "快捷查阅")} ↗
+          </a>
           <button
             className="primary"
             id="shareBuild"
@@ -372,13 +377,9 @@ function Calculator({
         )}
         <Builder
           {...{ rig, settings }}
+          local={start.local}
           tools={
             <div className="rigTools">
-              <Detect onApply={apply} />
-              {import.meta.env.PROD &&
-                !document.documentElement.hasAttribute("data-bundled") && (
-                  <a href="./reports/">{t("GPU reports", "显卡报告")} ↗</a>
-                )}
               {github && (
                 <a
                   className="repoLink"
@@ -393,13 +394,7 @@ function Calculator({
           }
           setRig={(next) => {
             setRig(next);
-            const installed = next.filter((p): p is Part => !!p);
-            // Deep links and imports can target a model before a rig exists.
-            // Keep that target while the reader adds cards one at a time.
-            if (
-              !installed.length ||
-              (pick && estimate(installed, pick.model).fit === "insufficient")
-            ) {
+            if (!next.some(Boolean)) {
               if (
                 pick &&
                 (pick.model === start.model || extra.includes(pick.model))
@@ -416,16 +411,6 @@ function Calculator({
               title={t("Local model you want to run", "你想运行的本地模型")}
             />
           </div>
-          <Advice
-            catalog={catalog}
-            parts={parts}
-            target={pick?.model}
-            onPick={selectModel}
-            onApply={(next, m, x) => {
-              setRig(next);
-              selectModel(m, x);
-            }}
-          />
           <div
             id="providers"
             role="group"
@@ -505,7 +490,7 @@ function Calculator({
             {choices.map((c) => (
               <button
                 key={c.model.name}
-                disabled={c.fit === "unknown" || c.fit === "insufficient"}
+                disabled={c.fit === "unknown"}
                 aria-pressed={pick === c}
                 onClick={() => choose(c.model.name)}
               >
@@ -518,7 +503,9 @@ function Calculator({
                   </small>
                   <small
                     className={
-                      ["split", "offload"].includes(c.fit) ? "warning" : ""
+                      ["split", "offload", "insufficient"].includes(c.fit)
+                        ? "warning"
+                        : ""
                     }
                   >
                     Q{c.quant} / 4K ≈ {c.required} GB · {labels[c.fit]}
@@ -579,7 +566,7 @@ function Calculator({
         </section>
         <button
           id="reveal"
-          disabled={!parts.length || !pick || pick.fit === "insufficient"}
+          disabled={!parts.length || !result}
           aria-expanded={open}
           onClick={reveal}
         >
@@ -600,7 +587,7 @@ function Calculator({
             </g>
             <use href="#curves" transform="translate(1120 112) rotate(180)" />
           </svg>
-          {t("Should I Go Local?", "我该在本地跑 AI 吗？")}
+          {title}
           <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 3v17M4 12l8 8 8-8"
@@ -621,7 +608,6 @@ function Calculator({
             share={() => share(true)}
           >
             <Launch estimate={result} parts={parts} />
-            <Bench estimate={result} parts={parts} />
           </Report>
         )}
       </div>

@@ -1,5 +1,5 @@
 dialog:has(.shareStudio) {
-  width: min(610px, 94vw);
+  width: min(740px, 94vw);
   padding: clamp(14px, 3vw, 25px);
   color: #153b31;
 }
@@ -25,19 +25,12 @@ dialog:has(.shareStudio) {
   overflow-wrap: anywhere;
 }
 .shareStudio .inline {
-  gap: 6px;
+  gap: 10px;
 }
 .shareStudio button {
-  padding: 7px 10px;
-}
-.shareStudio summary {
-  cursor: pointer;
-  color: var(--green);
-  font-weight: 600;
-  font-size: 13px;
-}
-.shareStudio details .inline {
-  margin: 10px 0;
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 8px 10px;
 }
 .shareStudio small {
   display: block;
@@ -56,19 +49,6 @@ dialog:has(.shareStudio) {
 .rigTools {
   justify-content: flex-start;
 }
-.detect .inline {
-  flex-wrap: wrap;
-}
-.detect button {
-  padding: 4px 10px;
-  color: #075c40;
-  background: #e6f6ee;
-}
-.detect [role="status"] {
-  max-width: min(500px, 75vw);
-  overflow-wrap: anywhere;
-}
-.detect [role="status"] small,
 .importInfo {
   display: block;
   overflow-wrap: anywhere;
@@ -123,19 +103,8 @@ dialog:has(.shareStudio) {
 #shareReport {
   box-shadow: none;
 }
-#performance summary,
-#models summary {
-  cursor: pointer;
-  font-weight: 650;
-}
-#performance .bench {
-  margin-bottom: 18px;
-}
 @media (max-width: 620px) {
   .rigTools {
     gap: 7px;
-  }
-  .rigTools button {
-    font-size: 12px;
   }
 }

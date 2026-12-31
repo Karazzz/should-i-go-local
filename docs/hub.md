@@ -11,7 +11,7 @@ The importer supports dense causal text models with a standard attention layout 
 
 ## Commands
 
-Open **Run locally** in the report. Copying a command does not execute it. Review the source, license and support in your installed runtime before running. `-hf` and `ollama run` may download weights. Replace a template such as `./model-Q3.gguf` with a trusted local file of the matching quantization.
+**Run it now** follows **Use cases**. For compatible single-user desktop setups, install LM Studio, find a compatible GGUF in Discover and select it in Chat. Terminal commands appear below. Copying a command does not execute it. Review the source, license and support in your installed runtime before running. `-hf` and `ollama run` may download weights. Replace a template such as `./model-Q3.gguf` with a trusted local file of the matching quantization.
 
 [llama.cpp options](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md) use 4K tokens per user to match the estimator. Multiple users start `llama-server` on loopback with one slot per user. CPU threads use known physical cores. Verify the GPU order with `llama-cli --list-devices`; the split follows rig order, reserving 1 GB per device. Full GPU placement includes the output layer. Partial and expert offload assume roughly equal layer sizes. Adjust placement after checking actual memory use. Unknown hardware, insufficient capacity and diffusion models have no suggested command.
 
@@ -27,7 +27,7 @@ For the original Qwen3 dense series, the checked Q4_K_M sources are [4B](https:/
 
 优先取当前仓库 Q4_K_M 等常用 Q4 文件的实际大小，分片需齐全，按十进制 GB 统计。没有合适文件时按参数量 × 0.625 字节估算，并标注“Q4 估算”。估算无法保证有对应量化文件。运行时还需要缓存和额外内存。
 
-在报告中展开**在本地运行**。复制命令不会执行或安装软件。先核验来源、许可证和运行环境；`-hf` 和 `ollama run` 可能下载权重。模板中的 `./model-Q3.gguf` 等路径需换成量化等级匹配的可信本地文件。llama.cpp 按每人 4K 词元配置，多人模式在本机回环地址启动服务；线程数取已知物理核心数。用 `llama-cli --list-devices` 核对设备顺序。多卡按装机顺序分配，每个设备预留 1 GB。层分配与专家卸载为近似值，需实测调整。上文列出了已核对的 Qwen3 文件和 Ollama 标签；Ollama 自行管理上下文与设备。
+**立即运行**位于**使用场景**下方。兼容的单人桌面配置可安装 LM Studio，在 Discover 下载兼容的 GGUF 文件后，在 Chat 中选择模型。终端命令直接显示在下方。复制命令不会执行或安装软件。先核验来源、许可证和运行环境；`-hf` 和 `ollama run` 可能下载权重。模板中的 `./model-Q3.gguf` 等路径需换成量化等级匹配的可信本地文件。llama.cpp 按每人 4K 词元配置，多人模式在本机回环地址启动服务；线程数取已知物理核心数。多卡按装机顺序分配，每个设备预留 1 GB。上文列出了已核对的 Qwen3 文件和 Ollama 标签；Ollama 自行管理上下文与设备。
 
 ## Node 24 / 自动化接口
 

@@ -8,17 +8,20 @@ import {
 } from "react";
 import { Case, LongDog } from "../Art";
 import { Step, useLocale, Help } from "../ui";
-import { hardware, partPrice, type Part, type Rig } from "./capacity";
+import {
+  category,
+  hardware,
+  partColor as color,
+  partPrice,
+  type Part,
+  type Rig,
+} from "./capacity";
 import { PartForm, Specifications } from "./Specifications";
+import { Detect } from "../detect/Detect";
+import type { Detection } from "../detect/match";
 
-const color = (p: Part) =>
-  (
-    ({ AMD: "#9f3b34", NVIDIA: "#427729", Intel: "#156294" }) as Record<
-      string,
-      string
-    >
-  )[p.brand] ?? "#574182";
 const norm = (s: string) => s.toLowerCase().replace(/[\s-]/g, "");
+const slotType = (i: number) => (i < 2 ? "CPU" : "GPU");
 const slot = (i: number) => (i < 2 ? `CPU ${i + 1}` : `GPU ${i - 1}`);
 function abbreviation(p: Part) {
   const name = p.name.replace(/^(Intel |AMD )/, "");
@@ -40,25 +43,6 @@ function abbreviation(p: Part) {
     .replace("Embedded", "Emb.")
     .replace("Instinct ", "");
   return short.length > 16 ? short.slice(0, 15) + "…" : short;
-}
-function category(p: Part) {
-  if (p.segment) return p.segment;
-  if (p.type === "CPU") {
-    if (/Threadripper|Xeon W/i.test(p.name)) return "Workstation";
-    if (/EPYC|Xeon/i.test(p.name)) return "Server";
-    return "Desktop";
-  }
-  if (
-    /Server Edition|Instinct|Tesla|^([ABHL]\d|T4$|GB\d)|V[67]\d\d$/.test(p.name)
-  )
-    return "Server";
-  if (
-    /Quadro|Radeon (AI )?Pro|Arc Pro|RTX (A|PRO)|Ada Generation|^T\d{3,}/.test(
-      p.name,
-    )
-  )
-    return "Workstation";
-  return "Desktop";
 }
 const showPhotos =
   !import.meta.env.VITE_SKETCHES &&
@@ -94,11 +78,13 @@ export function Builder({
   setRig,
   settings,
   tools,
+  local,
 }: {
   rig: Rig;
   setRig: (next: Rig) => void;
   settings: ReactNode;
   tools?: ReactNode;
+  local: Detection | null;
 }) {
   const { t, money, currency } = useLocale();
   const [kind, tab] = useState<Part["type"]>("GPU");
@@ -155,7 +141,7 @@ export function Builder({
   }
   function install(p: Part, index?: number) {
     const compatible = (i: number) =>
-      (dual || i !== 1) && i < 2 === (p.type === "CPU") && !rig[i];
+      (dual || i !== 1) && slotType(i) === p.type && !rig[i];
     const i =
       index !== undefined && compatible(index)
         ? index
@@ -177,16 +163,38 @@ export function Builder({
     e.dataTransfer.effectAllowed = typeof item === "number" ? "move" : "copy";
     setDrag(item);
   }
+  function slotProps(i: number, className: string) {
+    const target =
+      typeof drag === "number" && drag !== i && rig[drag]?.type === slotType(i);
+    return {
+      "data-index": i,
+      draggable: !!rig[i],
+      className: className + (target ? " target" : ""),
+      onDragStart: (e: DragEvent) => start(e, i),
+      onDragOver(e: DragEvent) {
+        if (target) e.preventDefault();
+      },
+      onDrop(e: DragEvent) {
+        if (!target) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const next = [...rig];
+        [next[drag], next[i]] = [next[i], next[drag]];
+        setRig(next);
+        setDrag(null);
+      },
+    };
+  }
   function chip(i: number) {
     const p = rig[i],
       cpu = i < 2;
     return (
       <div
         key={i}
-        data-index={i}
-        draggable={!!p}
-        onDragStart={(e) => start(e, i)}
-        className={`chip ${cpu ? "socket" : "board"} ${p ? "installed" : ""} ${p && cpu ? "cpuChip" : ""}`}
+        {...slotProps(
+          i,
+          `chip ${cpu ? "socket" : "board"} ${p ? "installed" : ""} ${p && cpu ? "cpuChip" : ""}`,
+        )}
         style={p ? { backgroundColor: color(p) } : undefined}
         title={p?.name}
       >
@@ -205,6 +213,29 @@ export function Builder({
     );
   }
   const extended = gpuSlots.length > 4;
+  function selectTab(k: Part["type"]) {
+    tab(k);
+    filter("");
+    setCpuFull(false);
+    selectSegment("");
+  }
+  const detect = (
+    <Detect
+      local={local}
+      install={(part) => {
+        const index = rig.findIndex(
+          (p) => p?.type === "CPU" && p.name === part.name && !p.ram,
+        );
+        if (index >= 0) put(index, { ...rig[index]!, ram: part.ram });
+        else install(part);
+      }}
+      parts={parts}
+      choose={(type) => {
+        selectTab(type);
+        document.getElementById("search")?.focus();
+      }}
+    />
+  );
   const grow = extended ? 180 + (gpuSlots.length - 5) * 95 : 0;
   const tower = (
     <div className="tower" style={{ aspectRatio: `380/${295 + grow}` }}>
@@ -214,6 +245,7 @@ export function Builder({
         {dual ? chip(1) : <div className="ramSticks" />}
       </div>
       <div className="boards">{gpuSlots.map((_, i) => chip(i + 2))}</div>
+      {!extended && detect}
     </div>
   );
   return (
@@ -223,8 +255,8 @@ export function Builder({
         {tools}
         <small>
           {t(
-            "Click or drag to install · Drag back to remove",
-            "点选或拖入装机 · 拖回列表移除",
+            "Click or drag to install · Drag to move or swap · Drag back to remove",
+            "点选或拖入装机 · 拖动移位或互换 · 拖回硬件库移除",
           )}
         </small>
       </div>
@@ -260,13 +292,7 @@ export function Builder({
           <div className="parts" id="parts" ref={installedList}>
             {rig.map((p, i) =>
               i === 1 && !dual ? null : (
-                <div
-                  key={i}
-                  data-index={i}
-                  draggable={!!p}
-                  onDragStart={(e) => start(e, i)}
-                  className={"part" + (p ? "" : " empty")}
-                >
+                <div key={i} {...slotProps(i, p ? "part" : "part empty")}>
                   <b>{slot(i)}</b>
                   <span title={p?.name}>{p?.name || t("Empty", "空槽")}</span>
                   {p && (
@@ -303,6 +329,7 @@ export function Builder({
             )}
           </div>
           <div className="inline slotActions">
+            {extended && detect}
             {!dual ? (
               <button
                 id="addCpu"
@@ -330,6 +357,23 @@ export function Builder({
               </button>
             )}
           </div>
+          {local && (
+            <small role="status" className="localScan">
+              {t("Local scan", "本机检测")} ·{" "}
+              {[
+                local.cpu,
+                local.ram && `${local.ram} GB RAM`,
+                ...local.gpus.map((g) => `${g.name} (${g.vram ?? "?"} GB)`),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+              <br />
+              {t(
+                "Only GPUs matching both name and VRAM were added. Unlisted CPUs count RAM only; their power is excluded. Review before sharing.",
+                "仅添加型号和显存均匹配的显卡。未收录的 CPU 只计内存，不计功耗。分享前请核对。",
+              )}
+            </small>
+          )}
           {cpuFull && (
             <small role="alert">
               {dual
@@ -366,12 +410,7 @@ export function Builder({
                 <button
                   key={k}
                   className={kind === k ? "active" : ""}
-                  onClick={() => {
-                    tab(k);
-                    filter("");
-                    setCpuFull(false);
-                    selectSegment("");
-                  }}
+                  onClick={() => selectTab(k)}
                 >
                   {k}
                 </button>
@@ -410,6 +449,7 @@ export function Builder({
                 {t(`All ${kind}s`, kind === "GPU" ? "全部显卡" : "全部 CPU")}
               </option>
               <option value="Desktop">{t("Desktop", "消费级")}</option>
+              <option value="Laptop">{t("Laptop", "笔记本")}</option>
               <option value="Workstation">{t("Workstation", "工作站")}</option>
               <option value="Server">{t("Server", "服务器")}</option>
               {kind === "GPU" && (
@@ -497,17 +537,6 @@ export function Builder({
       )}
       {!!parts.length && (
         <div className="details">
-          <div className="row">
-            <b>{t("Hardware specifications", "硬件参数")}</b>
-          </div>
-          {parts.some((p) => p.type === "CPU") && (
-            <small>
-              {t(
-                "Per CPU: assuming 32 GB RAM at rated speed and channels. Enter your installed configuration.",
-                "每颗 CPU 默认配 32 GB 内存，速度及通道取标称值。请改成实际安装参数。",
-              )}
-            </small>
-          )}
           {rig.map(
             (p, i) =>
               p && (

@@ -33,7 +33,20 @@ describe("Hub and Launch panels", () => {
     );
     expect(view).toMatch(/<button[^>]* disabled/);
     expect(view).toContain("导入");
+    expect(view).toContain("立即运行");
+    expect(view).toContain("安装");
     expect(view).toContain("复制");
     expect(view).toContain("llama-cli");
+    expect(view).not.toMatch(/<details|--list-devices/);
+  });
+  it("withholds commands and download links when capacity is insufficient", () => {
+    const parts = [hardware.find((p) => p.name === "RTX 4090")!];
+    const model = { ...models[0], weights: 1000 };
+    const view = renderToStaticMarkup(
+      <Launch estimate={estimate(parts, model)} parts={parts} />,
+    );
+    expect(view).toContain("Run it now");
+    expect(view).toContain("memory");
+    expect(view).not.toMatch(/<code|href=/);
   });
 });

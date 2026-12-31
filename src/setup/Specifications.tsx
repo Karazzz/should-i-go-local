@@ -1,6 +1,9 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { Field, Modal, Help, useLocale } from "../ui";
 import { partPrice, type Part } from "./capacity";
+
+type Spec = [label: string, value: ReactNode, help?: string];
+
 export function Specifications({
   p,
   slot,
@@ -12,9 +15,9 @@ export function Specifications({
   update: (next: Part) => void;
   edit: () => void;
 }) {
-  const { t, money, currency } = useLocale();
-  const [expanded, toggle] = useState(false);
+  const { zh, t, money, currency } = useLocale();
   const gpu = p.type === "GPU";
+  const query = encodeURIComponent(p.name);
   const lookup = `site:www.techpowerup.com/${gpu ? "gpu" : "cpu"}-specs/ ${p.name}`;
   const unit = (value: number | undefined, suffix: string) =>
     value ? `${value} ${suffix}` : "—";
@@ -40,31 +43,80 @@ export function Specifications({
       />
     );
   }
-  const specs: [string, ReactNode][] = gpu
+  const pcie: Spec = ["PCIe", p.pcie ? `Gen ${p.pcie}` : "—"];
+  const lanes: Spec = [
+    gpu ? t("PCIe width", "PCIe 宽度") : t("PCIe lanes", "PCIe 通道"),
+    p.lanes ? `×${p.lanes}` : "—",
+  ];
+  const columns: Spec[][] = gpu
     ? [
-        [t("VRAM", "显存"), unit(p.vram, "GB")],
-        [t("VRAM bandwidth", "显存带宽"), unit(p.bandwidth, "GB/s")],
-        [t("Peak dense", "稠密峰值"), p.dense ?? "—"],
+        [[t("VRAM", "显存"), unit(p.vram, "GB")], pcie],
+        [[t("VRAM bandwidth", "显存带宽"), unit(p.bandwidth, "GB/s")], lanes],
         [
-          t("Platform", "平台"),
-          (
-            { NVIDIA: "CUDA", AMD: "ROCm", Intel: "oneAPI" } as Record<
-              string,
-              string
-            >
-          )[p.brand] ?? "—",
+          [
+            t("Peak dense", "稠密峰值"),
+            p.dense ?? "—",
+            t(
+              "Peak math at the lowest documented precision, without skipping zeros. A dash means no verified figure. This is not token speed.",
+              "在有资料的最低精度下，不跳过零值时的最高算力。缺少可靠数据时显示横杠。它不能直接换算成出字速度。",
+            ),
+          ],
+          [
+            t("GPU link", "GPU 互联"),
+            p.link === "None" ? t("No", "无") : (p.link ?? "—"),
+          ],
+        ],
+        [
+          [
+            t("Platform", "平台"),
+            (
+              { NVIDIA: "CUDA", AMD: "ROCm", Intel: "oneAPI" } as Record<
+                string,
+                string
+              >
+            )[p.brand] ?? "—",
+          ],
+          [t("Link bandwidth", "互联带宽"), unit(p.linkBandwidth, "GB/s")],
         ],
       ]
     : [
-        [t("Cores / threads", "核心 / 线程"), `${p.cores} / ${p.threads}`],
         [
-          t("RAM · MT/s", "内存速度 · MT/s"),
-          memory("memorySpeed", "MT/s", 50000),
+          [
+            t("Cores / threads", "核心 / 线程"),
+            `${p.cores ?? "—"} / ${p.threads ?? "—"}`,
+          ],
+          pcie,
         ],
-        [t("RAM · GB", "内存容量 · GB"), memory("ram", "GB", 262144)],
-        [t("Channels", "通道"), memory("channels", "Channels", 64)],
+        [
+          [
+            t("RAM · MT/s", "内存速度 · MT/s"),
+            memory("memorySpeed", "MT/s", 50000),
+          ],
+          lanes,
+        ],
+        [
+          [
+            t("RAM · GB", "内存容量 · GB"),
+            <>
+              {memory("ram", "GB", 262144)}
+              {!p.ram && (
+                <small className="warn">
+                  {t("Enter installed RAM", "请填写内存容量")}
+                </small>
+              )}
+            </>,
+          ],
+          [
+            "AVX-512",
+            p.avx512 === undefined
+              ? "—"
+              : p.avx512
+                ? t("Yes", "支持")
+                : t("No", "不支持"),
+          ],
+        ],
+        [[t("Channels", "通道"), memory("channels", "Channels", 64)]],
       ];
-  specs.push([t("Rated power", "标称功耗"), unit(p.watts, "W")]);
   return (
     <div className="component">
       <div className="specLine">
@@ -90,17 +142,26 @@ export function Specifications({
                 {t("Source", "来源")} ↗
               </a>
             )}
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href={`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(p.name)}&LH_Sold=1&LH_Complete=1&_sop=13`}
-              title={t(
-                `Latest eBay sales for ${p.name}`,
-                `${p.name} 的 eBay 最新成交记录`,
+            <span>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={
+                  zh
+                    ? `https://www.goofish.com/search?q=${query}`
+                    : `https://www.ebay.com/sch/i.html?_nkw=${query}&LH_Sold=1&LH_Complete=1&_sop=13`
+                }
+                title={t(
+                  `Latest eBay sales for ${p.name}`,
+                  `在闲鱼搜索 ${p.name}`,
+                )}
+              >
+                {t("eBay sold", "闲鱼最新成交")} ↗
+              </a>
+              {zh && (
+                <Help text="闲鱼搜索结果可能显示的是卖家标价，实际成交价请在闲鱼 App 内核实。" />
               )}
-            >
-              {t("eBay sold", "eBay 最新成交")} ↗
-            </a>
+            </span>
             <a
               target="_blank"
               rel="noopener noreferrer"
@@ -124,79 +185,43 @@ export function Specifications({
             </a>
           </small>
         </div>
-        {specs.map(([label, v], i) => (
-          <div key={label}>
-            <small>
-              {label}{" "}
-              {gpu && i === 2 && (
-                <Help
-                  text={t(
-                    "Peak math at the lowest documented precision, without skipping zeros. A dash means no verified figure. This is not token speed.",
-                    "在有资料的最低精度下，不跳过零值时的最高算力。缺少可靠数据时显示横杠。它不能直接换算成出字速度。",
-                  )}
-                />
-              )}
-            </small>
-            <b>{v}</b>
+        {columns.map((column) => (
+          <div className="specPair" key={column[0][0]}>
+            {column.map(([label, value, help]) => (
+              <div key={label}>
+                <small>
+                  {label} {help && <Help text={help} />}
+                </small>
+                <b>{value}</b>
+              </div>
+            ))}
           </div>
         ))}
-        <div>
-          <small>{t("Price", "价格")}</small>
-          <button
-            className="editPrice"
-            aria-label={`${t("Edit price", "修改价格")} ${slot}`}
-            onClick={edit}
-          >
-            {money(partPrice(p, currency))}
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
+        <div className="specPair">
+          <div>
+            <small>{t("Rated power", "标称功耗")}</small>
+            <b>{unit(p.watts, "W")}</b>
+          </div>
+          <div>
+            <small>{t("Price", "价格")}</small>
+            <button
+              className="editPrice"
+              aria-label={`${t("Edit price", "修改价格")} ${slot}`}
+              onClick={edit}
             >
-              <path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4" />
-            </svg>
-          </button>
+              {money(partPrice(p, currency))}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <button
-          className="specToggle"
-          aria-label={`${t("More specifications", "更多参数")} ${slot}`}
-          aria-expanded={expanded}
-          onClick={() => toggle(!expanded)}
-        >
-          {expanded ? "−" : "＋"}
-        </button>
       </div>
-      {expanded && (
-        <div className="moreSpecs">
-          <span>PCIe · {p.pcie ? `Gen ${p.pcie}` : "—"}</span>
-          <span>
-            {gpu ? t("PCIe width", "PCIe 宽度") : t("PCIe lanes", "PCIe 通道")}{" "}
-            · {p.lanes ? `×${p.lanes}` : "—"}
-          </span>
-          {gpu ? (
-            <>
-              <span>
-                {t("GPU link", "GPU 互联")} ·{" "}
-                {p.link === "None" ? t("No", "无") : (p.link ?? "—")}
-              </span>
-              <span>
-                {t("Link bandwidth", "互联带宽")} ·{" "}
-                {unit(p.linkBandwidth, "GB/s")}
-              </span>
-            </>
-          ) : (
-            <span>
-              AVX-512 ·{" "}
-              {p.avx512 === undefined
-                ? "—"
-                : p.avx512
-                  ? t("Yes", "支持")
-                  : t("No", "不支持")}
-            </span>
-          )}
-        </div>
-      )}
     </div>
   );
 }

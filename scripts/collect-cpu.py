@@ -59,6 +59,9 @@ W-2295 6980P 6780E
 6148 6130 E5-2697V4 E5-2690V4 E5-2680V4 E5-2680V3
 """.split()
 
+RYZEN_LAPTOP = "4900HS 4800H 5600H 5800H 6800H 8845HS".split()
+CORE_LAPTOP = "i7-10750H i7-11800H i7-12700H i7-13700H i9-14900HX 155H".split()
+
 # Zen generation by AMD codename or EPYC series. Desktop table supplements:
 # (Zen generation, max MT/s, total PCIe lanes), see docs/cpu-sources.md.
 DESKTOP = {
@@ -73,6 +76,13 @@ DESKTOP = {
     "Raphael AM5": (4, 5200, 28),
     "Phoenix": (4, 5200, 20),
     "Granite Ridge AM5": (5, 5600, 28),
+}
+# Mobile parts can share a desktop codename but have different I/O and memory.
+LAPTOP = {
+    "Renoir": (2, 3200, 16),
+    "Cezanne": (3, 3200, 16),
+    "Rembrandt": (3, 4800, 16),
+    "Hawk Point": (4, 5600, None),
 }
 SERVER = {
     "7001": 1,
@@ -114,6 +124,9 @@ def amd(row, name, model):
             lanes = 128 if "PRO" in name else 64
         if model == "3990X":
             speed = 3200
+    elif model in RYZEN_LAPTOP:
+        zen, speed, lanes = LAPTOP[row["Former Codename"]]
+        channels = channels or 2
     else:
         zen, group_speed, lanes = DESKTOP[row["Former Codename"]]
         speed = speed or group_speed
@@ -147,8 +160,12 @@ def intel(row):
         name = "Intel Core " + model
     else:
         name = name.replace(" Processor", "")
-    watts = row["Processor Base Power"] or row["TDP"]
+    watts = row["Processor Base Power"] or row["TDP"] or row["Configurable TDP-up"]
     memory = row["Maximum Memory Speed"] or row["Memory Types"]
+    link = row["PCI Express Revision"] or row["Microprocessor PCIe Revision"]
+    if model in CORE_LAPTOP:
+        # Use the DDR configuration, excluding alternate soldered LPDDR rates.
+        memory = re.sub(r"LPDDR\S* \d{4}", "", memory)
     return dict(
         name=name,
         brand="Intel",
@@ -159,7 +176,7 @@ def intel(row):
         avx512="AVX-512" in isa,
         memorySpeed=maximum(memory, r"\d{4}"),
         channels=int(row["Max # of Memory Channels"]),
-        pcie=maximum(row["PCI Express Revision"], r"[345]"),
+        pcie=maximum(link, r"[345]"),
         lanes=int(row["Max # of PCI Express Lanes"]),
         source=row["SourceUrl"],
         sockets=maximum(row["Scalability"], r"(\d)S"),
@@ -178,6 +195,9 @@ def collect(directory):
             if model[0] in "12" or model in {"3945WX","3955WX","5945WX","5955WX","7945WX","9945WX"}:
                 continue
             threadrippers.append(model)
+        elif model in RYZEN_LAPTOP:
+            if row["Family"] != "Ryzen" or not row["CPU Socket"].startswith("FP"):
+                continue
         elif not (
             row["Family"] == "Ryzen"
             and row["CPU Socket"] in ("AM4", "AM5")
@@ -192,10 +212,11 @@ def collect(directory):
 
     for row in rows(directory, "intel"):
         model = row["Processor Number"]
+        segments = ("Mobile",) if model in CORE_LAPTOP else ("Desktop", "Workstation", "Server")
         if (
-            model not in FEATURED + CORE + XEON
+            model not in FEATURED + CORE + XEON + CORE_LAPTOP
             or "Optane" in row["CpuName"]
-            or row["Vertical Segment"] not in ("Desktop", "Workstation", "Server")
+            or row["Vertical Segment"] not in segments
             or "AVX2" not in row["Instruction Set Extensions"]
         ):
             continue
@@ -204,9 +225,12 @@ def collect(directory):
         cpus[model] = intel(row)
 
     tr = sorted(set(threadrippers) - set(FEATURED), reverse=True)
-    order = FEATURED + RYZEN + CORE + tr + EPYC + XEON
+    laptops = RYZEN_LAPTOP + CORE_LAPTOP
+    order = FEATURED + RYZEN + CORE + tr + EPYC + XEON + laptops
     if len(set(order)) != len(order) or set(order) != set(cpus):
         raise ValueError(f"Duplicate or missing selection: {set(order) ^ set(cpus)}")
+    for model in laptops:
+        cpus[model]["segment"] = "Laptop"
     return [{k: v for k, v in cpus[key].items() if v is not None} for key in order]
 
 

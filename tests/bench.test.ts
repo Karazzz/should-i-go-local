@@ -1,9 +1,6 @@
 import { expect, test } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { hardware, models } from "../src/setup/capacity";
 import { estimate } from "../src/setup/performance";
-import { Language, locale } from "../src/ui";
 import {
   parseBench,
   compatible,
@@ -11,7 +8,6 @@ import {
   contribution,
   community,
 } from "../src/bench/results";
-import { Bench } from "../src/bench/Bench";
 
 const gpu = hardware.find((p) => p.name === "RTX 4090")!;
 const cpu = hardware.find((p) => p.name === "AMD Ryzen 7 7800X3D")!;
@@ -298,43 +294,10 @@ test("checked-in community database passes validation", () => {
   expect(validateDatabase(community)).toEqual(community);
 });
 
-test("shows the matching community device, measured rate and difference vs estimate", () => {
-  const snapshot = community.slice();
-  try {
-    community.splice(
-      0,
-      community.length,
-      ...validateDatabase([
-        record,
-        { ...record, devices: ["RTX 4080"], tokPerSec: 98.76 },
-      ]),
-    );
-    const html = renderToStaticMarkup(
-      createElement(Bench, {
-        estimate: { ...x, rate: 100, speed: [70, 130] },
-        parts: [gpu],
-      }),
-    );
-    expect(html).toContain("RTX 4090");
-    expect(html).toContain("123.46 tok/s");
-    expect(html).toContain("+23%");
-    expect(html).not.toContain("98.76");
-  } finally {
-    community.splice(0, community.length, ...snapshot);
-  }
-});
-
-test("collapsed import is localized and has no contribution download by default", () => {
-  for (const zh of [false, true]) {
-    const html = renderToStaticMarkup(
-      createElement(
-        Language.Provider,
-        { value: locale(zh) },
-        createElement(Bench, { estimate: x, parts: [gpu] }),
-      ),
-    );
-    expect(html).toContain(zh ? "实测" : "Benchmark");
-    expect(html).toContain('type="file"');
-    expect(html).not.toMatch(/<details[^>]* open|download=/);
-  }
+test("community matches exclude measurements for a different GPU", () => {
+  const data = validateDatabase([
+    record,
+    { ...record, devices: ["RTX 4080"], tokPerSec: 98.76 },
+  ]);
+  expect(compatible(data, x, [gpu])).toEqual([record]);
 });

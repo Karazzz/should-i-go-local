@@ -24,6 +24,7 @@ test("Windows ignores truncated AdapterRAM and reads only 64-bit dedicated memor
     windowsCards(
       JSON.stringify([
         { Name: "Intel Graphics", AdapterRAM: 4293918720 },
+        { Name: "Sharing Monitor" },
         { Name: "AMD Radeon RX 7900 XTX", Bytes: 25769803776 },
       ]),
     ),
@@ -61,6 +62,34 @@ test("macOS excludes shared memory and keeps discrete VRAM", () => {
     ),
   ).toEqual([{ name: "Apple M4" }, { name: "Radeon Pro W6600", vram: 8 }]);
   expect(macCards("invalid")).toEqual([]);
+});
+
+test("only same-origin local UI requests can read a hardware scan", async () => {
+  const { server, url } = await listen({ "/": "ok" }, () => ({
+    cpu: "Test CPU",
+    gpus: [],
+  }));
+  const headers = { "X-Local-Scan": "1" };
+  try {
+    for (const origin of [
+      "https://example.org",
+      "http://localhost:4567",
+      "null",
+    ]) {
+      expect(
+        (await fetch(url + "api/detect", { headers: { ...headers, origin } }))
+          .status,
+      ).toBe(403);
+    }
+    const response = await fetch(url + "api/detect", {
+      headers: { ...headers, origin: new URL(url).origin },
+    });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.json()).toEqual({ cpu: "Test CPU", gpus: [] });
+  } finally {
+    server.close();
+  }
 });
 
 test("loopback serves only bundled paths, including a Pages base, and rejects foreign hosts", async () => {

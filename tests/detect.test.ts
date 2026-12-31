@@ -1,9 +1,31 @@
 import { expect, test } from "vitest";
-import { detectRig, readDetection, suggestions } from "../src/detect/match";
+import {
+  detectRig,
+  readDetection,
+  suggestions,
+  gpuChoices,
+} from "../src/detect/match";
 
 const cpu = "AMD Ryzen 9 7950X3D 16-Core Processor";
 const name = "NVIDIA GeForce RTX 4090";
 const workstation = { cpu, ram: 64, gpus: [{ name, vram: 24 }] };
+
+test("GPU confirmation tries the browser when only integrated graphics were probed", () => {
+  const fallback = () => "NVIDIA GeForce RTX 4090";
+  expect(
+    gpuChoices([{ name: "AMD Radeon(TM) Graphics", vram: 1 }], fallback).map(
+      (p) => p.name,
+    ),
+  ).toEqual(["RTX 4090"]);
+  expect(
+    gpuChoices(
+      [{ name: "NVIDIA GeForce RTX 2060", vram: 6 }],
+      () => "NVIDIA GeForce RTX 2060",
+    ),
+  ).toEqual([]);
+  expect(gpuChoices([{ name, vram: 8 }], fallback)).toEqual([]);
+  expect(gpuChoices([], () => "NVIDIA GeForce RTX 4060 Ti")).toEqual([]);
+});
 
 test("a missing or wrong VRAM value never picks even a unique desktop GPU", () => {
   for (const vram of [undefined, NaN, 0, 16, 25, -24]) {
@@ -20,8 +42,29 @@ test.each([
   "NVIDIA GeForce RTX 40900",
   "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Laptop GPU (0x2850) Direct3D11, D3D11)",
 ])("never maps %s to the desktop card", (gpu) => {
-  expect(suggestions(gpu)).toEqual([]);
+  expect(suggestions(gpu).some((p) => p.name === "RTX 4090")).toBe(false);
   expect(detectRig({ gpus: [{ name: gpu, vram: 24 }] })[2]).toBeNull();
+});
+
+test("hybrid laptop identifies the mobile CPU and Max-Q GPU without adding shared memory", () => {
+  const gpu = "NVIDIA GeForce RTX 2060 with Max-Q Design";
+  const rig = detectRig({
+    cpu: "AMD Ryzen 9 4900HS with Radeon Graphics",
+    ram: 15,
+    threads: 16,
+    gpus: [
+      { name: gpu, vram: 6 },
+      { name: "AMD Radeon(TM) Graphics", vram: 1 },
+    ],
+  });
+  expect(rig[0]).toMatchObject({
+    name: "AMD Ryzen 9 4900HS",
+    ram: 15,
+    cores: 8,
+  });
+  expect(rig[2]?.name).toMatch(/2060 Max-Q/);
+  expect(rig.filter(Boolean)).toHaveLength(2);
+  expect(detectRig({ gpus: [{ name: gpu, vram: 12 }] })[2]).toBeNull();
 });
 
 test("browser renderer gives a choice of VRAM variants for explicit confirmation", () => {
@@ -36,6 +79,15 @@ test("browser renderer gives a choice of VRAM variants for explicit confirmation
     name: "RTX 4060 Ti 8GB",
     vram: 8,
   });
+});
+
+test("a mobile driver can identify a laptop GPU without a desktop match", () => {
+  for (const vram of [4, 6]) {
+    const rig = detectRig({
+      gpus: [{ name: "NVIDIA GeForce RTX 3050 Laptop GPU", vram }],
+    });
+    expect(rig[2]).toMatchObject({ segment: "Laptop", vram });
+  }
 });
 
 test("an explicit model suffix cannot be silently replaced by contradictory VRAM", () => {

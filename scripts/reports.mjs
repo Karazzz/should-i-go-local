@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { models, hardware, estimate } from "../lib/index.mjs";
 import { reports } from "./distribution.mjs";
@@ -13,7 +13,12 @@ for (const file of [
   "model-releases",
 ])
   copyFileSync(`docs/${file}.md`, `dist/docs/${file}.md`);
-for (const [path, html] of reports(models, hardware, estimate)) {
+for (const [path, html] of reports(
+  models,
+  hardware,
+  estimate,
+  readFileSync("dist/index.html", "utf8"),
+)) {
   mkdirSync(dirname(`dist/${path}`), { recursive: true });
   writeFileSync(`dist/${path}`, html);
 }

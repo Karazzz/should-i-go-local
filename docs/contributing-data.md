@@ -6,8 +6,8 @@ Use the exact product name as the key in `src/data/photos.json` and `src/data/te
 
 Use `src/data/models.json` for models. Provide the model repository, KV geometry, and approximate Q4 weight size in decimal GB. Verify against the config and a named quantization file. Set `release` to the date of public release (ISO year, month or day according to the source) and `year` to its numeric year. Record the evidence in the model sources. Include source links and dates with new prices. For benchmark reports include exact model, quantization, context, backend version, device count, splitting, prefill, decode and wall power. Do not include private prompts or usage logs.
 
-Keep local vendor photos out of the pull request. For measurements follow the [benchmark review process](benchmarks.md); only the sanitized entry belongs in `benchmarks/community.json`. Run `npm test` and `npm run build:public` before proposing changes. Include cases just below and above memory limits.
+Commit approved WebP files with their catalog entries and source records. Check redistribution rights for new images; exclude raw files and unrelated assets. For measurements follow the [benchmark review process](benchmarks.md); only the sanitized entry belongs in `benchmarks/community.json`. Run `npm test` and `npm run build:public` before proposing changes. Include cases just below and above memory limits.
 
 ## 简体中文
 
-硬件规格请附厂商链接，区分显存版本、带宽、功耗和实际设备数量。型号照片仅在本地使用。模型需提供官方仓库、配置、量化文件大小及权重公开日期的出处。自动扫描草稿中缺少的 `release` 和 `year` 需手动核实补齐。贡献实测请遵循[审核流程](benchmarks.md)，仅向 `benchmarks/community.json` 追加脱敏记录。提交前运行 `npm test` 与 `npm run build:public`，覆盖容量边界。
+硬件规格请附厂商链接，区分显存版本、带宽、功耗和实际设备数量。已获准分发的 WebP 应随清单和来源记录一起提交。新增图片需单独确认分发权，排除原始素材和无关文件。模型需提供官方仓库、配置、量化文件大小及权重公开日期的出处。自动扫描草稿中缺少的 `release` 和 `year` 需手动核实补齐。贡献实测请遵循[审核流程](benchmarks.md)，仅向 `benchmarks/community.json` 追加脱敏记录。提交前运行 `npm test` 与 `npm run build:public`，覆盖容量边界。

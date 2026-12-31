@@ -7,7 +7,8 @@ export default defineConfig({
     channel: process.platform === "win32" ? "msedge" : undefined,
   },
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4175 --strictPort",
+    command:
+      "npm run preview -- --host 127.0.0.1 --port 4175 --strictPort --bypass-lock",
     url: "http://127.0.0.1:4175",
   },
 });

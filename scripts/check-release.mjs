@@ -10,7 +10,7 @@ for (const source of ["gpu", "cpu", "model", "techpowerup"])
 for (const m of models) {
   assert.match(read(`dist/reports/${m.repo}/badge.svg`), /Estimated Q4 fit/);
   assert(
-    read(`dist/reports/${m.repo}/index.html`).includes(`?model=${m.repo}`),
+    read(`dist/reports/${m.repo}/index.html`).includes('src="../../../assets/'),
   );
 }
 const parts = [hardware.find((p) => p.name === "RTX 3090")];

@@ -15,6 +15,7 @@ function gpuKey(value: string) {
     .replace(/\s+(?:\(0x[\da-f]+\)\s+)?direct3d\d+.*$/, "")
     .replace(/^(?:nvidia |amd |intel(?:\(r\))? )/, "")
     .replace(/^(?:geforce |radeon (?=rx ))/, "")
+    .replace(/ with max-q design$/, " max-q")
     .replace(/\s+\d+\s*gb$/, "")
     .replace(/[\s-]/g, "");
 }
@@ -45,7 +46,7 @@ export function needsDesktopConfirmation(catalogName: string) {
 // Match whole product names, including variant suffixes. Never infer a desktop
 // card from a mobile name or the first numeric substring of a renderer.
 export function suggestions(renderer: string) {
-  if (/laptop|mobile|notebook|max[- ]?q|mxm/i.test(renderer)) return [];
+  if (/mxm/i.test(renderer)) return [];
   const key = gpuKey(renderer);
   const size = renderer.match(/\s+(\d+)\s*gb\b/i)?.[1];
   return hardware.filter(
@@ -56,12 +57,31 @@ export function suggestions(renderer: string) {
   );
 }
 
-function processor({ cpu, ram, threads }: Detection): Part | null {
+// A bare driver name can represent two VRAM variants or both a mobile and desktop card.
+export function gpuChoices(gpus: Detection["gpus"], browser?: () => string) {
+  const matches = gpus.flatMap(({ name, vram }) => {
+    const options = suggestions(name).filter(
+      (p) => vram === undefined || p.vram === vram,
+    );
+    return options.length === 1 && !needsDesktopConfirmation(options[0].name)
+      ? options
+      : [];
+  });
+  if (matches.length || !browser) return matches;
+  const name = browser();
+  // WebGL has no VRAM measurement. Never override a conflicting system result.
+  if (!name || gpus.some((g) => gpuKey(g.name) === gpuKey(name))) return [];
+  return gpuChoices([{ name }]);
+}
+
+export function processor({ cpu, ram, threads }: Detection): Part | null {
   if (!cpu || !ram) return null;
   const name = cpu
     .replace(/\((R|TM)\)/gi, "")
     .replace(/^\d+(?:st|nd|rd|th) Gen /i, "")
     .replace(/(?: \d+-Core Processor|(?: CPU)? @ .*)$/i, "")
+    .replace(/\s+with Radeon(?: \w+)* Graphics$/i, "")
+    .replace(/\s+/g, " ")
     .trim();
   const part = hardware.find((p) => p.type === "CPU" && p.name === name);
   if (part) return { ...part, ram };
@@ -82,12 +102,8 @@ function processor({ cpu, ram, threads }: Detection): Part | null {
 
 export function detectRig(detection: Detection): Rig {
   const rig: Rig = [processor(detection), null];
-  for (const { name, vram } of detection.gpus) {
-    if (!vram) continue;
-    const matches = suggestions(name).filter((p) => p.vram === vram);
-    if (matches.length === 1 && !needsDesktopConfirmation(matches[0].name))
-      rig.push({ ...matches[0] });
-  }
+  for (const p of gpuChoices(detection.gpus.filter((g) => g.vram)))
+    rig.push({ ...p });
   while (rig.length < 4) rig.push(null);
   return rig;
 }
@@ -101,20 +117,29 @@ const optionalInt = (n: unknown, limit: number) =>
   n === undefined ||
   (typeof n === "number" && Number.isInteger(n) && n > 0 && n <= limit);
 
+export const loopback = (host: string) =>
+  ["127.0.0.1", "localhost", "[::1]"].includes(host);
+
 export function readDetection(
   hash: string,
   hostname: string,
 ): Detection | null {
   if (
-    !["127.0.0.1", "localhost", "[::1]"].includes(hostname) ||
+    !loopback(hostname) ||
     !hash.startsWith("#detect=") ||
     hash.length > 16384
   )
     return null;
   try {
-    const { cpu, ram, threads, gpus } = JSON.parse(
-      decodeURIComponent(hash.slice(8)),
-    );
+    return parseDetection(decodeURIComponent(hash.slice(8)));
+  } catch {
+    return null;
+  }
+}
+
+export function parseDetection(text: string): Detection | null {
+  try {
+    const { cpu, ram, threads, gpus } = JSON.parse(text);
     if (
       (cpu !== undefined && !label(cpu)) ||
       !optionalInt(ram, 262144) ||

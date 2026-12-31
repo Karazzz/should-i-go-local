@@ -1,6 +1,6 @@
 # Hardware product images
 
-Local demonstration assets, collected 2026-12-29 and 2026-12-30. Copyright and trademarks belong to the respective owners. These public product pages do not establish an open license or permission to republish. Before public deployment, redistribution or commercial use, check the owners’ terms and obtain permission or replace the files. No endorsement is implied.
+Hardware images collected 2026-12-29 and 2026-12-30. The maintainer has confirmed clearance to distribute the existing catalog WebP files with this project's source. Copyright and trademarks remain with their respective owners. The project's MIT code license does not apply to these images. Check the owners’ terms for other uses or new images. No endorsement is implied.
 
 The [current mapping](../src/data/photos.json) covers 246 GPUs and 187 CPUs with 298 distinct local files. The UI identifies [family images](../src/data/family-photos.json) for 21 GPUs and 154 processors. This includes common package and cooling designs used across capacity variants. The later tables supersede earlier rows for the same product, including 16 GeForce RTX cards updated with NVIDIA Founders Edition images. Original vendor marks are retained where present.
 

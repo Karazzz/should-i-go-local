@@ -2,8 +2,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { hardware } from "../src/setup/capacity";
 
-test("every catalog model has a local product image", () => {
-  expect(hardware.filter((p) => !p.photo).map((p) => p.name)).toEqual([]);
+test("laptop parts use the drawing fallback; other parts keep local images", () => {
+  const laptops = hardware.filter((p) => p.segment === "Laptop");
+  expect(new Set(laptops.map((p) => p.type))).toEqual(new Set(["CPU", "GPU"]));
+  for (const p of hardware) {
+    if (p.segment === "Laptop") {
+      expect(p.photo, p.name).toBeUndefined();
+      expect(p.familyPhoto, p.name).toBe(false);
+    } else expect(p.photo, p.name).toBeTruthy();
+  }
 });
 
 test("shared board views disclose the family when capacity variants use one image", () => {

@@ -6,8 +6,7 @@
 }
 .hub-import small,
 .hub-import form,
-.hub-import [role="status"]:not(:empty),
-.hub-launch > div {
+.hub-import [role="status"]:not(:empty) {
   display: block;
   margin-top: 8px;
 }
@@ -35,8 +34,31 @@
 .hub-launch {
   color: #d9eae1;
 }
-.hub-launch summary {
+.hub-launch ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.hub-launch li::marker {
+  color: #a2facf;
+  font-weight: 700;
+}
+.hub-launch .terminal {
+  background: #ffffff0e;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+.hub-launch .terminal > b {
   color: #b6facb;
+  font-weight: 650;
+  font-size: 14px;
+}
+.hub-launch .hub-command {
+  margin: 8px 0 12px;
+}
+.hub-launch a:hover {
+  text-decoration: underline;
 }
 .hub-command code {
   background: #061f1c;

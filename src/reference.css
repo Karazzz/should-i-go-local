@@ -1,0 +1,230 @@
+.reference {
+  max-width: 1040px;
+  margin: 24px auto 64px;
+  color: #14392f;
+}
+.refHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  margin: 36px 0 20px;
+}
+.refHeading h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -0.04em;
+}
+.refHeading span,
+.refRow span {
+  color: #527266;
+}
+.refSearch {
+  position: relative;
+  margin-bottom: 16px;
+}
+.refSearch svg {
+  position: absolute;
+  left: 18px;
+  top: calc(50% - 11px);
+  color: #087552;
+}
+.reference input {
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #99c3b2;
+  padding: 10px 14px;
+  color: #163f31;
+}
+.refSearch input {
+  padding: 16px 16px 16px 52px;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px #0d48260a;
+  font-size: 16px;
+}
+.reference :focus-visible {
+  outline: 2px solid #087552;
+  outline-offset: -2px;
+}
+.refList {
+  border: 1px solid #d2e2d9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px #122d2306;
+}
+.reference .refRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17% 16% 13% 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 16px 22px;
+  border: none;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.refRow b {
+  font-size: 16px;
+}
+.reference .refLabels {
+  background: #103e34;
+  padding-block: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.refLabels span {
+  color: #e2f7ed;
+}
+.refEntry {
+  border-top: 1px solid #e3ede7;
+}
+.refEntry button[aria-expanded="true"] {
+  background: #e0f6ea;
+  color: #096345;
+}
+.refRow[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.compatible {
+  padding: 18px 22px;
+  background: #f6fbf8;
+}
+.compatible .row {
+  gap: 5px 16px;
+  margin-bottom: 12px;
+}
+.compatible strong {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.compatible a {
+  color: #087552;
+  overflow-wrap: anywhere;
+}
+.gpuResults {
+  max-height: 60vh;
+  overflow: auto;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #d2e2d9;
+}
+.reference table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+.reference th,
+.reference td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e3ede7;
+  white-space: nowrap;
+}
+.reference th {
+  position: sticky;
+  top: 0;
+  background: #e7f1ec;
+  font-size: 13px;
+}
+.reference td:first-child {
+  font-weight: 600;
+}
+.reference td span {
+  color: #076446;
+  background: #dbf5e7;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.reference tr:hover {
+  background: #f1faf6;
+}
+.reference [role="status"] {
+  padding: 24px;
+  text-align: center;
+  color: #527266;
+}
+@media (max-width: 680px) {
+  .reference {
+    margin-top: 14px;
+  }
+  .refHeading {
+    margin: 24px 0 14px;
+  }
+  .refSearch input {
+    font-size: 14px;
+    padding: 14px 10px 14px 38px;
+  }
+  .refSearch svg {
+    left: 10px;
+  }
+  .reference #providers {
+    gap: 6px;
+  }
+  .reference #providers button {
+    padding-inline: 10px;
+  }
+  .reference .refRow {
+    grid-template-columns: minmax(0, 1fr) 72px 18px;
+    padding: 12px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .refRow > :is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+  .refRow b {
+    font-size: 14px;
+  }
+  .compatible {
+    padding: 12px;
+  }
+  .gpuResults :is(table, tbody) {
+    display: block;
+  }
+  .gpuResults thead {
+    clip-path: inset(50%);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .gpuResults tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    align-items: center;
+    gap: 8px 4px;
+    padding: 12px;
+    border-bottom: 1px solid #d2e2d9;
+  }
+  .gpuResults td {
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .gpuResults td:first-child {
+    grid-column: 1/-1;
+    grid-row: 1;
+    padding-right: 40px;
+    font-size: 14px;
+  }
+  .gpuResults td:nth-child(3) {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  .gpuResults td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: #527266;
+  }
+}

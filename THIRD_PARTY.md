@@ -43,5 +43,6 @@ SOFTWARE.
 Standalone executables also contain Node.js. Distribute the corresponding
 Node license and bundled notices alongside each executable. The binary
 workflow includes them. Hardware names and trademarks belong to their
-respective owners. Vendor photos are local development assets excluded from
-public builds. Model repositories and their weights have their own terms.
+respective owners. Approved [hardware photos](docs/photo-sources.md) may ship
+with the source and retain their own terms. Public site builds use illustrations.
+Model repositories and their weights have their own terms.

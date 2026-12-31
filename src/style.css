@@ -1215,7 +1215,25 @@ dialog {
 .intro .inline {
   flex-shrink: 0;
 }
-.intro button {
+.quickLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  color: #086a4b;
+  background: white;
+  border: 1px solid #86bca8;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.quickLink:hover {
+  background: #e4f6eb;
+  border-color: #16956f;
+}
+.intro button,
+.intro .quickLink {
   white-space: nowrap;
   min-height: 40px;
 }
@@ -1244,9 +1262,17 @@ html[lang="zh-CN"] .intro h1 {
     gap: 8px;
     flex-wrap: wrap;
   }
-  .intro button {
+  .intro button,
+  .intro .quickLink {
     padding: 7px 11px;
     min-height: 36px;
+  }
+}
+@media (max-width: 485px) {
+  .intro .inline {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
   }
 }
 .ownership {

@@ -5,7 +5,9 @@ playwright-report/
 test-results/
 .env*
 *.log
-public/hardware/
+# Track the hardware catalog's WebP files, not raw images or working files.
+public/hardware/*
+!public/hardware/*.webp
 docs/demo.gif
 docs/long-dog.png
 lib/

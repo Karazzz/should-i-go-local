@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 test("share a report, download artwork, fork and reset", async ({
   page,
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  const share = page.locator("#reset + #shareBuild");
+  const share = page.locator("#reset + .quickLink + #shareBuild");
   await expect(share).toBeDisabled({ timeout: 1000 });
   await expect(share).toHaveCSS("box-shadow", "none", { timeout: 500 });
   await expect(share).toHaveCSS("background-color", "rgb(230, 233, 232)");
@@ -30,27 +31,51 @@ test("share a report, download artwork, fork and reset", async ({
     timeout: 1000,
   });
   await expect(dialog.locator("textarea")).not.toBeVisible();
-  await dialog.getByRole("button", { name: "Copy link", exact: true }).click();
-  const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).toContain("#build=");
-  await dialog.getByRole("button", { name: "README badge" }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    `](${link})`,
+  await expect(dialog.locator(".shareStudio button")).toHaveText(
+    ["Save PNG", "Copy HTML"],
+    { timeout: 1000 },
   );
-  for (const format of ["PNG", "SVG"]) {
-    if (format === "SVG") await dialog.locator("summary").click();
-    const [file] = await Promise.all([
-      page.waitForEvent("download"),
-      dialog
-        .getByRole("button", { name: `Save ${format}`, exact: true })
-        .click(),
-    ]);
-    expect(file.suggestedFilename()).toBe(
-      `local-ai-rig.${format.toLowerCase()}`,
-    );
-    expect(await file.failure()).toBeNull();
-  }
-  await page.goto(link);
+  await expect(dialog).not.toContainText(
+    /More options|Local links only|Shares hardware/,
+  );
+  await dialog.getByRole("button", { name: "Copy HTML" }).click();
+  await expect(dialog.getByRole("status")).toBeVisible();
+  const html = await page.evaluate(() => navigator.clipboard.readText());
+  expect(html).not.toMatch(/localhost|127\.0\.0\.1|#build=/);
+  const preview = await context.newPage();
+  await preview.setContent(html);
+  const table = preview.getByRole("table");
+  await expect(table).toBeVisible();
+  await expect(table).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  // GitHub strips inline styles from pasted HTML.
+  await preview.locator("[style]").evaluateAll((nodes) => {
+    for (const node of nodes) node.removeAttribute("style");
+  });
+  await expect(table.getByRole("link")).toHaveAttribute(
+    "href",
+    "https://github.com/Karazzz/should-i-go-local",
+  );
+  await expect(table.getByRole("cell", { name: /Qwen3 4B/ })).toBeVisible();
+  await expect(table.getByRole("cell", { name: /2 users/ })).toBeVisible();
+  await preview.close();
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    dialog.getByRole("button", { name: "Save PNG" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("local-ai-rig.png");
+  const png = await readFile(await file.path());
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  // Old shared links should still open even though new cards are standalone.
+  const snapshot = {
+    v: 1,
+    slots: [null, null, "RTX 4090", null],
+    users: 2,
+    repo: "Qwen/Qwen3-4B",
+    deployment: "single",
+  };
+  await page.goto(
+    "/#build=" + Buffer.from(JSON.stringify(snapshot)).toString("base64url"),
+  );
   await expect(
     page.getByRole("button", { name: "2 users", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -67,7 +92,7 @@ test("model-only link and bad fragments remain editable on a phone", async ({
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/?model=Qwen/Qwen3-4B");
+  await page.goto("/?lang=zh&model=Qwen/Qwen3-4B");
   await expect(
     page.locator("#modelGrid button[aria-pressed=true]"),
   ).toContainText("Qwen3 4B", { timeout: 1500 });
@@ -76,11 +101,15 @@ test("model-only link and bad fragments remain editable on a phone", async ({
   await expect(page.locator("#shareBuild")).toBeDisabled();
   await page.locator("#reveal").click();
   await page.locator("#shareBuild").click();
-  await page.locator("dialog summary").click();
-  await page.getByRole("button", { name: "Model badge" }).click();
+  await page
+    .getByRole("button", { name: "复制 HTML" })
+    .click({ timeout: 2000 });
+  await expect(page.getByRole("dialog").getByRole("status")).toBeVisible();
   const code = await page.evaluate(() => navigator.clipboard.readText());
-  expect(code).toContain("?model=Qwen/Qwen3-4B");
-  expect(code).not.toContain("#build");
+  expect(code).toContain("<table");
+  expect(code).toContain("Qwen3 4B");
+  expect(code).toContain("每人");
+  expect(code).not.toMatch(/#build=|[?&]model=|lang=zh/);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(375);

@@ -10,5 +10,6 @@
 <!-- Benchmarks: confirm your own real run and actual device placement. Append only the sanitized record.
 实测：确认是本人实测并核对设备分配。仅追加脱敏记录。 -->
 
-- [ ] I excluded raw logs, private paths, local startup URLs and vendor photos. / 已排除原始日志、私人路径、本机启动网址和厂商照片。
+- [ ] I excluded raw logs, private paths, local startup URLs and unapproved photos. / 已排除原始日志、私人路径、本机启动网址和未获授权的照片。
+- [ ] Any new hardware images include redistributable WebP files, mappings and source credits. / 新增硬件图片已包含获准分发的 WebP、映射和来源记录。
 - [ ] I ran `npm test` and `npm run build:public` or described what remains untested. / 已运行测试及公开构建，或说明未验证部分。

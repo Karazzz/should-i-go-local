@@ -16,11 +16,14 @@ test("static reports use relative model links, distinguish no-fit and escape mar
   const small = pages.get("reports/Qwen/Qwen3-4B/index.html");
   expect(pages.get("reports/Qwen/Qwen3-4B/badge.svg")).toContain("1/1 GPUs");
   expect(pages.get("reports/Test/large/badge.svg")).toContain("0/1 GPUs");
-  expect(small).toContain('href="../../../?model=Qwen/Qwen3-4B"');
+  expect(small).toContain('href="../../../"');
+  expect(small).not.toContain("Test my build");
   expect(small).toContain("RTX 3090");
   expect(small).toContain("Q4");
   expect(small).toContain("tok/s");
-  expect(pages.get("reports/Test/large/index.html")).toContain("Does not fit");
+  expect(pages.get("reports/Test/large/index.html")).not.toMatch(
+    /Does not fit|RTX 3090/,
+  );
   expect(pages.get("reports/index.html")).toContain("&lt;big&gt;");
   expect(() =>
     reports([{ ...models[0], repo: "../oops" }], [], estimate),

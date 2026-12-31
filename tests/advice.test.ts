@@ -34,6 +34,9 @@ const small = {
   weights: 2,
   context: 8192,
 };
+test("laptop GPUs are excluded from add-in board options", () => {
+  expect(gpuPool([{ ...gpu, segment: "Laptop" }], true)).toEqual([]);
+});
 const coder = {
   ...model,
   name: "Coder",

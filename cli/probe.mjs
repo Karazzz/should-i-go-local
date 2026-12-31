@@ -51,7 +51,7 @@ export function nvidiaCards(text) {
 export function windowsCards(text) {
   return [json(text)]
     .flat()
-    .filter((p) => p?.Name)
+    .filter((p) => p?.Name && !/^Sharing Monitor$/i.test(p.Name))
     .map((p) => card(p.Name, Number(p.Bytes) / gib));
 }
 

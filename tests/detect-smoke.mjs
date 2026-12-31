@@ -78,10 +78,17 @@ try {
       page.on("request", (r) => requests.push(new URL(r.url()).pathname));
       await page.goto(url);
       await page.getByText(/Local scan/).waitFor({ timeout: 5000 });
-      assert.equal(await page.locator('a[href="./reports/"]').count(), 0);
+      assert.equal(await page.locator('a[href="./reports/"]').count(), 1);
+      await page.goto(new URL("/reports/", url).href);
+      await page
+        .getByRole("searchbox", { name: "Search models" })
+        .waitFor({ timeout: 5000 });
       assert(!requests.some((p) => p.startsWith("/hardware/")));
       assert.equal(new URL(page.url()).hash, "");
       const fresh = await browser.newPage();
+      await fresh.route("**/api/detect", (route) =>
+        route.fulfill({ status: 404 }),
+      );
       await fresh.addInitScript(() => {
         const get = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
@@ -98,16 +105,13 @@ try {
       });
       await fresh.goto(new URL("/", url).href);
       const installed = fresh.locator(".chip.installed");
-      assert.match(
-        (await fresh.locator(".detect button").first().getAttribute("title")) ??
-          "",
-        /VRAM/,
-      );
       await fresh
         .getByRole("button", { name: "Detect GPU", exact: true })
         .click();
       assert.equal(await installed.count(), 0);
-      await fresh.getByRole("button", { name: /Use RTX 4090/ }).click();
+      await fresh
+        .getByRole("button", { name: "RTX 4090", exact: true })
+        .click({ timeout: 2000 });
       await installed.first().waitFor();
       assert.equal(await installed.count(), 1);
     } finally {

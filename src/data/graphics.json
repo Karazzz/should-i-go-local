@@ -2626,5 +2626,203 @@
     "pcie": 3,
     "lanes": 16,
     "source": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units#Quadro"
+  },
+  {
+    "name": "RTX 2060 Max-Q 6GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 65,
+    "vram": 6,
+    "bandwidth": 264,
+    "source": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-2060-Max-Q-Graphics-Card.386286.0.html"
+  },
+  {
+    "name": "RTX 3050 Laptop GPU 4GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 80,
+    "vram": 4,
+    "bandwidth": 192,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3050 Laptop GPU 6GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 80,
+    "vram": 6,
+    "bandwidth": 144,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3050 Ti Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 80,
+    "vram": 4,
+    "bandwidth": 192,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3060 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 115,
+    "vram": 6,
+    "bandwidth": 336,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3070 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 125,
+    "vram": 8,
+    "bandwidth": 448,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3070 Ti Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 125,
+    "vram": 8,
+    "bandwidth": 448,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3080 Laptop GPU 8GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 8,
+    "bandwidth": 448,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3080 Laptop GPU 16GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 16,
+    "bandwidth": 448,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 3080 Ti Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 16,
+    "bandwidth": 512,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/"
+  },
+  {
+    "name": "RTX 4050 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 115,
+    "vram": 6,
+    "bandwidth": 192,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+  },
+  {
+    "name": "RTX 4060 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 115,
+    "vram": 8,
+    "bandwidth": 256,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+  },
+  {
+    "name": "RTX 4070 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 115,
+    "vram": 8,
+    "bandwidth": 256,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+  },
+  {
+    "name": "RTX 4080 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 12,
+    "bandwidth": 432,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+  },
+  {
+    "name": "RTX 4090 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 16,
+    "bandwidth": 576,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+  },
+  {
+    "name": "RTX 5050 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 100,
+    "vram": 8,
+    "bandwidth": 384,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+  },
+  {
+    "name": "RTX 5060 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 100,
+    "vram": 8,
+    "bandwidth": 384,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+  },
+  {
+    "name": "RTX 5070 Laptop GPU 8GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 100,
+    "vram": 8,
+    "bandwidth": 384,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+  },
+  {
+    "name": "RTX 5070 Laptop GPU 12GB",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 100,
+    "vram": 12,
+    "bandwidth": 384,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+  },
+  {
+    "name": "RTX 5070 Ti Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 115,
+    "vram": 12,
+    "bandwidth": 672,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+  },
+  {
+    "name": "RTX 5080 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 16,
+    "bandwidth": 896,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+  },
+  {
+    "name": "RTX 5090 Laptop GPU",
+    "brand": "NVIDIA",
+    "segment": "Laptop",
+    "watts": 150,
+    "vram": 24,
+    "bandwidth": 896,
+    "source": "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
   }
 ]

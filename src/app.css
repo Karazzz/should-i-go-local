@@ -123,6 +123,45 @@ dialog .checkRow small {
   width: 100%;
   display: block;
 }
+.detect {
+  display: contents;
+}
+.tower .detect > button {
+  position: absolute;
+  left: 70%;
+  top: 24.5cqw;
+  translate: 0 -50%;
+  width: 30%;
+  min-height: 34px;
+  padding: 5px 2px;
+  font-size: clamp(11px, 4cqw, 13px);
+  line-height: 1.15;
+  background: #d4f9e6;
+  border-color: #75bc98;
+  color: #07533c;
+  box-shadow: 0 2px 5px #0b322c40;
+}
+.tower .detect > button:nth-child(2) {
+  top: 49.5cqw;
+}
+.tower .detect > button:hover {
+  background: #a0f3c6;
+}
+.detect dialog,
+.localScan {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.detect [role="status"] button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  background: #e4f6eb;
+}
+.detect [role="status"] button:hover {
+  background: #c6f4da;
+}
 .sockets,
 .boards {
   display: flex;
@@ -181,6 +220,10 @@ dialog .checkRow small {
   text-shadow: none;
   box-shadow: none;
   background-image: none;
+}
+.chip.target {
+  outline: 2px solid #74ffc1;
+  outline-offset: -2px;
 }
 .ramSticks {
   flex: 1;
@@ -328,6 +371,9 @@ main:has(.longDog) .intro :is(h1, p) {
 .part[draggable="true"] {
   cursor: grab;
 }
+.part.target {
+  outline-offset: -2px;
+}
 #addGpu {
   font-size: 13px;
   padding: 6px 15px;
@@ -335,12 +381,24 @@ main:has(.longDog) .intro :is(h1, p) {
 .part .ownership {
   flex: none;
 }
+.details .component:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
 .specLine {
   display: grid;
-  align-items: center;
   gap: 12px;
-  grid-template-columns: 1.65fr 1fr 1.15fr 1.15fr 1fr 1fr 1fr 32px;
+  grid-template-columns: 1.65fr repeat(5, minmax(0, 1fr));
   font-size: 14px;
+}
+.specLine > div:first-child {
+  grid-row: span 2;
+}
+.specPair {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
 }
 .specLine small {
   display: block;
@@ -355,6 +413,11 @@ main:has(.longDog) .intro :is(h1, p) {
   display: flex;
   gap: 3px 12px;
   flex-wrap: wrap;
+}
+.partLinks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .partLinks a {
   overflow-wrap: anywhere;
@@ -381,19 +444,6 @@ main:has(.longDog) .intro :is(h1, p) {
   min-height: 0;
   font-size: 14px;
   max-width: 100%;
-}
-.specToggle {
-  padding: 6px;
-}
-.moreSpecs {
-  display: flex;
-  gap: 16px 28px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #e3f1e9;
-  font-size: 13px;
 }
 #providers {
   display: flex;
@@ -580,7 +630,7 @@ main:has(.longDog) .intro :is(h1, p) {
 }
 .optionRow {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 230px minmax(0, 1fr);
   gap: 14px;
   border-top: 1px solid #ffffff20;
   padding: 12px 0;
@@ -631,7 +681,7 @@ main:has(.longDog) .intro :is(h1, p) {
 .recommendation:focus-within {
   border-color: currentColor;
 }
-.recommendation .explain {
+.recommendations .explain {
   border: 1px solid #a3cfbd;
 }
 .visuallyHidden {
@@ -642,15 +692,19 @@ main:has(.longDog) .intro :is(h1, p) {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.optionRow:last-child {
+#performance > .optionRow:last-child {
   padding-bottom: 0;
+}
+.hub-launch {
+  margin: 5px 0 0;
 }
 @media (max-width: 1030px) {
   .specLine {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .specLine .specToggle {
-    justify-self: end;
+  .specLine > div:first-child {
+    grid-row: auto;
+    grid-column: 1/-1;
   }
   .settings .fields {
     display: grid;
@@ -675,8 +729,8 @@ main:has(.longDog) .intro :is(h1, p) {
   .specLine {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .specLine > div:first-child {
-    grid-column: 1/3;
+  .specPair:last-child {
+    display: contents;
   }
   .optionRow,
   .assessmentControls .optionRow {

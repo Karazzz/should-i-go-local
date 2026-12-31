@@ -27,11 +27,12 @@ async function main(args) {
     return serveMcp(() => (facts ??= probe()));
   }
   if (!args.length || (args.length === 1 && args[0] === "--no-open")) {
-    const payload = encodeURIComponent(JSON.stringify(probe()));
+    const facts = probe();
+    const payload = encodeURIComponent(JSON.stringify(facts));
     const site = JSON.parse(
       gunzipSync(Buffer.from(__SITE__, "base64")).toString("utf8"),
     );
-    const { url } = await listen(site);
+    const { url } = await listen(site, () => facts);
     const target = url + "#detect=" + payload;
     console.log(target);
     console.error(

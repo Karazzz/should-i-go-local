@@ -150,50 +150,106 @@ export function Launch({
 }) {
   const { t } = useLocale();
   const run = commands(estimate, parts);
-  return (
-    <details className="hub-launch">
-      <summary>{t("Run locally", "在本地运行")}</summary>
-      {!run ? (
-        <div>
-          {t(
-            "No command available. Check memory and runtime support.",
-            "暂无可用命令，请检查内存容量和推理软件兼容性。",
-          )}
-        </div>
-      ) : (
+  const desktop =
+    estimate.users === 1 &&
+    (estimate.fit === "single" || estimate.fit === "cpu");
+  const terminal = run && (
+    <>
+      {run.ollama && desktop && (
         <>
-          <div>
-            llama.cpp · {t("4K tokens per user", "每人 4K 词元")} ·{" "}
-            {run.template
-              ? t(
-                  "Template: replace the file path with your compatible local GGUF.",
-                  "模板：请把文件路径替换为本地兼容的 GGUF。",
-                )
-              : t(
-                  "Running this may download model weights from Hugging Face.",
-                  "运行时可能从 Hugging Face 下载模型权重。",
-                )}
-          </div>
-          <Command key={run.llama} text={run.llama} />
-          <div>
+          <p>
+            <a
+              href="https://ollama.com/download"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("Install Ollama", "安装 Ollama")} ↗
+            </a>
             {t(
-              "Verify model support and device order with llama-cli --list-devices. Layer placement is approximate.",
-              "请确认模型兼容性，用 llama-cli --list-devices 核对设备顺序。层分配仅为估算。",
+              ", then run this in a terminal. Ollama downloads the model if needed and uses its own context and device settings.",
+              "，然后在终端运行下方命令。Ollama 会按需下载模型，并自行设置上下文和设备。",
             )}
-          </div>
-          {run.ollama && (
-            <>
-              <div>
-                {t(
-                  "Ollama may download weights and uses its own context and device settings.",
-                  "Ollama 可能下载权重，并使用自己的上下文和设备设置。",
-                )}
-              </div>
-              <Command key={run.ollama} text={run.ollama} />
-            </>
-          )}
+          </p>
+          <Command key={run.ollama} text={run.ollama} />
         </>
       )}
-    </details>
+      <p>
+        <a
+          href="https://github.com/ggml-org/llama.cpp/releases"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t("Install llama.cpp", "安装 llama.cpp")} ↗
+        </a>
+        {t(
+          ", then run this in a terminal (4K per user). ",
+          "，然后在终端运行下方命令（每人 4K 上下文）。",
+        )}
+        {run.template
+          ? t(
+              `Template: first download a compatible Q${estimate.quant} GGUF for ${estimate.model.name} and replace the file path below.`,
+              `命令模板：请先下载 ${estimate.model.name} 兼容的 Q${estimate.quant} GGUF 文件，并替换下方路径。`,
+            )
+          : t(
+              "This can download model weights from Hugging Face.",
+              "执行时可能从 Hugging Face 下载模型权重。",
+            )}
+      </p>
+      <Command key={run.llama} text={run.llama} />
+    </>
+  );
+  return (
+    <div className="optionRow" role="region" aria-labelledby="launchTitle">
+      <b id="launchTitle">{t("Run it now", "立即运行")}</b>
+      <div className="hub-launch">
+        {!run || estimate.grade === "no" ? (
+          <p>
+            {t(
+              "No recommended launch for this setup. Check memory and software support, or try a smaller model.",
+              "当前配置暂无推荐的启动方案。请检查容量和软件兼容性，或尝试更小的模型。",
+            )}
+          </p>
+        ) : desktop ? (
+          <>
+            <ol>
+              <li>
+                <a
+                  href="https://lmstudio.ai/download"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Download and install LM Studio", "下载并安装 LM Studio")}{" "}
+                  ↗
+                </a>
+              </li>
+              <li>
+                {t("In Discover, search for ", "在 Discover 中搜索 ")}
+                <b>{estimate.model.name}</b>
+                {t(
+                  ` and download a compatible Q${estimate.quant} GGUF if available.`,
+                  `，如有兼容的 Q${estimate.quant} GGUF 文件，请下载。`,
+                )}
+              </li>
+              <li>
+                {t(
+                  "Open Chat, select the downloaded model and send a message.",
+                  "打开 Chat，选择已下载的模型，发送第一条消息。",
+                )}
+              </li>
+            </ol>
+            <div className="terminal">
+              <b>
+                {t("Terminal commands", "终端命令")} ·{" "}
+                {run.ollama && "Ollama / "}
+                llama.cpp
+              </b>
+              {terminal}
+            </div>
+          </>
+        ) : (
+          terminal
+        )}
+      </div>
+    </div>
   );
 }

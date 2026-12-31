@@ -1,4 +1,88 @@
 import { test, expect } from "@playwright/test";
+test("installed GPUs move to empty slots and swap with their prices and ownership", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const boards = page.locator(".tower .board");
+  const rows = page.locator("#parts .part");
+  await page.locator("#search").fill("RTX 3090");
+  await page.locator("#list button").first().click();
+  await rows.nth(1).getByText("Buy").click();
+  await page.locator(".editPrice").click();
+  await page.locator("#actualPrice").fill("725");
+  await page.locator("dialog button[type=submit]").click();
+
+  await boards.first().dragTo(boards.nth(1));
+  await expect(rows.nth(1)).toContainText("Empty", { timeout: 1000 });
+  await expect(rows.nth(2)).toContainText("RTX 3090");
+  await page.locator("#search").fill("RTX 4090");
+  await page.locator("#list button").first().click();
+  await rows.nth(2).dragTo(rows.nth(1).locator("span"));
+  await expect(boards).toHaveText(["RTX 3090", "RTX 4090"]);
+  await expect(rows.nth(1)).toContainText("$725");
+  await expect(rows.nth(1).getByText("Buy")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(rows.nth(2).getByText("Owned")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator(".settings .costs")).toContainText("$725");
+});
+
+test("CPU slot zero can move and swap between the case and list without losing RAM", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#addCpu").click();
+  await page.locator(".library .tabs").getByText("CPU").click();
+  const cpus = page.locator("#list button");
+  const sockets = page.locator(".tower .socket");
+  const rows = page.locator("#parts .part");
+  await cpus.first().click();
+  await page.locator("input[name=ram]").fill("96");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await rows.first().dragTo(sockets.nth(1));
+  await expect(rows.first()).toContainText("Empty", { timeout: 1000 });
+  await expect(sockets.nth(1)).toHaveText("9950X");
+  await cpus.nth(1).click();
+  await sockets.first().dragTo(rows.nth(1));
+  await expect(sockets).toHaveText(["9950X", "14900K"]);
+  await expect(page.locator("input[name=ram]").first()).toHaveValue("96");
+  await expect(page.locator("input[name=ram]").last()).toHaveValue("32");
+});
+
+test("slot dragging highlights only valid destinations and rejects cross-type drops", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#list button").first().click();
+  await page.locator(".library .tabs").getByText("CPU").click();
+  await page.locator("#list button").first().click();
+  const board = page.locator(".tower .board").first();
+  const socket = page.locator(".tower .socket");
+  const before = await page.locator("#parts").innerText();
+  await board.hover();
+  await page.mouse.down();
+  await socket.hover();
+  await expect
+    .soft(page.locator(".tower .board").last())
+    .toHaveCSS("outline-style", "solid", { timeout: 1000 });
+  await expect
+    .soft(page.locator("#parts .part").last())
+    .toHaveCSS("outline-style", "solid", { timeout: 1000 });
+  await expect(socket).toHaveCSS("outline-style", "none");
+  await page.mouse.up();
+  await expect(page.locator(".tower .board").last()).toHaveCSS(
+    "outline-style",
+    "none",
+  );
+  await socket.dragTo(board);
+  await board.dragTo(page.locator("#parts .part").first());
+  expect(await page.locator("#parts").innerText()).toBe(before);
+});
+
 test("GPU clicks grow the case and refill a hole before adding slots", async ({
   page: p,
 }) => {
@@ -446,7 +530,7 @@ test("automatic quantization and all recommendation options remain visible as fi
   await expect(options).toHaveCount(count);
   await expect(option("代码审查")).toHaveAttribute("data-recommended", "false");
 });
-test("CPU report shows desktop and server tools and ends with use cases in both languages", async ({
+test("CPU report explains software and places upgrades after use cases in both languages", async ({
   page: p,
 }) => {
   await p.goto("/");
@@ -464,7 +548,11 @@ test("CPU report shows desktop and server tools and ends with use cases in both 
       /Task suggestions estimate|Planning estimate at 4K|Low confidence:/,
       { timeout: 500 },
     );
-  const software = panel.getByRole("list", { name: "Software" });
+  const software = panel.getByRole("list", { name: "Software Recommended" });
+  const help = panel.locator(".recommendations .optionRow > b .help");
+  await expect(help).toBeVisible({ timeout: 1000 });
+  await help.focus();
+  await expect(p.getByRole("tooltip")).toContainText(/load the model.*chat/i);
   for (const name of [
     "Ollama",
     "LM Studio",
@@ -484,8 +572,15 @@ test("CPU report shows desktop and server tools and ends with use cases in both 
     /场景推荐依据|按 4K 上下文和内存带宽估算|估算不确定性较高/,
   );
   await expect(
-    panel.locator(".recommendations:last-child .optionRow:last-child"),
+    panel.locator(".recommendations .optionRow:last-child"),
   ).toContainText("使用场景");
+  await expect(panel.locator(".recommendations + :last-child")).toContainText(
+    "立即运行",
+  );
+  await help.click();
+  await expect(p.getByRole("tooltip")).toHaveText(
+    "仅仅下载模型还不能使用它。你需要安装配套的软件来加载模型，并提供聊天界面。",
+  );
   await panel
     .getByRole("listitem")
     .filter({ hasText: "LM Studio" })
@@ -667,7 +762,7 @@ test("two steps, live electricity, device slots and return drag end at performan
   ).toHaveAttribute("id", "daily");
   await p.locator("#daily").fill("4");
   await expect(p.locator("#electricity")).toHaveText("$5.88");
-  await p.locator(".specToggle").click();
+  await expect(p.locator(".specToggle")).toHaveCount(0);
   await expect(p.locator(".component")).toContainText("PCIe");
   await card.click();
   for (let i = 0; i < 3; i++) {
@@ -722,6 +817,18 @@ test("dedicated industrial and workstation filters only show matching hardware",
   await p.locator("#segment").selectOption("Industrial");
   await expect(p.locator("#list button").first()).toBeVisible();
   await expect(p.locator("#list")).not.toContainText("RTX 3090");
+  for (const [kind, part] of [
+    ["GPU", "RTX 2060 Max-Q"],
+    ["CPU", "4900HS"],
+  ]) {
+    await p.locator(".library .tabs").getByText(kind).click();
+    await expect(p.locator('#segment option[value="Laptop"]')).toHaveCount(1, {
+      timeout: 1000,
+    });
+    await p.locator("#segment").selectOption("Laptop");
+    await expect(p.locator("#list")).toContainText(part);
+    await expect(p.locator("#list")).not.toContainText(/RTX 3090|EPYC/);
+  }
 });
 test("edited custom GPU price only affects one card", async ({ page: p }) => {
   await p.goto("/");
@@ -766,9 +873,14 @@ test("drag → performance with unknown price → owned → reset", async ({
   await p.locator("#actualPrice").fill("7200");
   await p.locator("dialog button[type=submit]").click();
   await expect(p.locator(".settings .costs")).toContainText("$7,200");
-  await expect(
-    p.locator("#modelGrid button").filter({ hasText: "Llama 3.3 70B" }),
-  ).toBeDisabled();
+  const large = p
+    .locator("#modelGrid button")
+    .filter({ hasText: "Llama 3.3 70B" });
+  await expect(large).toContainText("Not enough memory");
+  await expect(large).toBeEnabled({ timeout: 1000 });
+  await large.click();
+  await expect(p.locator("#performance")).toContainText("Llama 3.3 70B");
+  await expect(p.locator(".hub-launch")).toContainText("No recommended launch");
   await p.locator("#parts").getByText("Owned").click();
   await expect(p.locator(".settings .costs strong").last()).toHaveText("$0");
   await p.locator("#reset").click();
@@ -799,8 +911,8 @@ test("mobile report stays local with no usage import or comparison in either lan
   await expect(p.locator("#performance")).toBeVisible();
   await expect(p.locator("body")).not.toContainText(/AI usage|compare costs/i);
   await p.locator("#lang").click();
-  await expect(p.locator("h1")).toHaveText("我该在本地跑 AI 吗？");
-  await expect(p.locator("#reveal")).toHaveText("我该在本地跑 AI 吗？");
+  await expect(p.locator("h1")).toHaveText("我该本地部署吗？");
+  await expect(p.locator("#reveal")).toHaveText("我该本地部署吗？");
   await expect(p.locator("#rating")).toHaveText(/^(Yes 😎|Maybe 🤔|No 😢)$/);
   await p.locator("#list button").first().click();
   await p.locator("#reveal").click();
@@ -809,13 +921,9 @@ test("mobile report stays local with no usage import or comparison in either lan
   );
   await expect(p.locator("#performance")).toContainText("生成速度");
   await expect(p.locator("body")).not.toContainText(/AI 用量|对比费用|回本/);
-  await expect(p.locator(".bench input[type=file]")).toHaveAttribute(
-    "accept",
-    ".json,application/json",
+  await expect(p.locator("input[type=file],#usageToggle,#verdict")).toHaveCount(
+    0,
   );
-  await expect(
-    p.locator("input[type=file]:not(.bench input),#usageToggle,#verdict"),
-  ).toHaveCount(0);
   expect(requests).toEqual([]);
 });
 test("the taller model list fits desktop and narrow mobile screens", async ({

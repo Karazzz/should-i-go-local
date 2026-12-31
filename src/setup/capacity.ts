@@ -36,6 +36,31 @@ export type Part = {
   source?: string;
 };
 export type Rig = (Part | null)[];
+const colors = new Map([
+  ["AMD", "#9f3b34"],
+  ["NVIDIA", "#427729"],
+  ["Intel", "#156294"],
+]);
+export const partColor = (p: Part) => colors.get(p.brand) ?? "#574182";
+export function category(p: Part) {
+  if (p.segment) return p.segment;
+  if (p.type === "CPU") {
+    if (/Threadripper|Xeon W/i.test(p.name)) return "Workstation";
+    if (/EPYC|Xeon/i.test(p.name)) return "Server";
+    return "Desktop";
+  }
+  if (
+    /Server Edition|Instinct|Tesla|^([ABHL]\d|T4$|GB\d)|V[67]\d\d$/.test(p.name)
+  )
+    return "Server";
+  if (
+    /Quadro|Radeon (AI )?Pro|Arc Pro|RTX (A|PRO)|Ada Generation|^T\d{3,}/.test(
+      p.name,
+    )
+  )
+    return "Workstation";
+  return "Desktop";
+}
 export type Model = {
   name: string;
   repo: string;
@@ -101,7 +126,7 @@ export const hardware: Part[] = [
     .map((c) => ({
       ...c,
       ...productDetails(c.name),
-      ram: 32,
+      ram: c.segment === "Laptop" ? undefined : 32,
       type: "CPU" as const,
       currency: "USD" as const,
       owned: true,

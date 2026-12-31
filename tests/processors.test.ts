@@ -1,10 +1,37 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
+import { category, hardware } from "../src/setup/capacity";
 
 const file = "src/data/processors.json";
 const cpus: Record<string, unknown>[] = existsSync(file)
   ? JSON.parse(readFileSync(file, "utf8"))
   : [];
+
+test("mobile CPUs keep their own power and ISA without assuming installed memory", () => {
+  const laptops = hardware.filter(
+    (p) => p.type === "CPU" && category(p) === "Laptop",
+  );
+  expect(laptops.find((p) => p.name === "AMD Ryzen 9 4900HS")).toMatchObject({
+    cores: 8,
+    threads: 16,
+    watts: 35,
+    avx512: false,
+    memorySpeed: 3200,
+    channels: 2,
+  });
+  expect(laptops.find((p) => p.name === "Intel Core i7-12700H")).toMatchObject({
+    cores: 14,
+    threads: 20,
+    watts: 45,
+    avx512: false,
+  });
+  for (const cpu of laptops) {
+    expect(cpu.ram, cpu.name).toBeUndefined();
+    expect(cpu.vram, cpu.name).toBeUndefined();
+  }
+  expect(hardware.find((p) => p.name === "AMD Ryzen 9 7950X")?.ram).toBe(32);
+});
+
 test("more desktop AVX2 choices include AM4, AM5 and LGA1700", () => {
   for (const name of [
     "AMD Ryzen 5 5600X3D",
