@@ -8,11 +8,14 @@ sources for authors, revisions and changes. Adapted data from Debarshi Das
 (_gpu-specs_) is credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Adaptations of Wikipedia contributors' tables retain
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Keep these
-credits and the source notes with redistributions. The CPU catalog uses
-manufacturer tables collected in Felix Steinke's CPU Specification Dataset
-(upstream lists AGPL-3.0; see the CPU source notes). Review redistribution
-terms for this data before publication. The project code license
-does not replace the terms for third-party data.
+credits and the source notes with redistributions.
+
+The [CPU catalog](src/data/processors.json) includes an adaptation of the
+AMD and Intel tables from Felix Steinke's CPU Specification Dataset. We
+distribute that adaptation under the upstream [GNU AGPL v3](LICENSES/AGPL-3.0.txt).
+Keep the license, [source and change notes](docs/cpu-sources.md), editable
+catalog and [rebuild script](scripts/collect-cpu.py) together. The MIT
+license covers project code; third-party data and images retain their own terms.
 
 ## UI
 

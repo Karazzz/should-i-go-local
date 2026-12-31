@@ -1,4 +1,9 @@
 .superpowers/
+/Plan.md
+/AGENT.md
+/AGENTS.md
+/docs/superpowers/
+/pricing/
 node_modules/
 dist/
 playwright-report/

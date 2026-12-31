@@ -41,11 +41,7 @@ jobs:
           node tests/detect-smoke.mjs "$exe"
           curl -fsSL "https://raw.githubusercontent.com/nodejs/node/$(node -v)/LICENSE" -o cli/out/NODE-LICENSE.txt
           cp docs/cli.md cli/out/
-          mkdir -p cli/out/docs
-          cp dist/docs/*.md cli/out/docs/
-          for notice in LICENSE* NOTICE* THIRD_PARTY*; do
-            if [ -f "$notice" ]; then cp "$notice" cli/out/; fi
-          done
+          cp -R dist/{docs,LICENSE,LICENSES,THIRD_PARTY.md,src,scripts} cli/out/
       - uses: actions/upload-artifact@v4
         with:
           name: should-i-go-local-${{ runner.os }}-${{ runner.arch }}
@@ -68,6 +64,8 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           for dir in artifacts/*; do
-            (cd "$dir" && chmod +x should-i-go-local-* && zip -r "../../$(basename "$dir").zip" ./*)
+            (cd "$dir" && sha256sum -c ./*.sha256 && chmod +x "$(find . -type f -name 'should-i-go-local-*' ! -name '*.sha256')")
+            (cd artifacts && zip -r "../$(basename "$dir").zip" "$(basename "$dir")")
           done
-          gh release create "$GITHUB_REF_NAME" ./*.zip --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes
+          sha256sum ./*.zip > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" ./*.zip SHA256SUMS --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes

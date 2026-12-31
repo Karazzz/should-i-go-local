@@ -38,10 +38,18 @@ test("installed parts show aligned specs and editable memory without expanding",
   }
   for (const width of [1280, 800, 320]) {
     await page.setViewportSize({ width, height: 800 });
-    const memory = (await graphics.getByText("96 GB").boundingBox())!;
-    const pcie = (await graphics.getByText("Gen 5").boundingBox())!;
+    // Focusing a memory input can scroll the page between two boundingBox calls.
+    const values = await graphics.getByText(/^(96 GB|Gen 5)$/).evaluateAll(
+      (nodes) =>
+        nodes.map((node) => {
+          const { x, top, bottom } = node.getBoundingClientRect();
+          return { text: node.textContent, x, top, bottom };
+        }),
+    );
+    expect(values.map((value) => value.text)).toEqual(["96 GB", "Gen 5"]);
+    const [memory, pcie] = values;
     expect(pcie.x).toBeCloseTo(memory.x);
-    expect(pcie.y).toBeGreaterThan(memory.y + memory.height);
+    expect(pcie.top).toBeGreaterThan(memory.bottom);
     expect(
       await details.evaluate((el) => el.scrollWidth <= el.clientWidth),
     ).toBe(true);

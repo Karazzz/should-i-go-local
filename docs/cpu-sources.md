@@ -7,6 +7,17 @@ desktop models, 24 Ryzen Threadripper models (including PRO), 30 AMD EPYC,
 selection of common desktop and high-core-count options. Order is editorial;
 there is no sales or benchmark ranking.
 
+## Redistribution
+
+The upstream repository supplies [GNU AGPL v3](../LICENSES/AGPL-3.0.txt)
+and lists no separate license in the dataset directory. We apply those
+terms to our adaptation of its AMD and Intel tables. On 2026-12-29 we
+selected models, normalized names and units and converted the CSV fields
+to JSON. On 2026-12-31 we added laptop models and their memory defaults.
+The Wikipedia contributions identified below retain CC BY-SA 4.0.
+The [editable catalog](../src/data/processors.json) and
+[collector](../scripts/collect-cpu.py) accompany the application.
+
 ## Inputs
 
 The numeric specifications and model URLs come from Felix Steinke's

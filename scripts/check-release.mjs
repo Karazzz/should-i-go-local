@@ -7,6 +7,12 @@ assert(!existsSync("dist/hardware"), "Public builds must omit vendor photos");
 assert.match(read("dist/index.html"), /src="\.\/assets\//);
 for (const source of ["gpu", "cpu", "model", "techpowerup"])
   assert(existsSync(`dist/docs/${source}-sources.md`));
+for (const file of [
+  "LICENSES/AGPL-3.0.txt",
+  "src/data/processors.json",
+  "scripts/collect-cpu.py",
+])
+  assert.equal(read(`dist/${file}`), read(file), `Missing or stale ${file}`);
 for (const m of models) {
   assert.match(read(`dist/reports/${m.repo}/badge.svg`), /Estimated Q4 fit/);
   assert(
