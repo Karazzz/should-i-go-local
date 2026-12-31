@@ -118,7 +118,12 @@ export function estimate(
   const preferred = options
     .filter((v) => v.bits >= 2 && v.bits <= 4)
     .sort((a, b) => b.bits - a.bits);
-  const candidates = preferred.length ? preferred : options;
+  const higher = options.filter((v) => v.bits > 4);
+  const candidates = preferred.length
+    ? preferred
+    : higher.length
+      ? higher
+      : options;
   const selected =
     candidates.find((v) => !parts.length || v.gb + cache <= capacity) ??
     candidates.reduce((a, b) => (a.gb <= b.gb ? a : b));
@@ -260,8 +265,11 @@ export function memoryCharts(x: Estimate) {
   const lengths = new Map<string, number>();
   for (let tokens = minContext; tokens < x.model.context; tokens *= 2)
     lengths.set(formatContext(tokens), tokens);
-  if (x.context) lengths.set(formatContext(x.context), x.context);
-  lengths.set(formatContext(x.model.context), x.model.context);
+  // A 4K bar must always cost 4096 tokens, even when 4731 would fit.
+  for (const tokens of [x.context, x.model.context]) {
+    const k = Math.floor(tokens / 1024);
+    if (k) lengths.set(formatContext(tokens), k * 1024);
+  }
   const context = [...lengths]
     .sort((a, b) => a[1] - b[1])
     .map(([label, tokens]) => bar(label, x.weights, tokens));

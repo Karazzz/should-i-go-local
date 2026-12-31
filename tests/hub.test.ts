@@ -38,6 +38,32 @@ const responses = (...data: unknown[]) =>
   );
 
 describe("public HF model import", () => {
+  it("keeps LoRA adapters and CLIP projectors out of the model inventory", () => {
+    const result = parseModel(
+      repo,
+      {
+        ...info,
+        siblings: [
+          { rfilename: "a-lora-Q4_K_M.gguf", size: 1e8 },
+          { rfilename: "clip-Q8_0.gguf", size: 2e8 },
+          { rfilename: "model-Q4_K_M.gguf", size: 5e9 },
+        ],
+      },
+      config,
+    );
+    expect(result.variants?.map((v) => v.file)).toEqual(["model-Q4_K_M.gguf"]);
+  });
+  it("accepts a measured Q3-only conversion without a parameter total", async () => {
+    const request = responses(
+      { ...gguf, siblings: [{ rfilename: "model-Q3_K_M.gguf", size: 4e9 }] },
+      info,
+      config,
+    );
+    const result = await fetchModel(gguf.id, request);
+    expect(result.variants).toMatchObject([{ bits: 3, gb: 4 }]);
+    expect(result.q4Source).toBe("estimate");
+    expect(result.ggufFile).toBeUndefined();
+  });
   it("uses complete quantizations only, with one preferred file per bit depth", () => {
     const result = parseModel(
       repo,

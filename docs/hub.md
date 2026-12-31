@@ -7,7 +7,7 @@ Confirmation requests public JSON from `huggingface.co`: model metadata, then `c
 The importer supports dense causal text models with a standard attention layout and at least 4,096 tokens of context. It rejects gated models, adapters and unsupported configurations such as MoE or multimodal models. The catalog may have manually reviewed entries beyond these limits.
 
 - **File sizes:** the importer groups complete GGUF variants by bit depth. It prefers Q4_K_M for four-bit weights and counts each numbered shard once. See [quantization sources](model-sources.md) for the selection rules. Sizes use decimal GB. To use a specific conversion, import its GGUF repo directly.
-- **Estimated Q4:** if no qualifying file exists, use the reported parameter count × 0.625 bytes (approximately five bits per parameter including overhead). This does not establish the availability of a conversion. Runtime buffers and KV cache consume additional memory.
+- **Estimated Q4:** without a Q4 file, use the reported parameter count × 0.625 bytes (approximately five bits per parameter including overhead). If the total is missing, approximate the Q4 sorting value from the nearest measured bit depth: file size × 5 / (bits + 1). Available files retain their measured sizes for the charts and launch checks. A sorting estimate does not establish the availability of a conversion.
 
 ## Commands
 
@@ -25,7 +25,7 @@ For the original Qwen3 dense series, the checked Q4_K_M sources are [4B](https:/
 
 支持标准注意力结构、上下文不少于 4096 词元的稠密因果文本生成模型。受限仓库、适配器、混合专家、多模态等不支持自动导入。目录中可包含另行核验的模型。
 
-优先取当前仓库 Q4_K_M 等常用 Q4 文件的实际大小，分片需齐全，按十进制 GB 统计。没有合适文件时按参数量 × 0.625 字节估算，并标注“Q4 估算”。估算无法保证有对应量化文件。运行时还需要缓存和额外内存。
+优先取当前仓库 Q4_K_M 等常用 Q4 文件的实际大小，分片需齐全，按十进制 GB 统计。没有 Q4 时按参数量 × 0.625 字节估算；参数量也缺失时，用最接近的量化档位大小 × 5 /（位数 + 1）作为排序依据，标注“Q4 估算”。图表和启动检查仍使用已有文件的实际大小。运行时还需要缓存和额外内存。
 
 **立即运行**要求有匹配的单文件 GGUF、受支持的稠密模型架构和可行的硬件配置。容量不足、判定为 No、非 CPU 部署混用不同厂商的显卡、分片文件、兼容性未确认或权重达到 100 GB 时，显示**部署指南**。100 GB 是提醒核对磁盘空间和下载量的保守阈值。运行前请检查来源、许可证、设备顺序和推理后端。复制命令不会执行或安装软件。`-hf` 和 `-hff` 指定仓库及文件，执行时可能下载权重。llama.cpp 按每人 4K 词元配置，多人模式在本机回环地址启动服务；Ollama 自行管理上下文与设备。
 

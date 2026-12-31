@@ -101,6 +101,21 @@ test("includes the usable context between presets without duplicate labels near 
     "16K",
   ]);
 });
+test("4K preset costs exactly 4096 tokens even when 4700 fit", () => {
+  const x = estimate([{ ...gpu, vram: 6.62 }], model);
+  expect(x.context).toBeGreaterThan(4600);
+  expect(memoryCharts(x).context[0].gb).toBeCloseTo(6.53687, 4);
+});
+test("prefers usable Q8 over IQ1 when neither Q4 nor Q3 are published", () => {
+  const variants = [1, 8].map((bits) => ({
+    bits,
+    gb: bits,
+    repo: model.repo,
+    file: `model-Q${bits}_0.gguf`,
+    format: `Q${bits}_0`,
+  }));
+  expect(estimate([gpu], { ...model, variants }).quant).toBe(8);
+});
 test.each([
   [4, 0.75, 50, "yes"],
   [4, 0.749, 50, "maybe"],

@@ -79,7 +79,7 @@ export function quantFile(path: unknown) {
       .some(
         (p) => !/^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/.test(p) || p.endsWith("."),
       ) ||
-    /mmproj|adapter|projector|imatrix|dspark|dflash|eagle\d*|draft|(?:^|[./_-])(?:vision(?!-\d+B)|mtp|engram|vocab|audio|tokenizer)(?:[./_-]|$)/i.test(
+    /mmproj|adapter|projector|imatrix|dspark|dflash|eagle\d*|draft|(?:^|[./_-])(?:lora|clip|vision(?!-\d+B)|mtp|engram|vocab|audio|tokenizer)(?:[./_-]|$)/i.test(
       path,
     )
   )
@@ -217,19 +217,21 @@ export function parseModel(
   );
   const variants = selectVariants(readVariants(repo, files));
   const q4 = variants.find((v) => v.bits === 4);
+  const total = record(info.safetensors).total ?? record(info.gguf).total;
+  // Missing parameter totals: derive a rough Q4 sorting baseline only.
+  // The estimator and launcher use the measured files, never this projection.
+  const nearest = variants
+    .slice()
+    .sort((a, b) => Math.abs(a.bits - 4) - Math.abs(b.bits - 4))[0];
   const size = q4
     ? { ggufFile: q4.file, weights: q4.gb, q4Source: "gguf" as const }
     : {
         q4Source: "estimate" as const,
         // Approximate five bits/parameter including scales and higher precision tensors.
         weights:
-          (integer(
-            record(info.safetensors).total ?? record(info.gguf).total,
-            10e12,
-            1e6,
-          ) *
-            0.625) /
-          1e9,
+          total == null && nearest
+            ? (nearest.gb * 5) / (nearest.bits + 1)
+            : (integer(total, 10e12, 1e6) * 0.625) / 1e9,
       };
   const date =
     typeof info.createdAt === "string" ? info.createdAt.slice(0, 10) : "";
