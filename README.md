@@ -1,5 +1,7 @@
 # Should I Go Local?
 
+[![No Claude](https://img.shields.io/badge/NO-CLAUDE-d97757?style=for-the-badge&logo=anthropic&logoColor=white)](#declaude)
+[![Go Local](https://img.shields.io/badge/GO-LOCAL-16a34a?style=for-the-badge&logo=ollama&logoColor=white)](#declaude)
 ![GPUs: 268](https://img.shields.io/badge/GPUs-268-087552) ![CPUs: 199](https://img.shields.io/badge/CPUs-199-087552) ![Models: 109](https://img.shields.io/badge/Models-109-087552)
 
 <details name="language">
