@@ -1,4 +1,24 @@
 import { test, expect } from "@playwright/test";
+test("the calculator and nested reports load the same favicon", async ({
+  page,
+}) => {
+  const icons = new Set<string>();
+  for (const path of ["/", "/reports/", "/reports/Qwen/Qwen3-4B/"]) {
+    await page.goto(path);
+    const link = page.locator('link[rel~="icon"]');
+    await expect(link).toHaveCount(1, { timeout: 1000 });
+    icons.add(
+      await link.evaluate(async (el: HTMLLinkElement) => {
+        const image = new Image();
+        image.src = el.href;
+        await image.decode();
+        return image.src;
+      }),
+    );
+  }
+  expect(icons.size).toBe(1);
+});
+
 test("quick reference keeps direct links and filters compatible GPUs", async ({
   page,
 }) => {

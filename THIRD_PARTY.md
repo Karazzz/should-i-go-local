@@ -47,5 +47,6 @@ Standalone executables also contain Node.js. Distribute the corresponding
 Node license and bundled notices alongside each executable. The binary
 workflow includes them. Hardware names and trademarks belong to their
 respective owners. Approved [hardware photos](docs/photo-sources.md) may ship
-with the source and retain their own terms. Public site builds use illustrations.
+with the source and retain their own terms. The [hosted calculator](https://www.karazdigital.com/go-local/)
+displays catalog photos where available. The `build:public` target uses illustrations.
 Model repositories and their weights have their own terms.

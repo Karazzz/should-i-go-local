@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 test("installed GPUs move to empty slots and swap with their prices and ownership", async ({
   page,
@@ -183,21 +184,22 @@ test("the hardware library uses photos and discloses family images", async ({
   page: p,
 }) => {
   await p.goto("/");
-  const illustrated = (await p.locator("#list .drawing").count()) > 0;
+  const hasPhotos = existsSync("dist/hardware");
   for (const tab of ["GPU", "CPU"]) {
     await p.locator(".library .tabs").getByText(tab).click();
     const items = p.locator("#list button");
-    await expect(items.locator(illustrated ? ".drawing" : "img")).toHaveCount(
-      await items.count(),
-      {
-        timeout: 750,
-      },
-    );
-    await expect(items.locator(illustrated ? "img" : ".drawing")).toHaveCount(
-      0,
-    );
+    const total = await items.count();
+    await p.locator("#segment").selectOption("Laptop");
+    const laptops = await items.count();
+    expect(laptops).toBeGreaterThan(0);
+    await expect(items.locator(".drawing")).toHaveCount(laptops);
+    await expect(items.locator("img")).toHaveCount(0);
+    await p.locator("#segment").selectOption("");
+    const photos = hasPhotos ? total - laptops : 0;
+    await expect(items.locator("img")).toHaveCount(photos);
+    await expect(items.locator(".drawing")).toHaveCount(total - photos);
   }
-  if (illustrated) {
+  if (!hasPhotos) {
     await expect(p.locator("#list .familyImage")).toHaveCount(0);
     return;
   }

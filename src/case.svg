@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -8 300 300" width="64" height="64">
+  <title>PC</title>
+  <!-- Square, small-size version of the case in Art.tsx. -->
+  <defs>
+    <g id="fan">
+      <circle r="30" fill="#131e1b" stroke="#85deb6" stroke-width="8"/>
+      <path fill="#51605b" d="M0 0Q-25-9-13-22L-6-25ZM0 0Q25 9 13 22L6 25ZM0 0Q9-25 22-13L25-6ZM0 0Q-9 25-22 13L-25 6Z"/>
+      <circle r="8" fill="#acfed8"/>
+    </g>
+  </defs>
+  <path fill="#11211e" d="M68 253h25v17H68zm169 0h25v17h-25z"/>
+  <path fill="#687973" d="M49 38L107 10H333L276 38Z"/>
+  <path fill="#253731" d="M276 38l57-28v222l-57 29z"/>
+  <g transform="matrix(.75 -.36 0 1 304 65)">
+    <use href="#fan"/>
+    <use href="#fan" y="69"/>
+    <use href="#fan" y="138"/>
+  </g>
+  <rect x="48" y="37" width="230" height="225" rx="5" fill="#253731"/>
+  <rect x="60" y="49" width="206" height="201" rx="3" fill="#111d1a" stroke="#75847e" stroke-width="6"/>
+  <rect x="105" y="60" width="137" height="140" rx="4" fill="#2b3c37"/>
+  <use href="#fan" x="96" y="92"/>
+  <path stroke="#60716b" stroke-width="12" d="M76 150h168M76 178h168"/>
+  <path fill="#253731" d="M66 211h194v33H66Z"/>
+  <circle cx="239" cy="227" r="8" fill="#95ffb9"/>
+</svg>

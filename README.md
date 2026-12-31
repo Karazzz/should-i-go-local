@@ -1,5 +1,11 @@
 # Should I Go Local?
 
+## [直接在线使用（简体中文）](https://www.karazdigital.com/go-local/?lang=zh) · [Try it online (English)](https://www.karazdigital.com/go-local/)
+
+无需安装，选好 CPU 和显卡就能查看可运行的模型。
+
+No installation needed. Choose your CPU and GPU to see which models you can run.
+
 [![No Claude](https://img.shields.io/badge/NO-CLAUDE-d97757?style=for-the-badge&logo=anthropic&logoColor=white)](#declaude)
 [![Go Local](https://img.shields.io/badge/GO-LOCAL-16a34a?style=for-the-badge&logo=ollama&logoColor=white)](#declaude)
 ![GPUs: 268](https://img.shields.io/badge/GPUs-268-087552) ![CPUs: 199](https://img.shields.io/badge/CPUs-199-087552) ![Models: 109](https://img.shields.io/badge/Models-109-087552)
