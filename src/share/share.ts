@@ -7,6 +7,7 @@ import {
 } from "../setup/capacity";
 import {
   gradeTitles,
+  formatContext,
   userCounts,
   type Deployment,
   type Estimate,
@@ -239,7 +240,7 @@ function cardData(parts: Part[], x: Estimate, zh: boolean) {
   const metrics = [
     [t("Total VRAM", "总显存"), `${sum("vram")} GB`],
     [t("System RAM", "系统内存"), sum("ram") ? `${sum("ram")} GB` : "—"],
-    [t("Context per user", "每人上下文"), `${Math.floor(x.context / 1024)}K`],
+    [t("Context per user", "每人上下文"), formatContext(x.context)],
     [
       t("Est. speed per user · 4K", "每人预计速度 · 4K"),
       x.speed ? `${x.speed.join("–")} tok/s` : "—",

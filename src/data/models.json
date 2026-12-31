@@ -795,6 +795,7 @@
   {
     "name": "Qwen4 35B-A3B",
     "repo": "Qwen/Qwen4-35B-A3B",
+    "lookup": "n-gram",
     "weights": 32.9,
     "layers": 10,
     "kvHeads": 2,
@@ -809,6 +810,7 @@
   {
     "name": "Qwen3.8 Flash Next 125B-A6B",
     "repo": "Qwen/Qwen3.8-Flash-Next",
+    "lookup": "n-gram",
     "weights": 119.6,
     "layers": 12,
     "kvHeads": 2,
@@ -836,6 +838,7 @@
   {
     "name": "DeepSeek-V4.1-Flash-1214",
     "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "lookup": "Engram",
     "weights": 444.9,
     "layers": 4,
     "kvHeads": 1,
@@ -1022,6 +1025,7 @@
   {
     "name": "Hy4.1 Flash",
     "repo": "tencent/Hy4.1-flash",
+    "lookup": "Engram",
     "weights": 136.31,
     "layers": 42,
     "kvHeads": 32,
@@ -1035,6 +1039,7 @@
   {
     "name": "Hy4 Flash",
     "repo": "tencent/Hy4-flash",
+    "lookup": "Engram",
     "weights": 141.91,
     "layers": 42,
     "kvHeads": 32,

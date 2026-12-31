@@ -1,0 +1,908 @@
+{
+  "Qwen/Qwen3-4B": [
+    {"repo":"unsloth/Qwen3-4B-GGUF","file":"Qwen3-4B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":1.143484192,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-4B-GGUF","file":"Qwen3-4B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.669500192,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-4B-GGUF","file":"Qwen3-4B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.075618592,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"Qwen/Qwen3-4B-GGUF","file":"Qwen3-4B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.497280256,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"Qwen/Qwen3-4B-GGUF","file":"Qwen3-4B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":2.889513184,"alternatives":["Q5_0","Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"Qwen/Qwen3-4B-GGUF","file":"Qwen3-4B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":3.306260704,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"Qwen/Qwen3-4B-GGUF","file":"Qwen3-4B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":4.280404704,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "meta-llama/Llama-3.1-8B-Instruct": [
+    {"repo":"unsloth/Llama-3.1-8B-Instruct-GGUF","file":"Llama-3.1-8B-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":2.292204928,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Llama-3.1-8B-Instruct-GGUF","file":"Llama-3.1-8B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.179136384,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Llama-3.1-8B-Instruct-GGUF","file":"Llama-3.1-8B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.01892288,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_S"]},
+    {"repo":"unsloth/Llama-3.1-8B-Instruct-GGUF","file":"Llama-3.1-8B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":4.9207392,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Llama-3.1-8B-Instruct-GGUF","file":"Llama-3.1-8B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.732992384,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Llama-3.1-8B-Instruct-GGUF","file":"Llama-3.1-8B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.596011392,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"bartowski/Meta-Llama-3.1-8B-Instruct-GGUF","file":"Meta-Llama-3.1-8B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.54077584,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-8B": [
+    {"repo":"unsloth/Qwen3-8B-GGUF","file":"Qwen3-8B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":2.396489536,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-8B-GGUF","file":"Qwen3-8B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.28173344,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Qwen3-8B-GGUF","file":"Qwen3-8B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.124161856,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"Qwen/Qwen3-8B-GGUF","file":"Qwen3-8B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.027783488,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"Qwen/Qwen3-8B-GGUF","file":"Qwen3-8B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.851112224,"alternatives":["Q5_0","Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"Qwen/Qwen3-8B-GGUF","file":"Qwen3-8B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.72589904,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"Qwen/Qwen3-8B-GGUF","file":"Qwen3-8B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.709518112,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/gemma-3-12b-it": [
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":3.249207776,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-Q2_K.gguf","format":"Q2_K","bits":2,"gb":4.768221536,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S"]},
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":6.008818016,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":7.300778336,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":8.445036896,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":9.660811616,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gemma-3-12b-it-GGUF","file":"gemma-3-12b-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":12.510212576,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-14B": [
+    {"repo":"unsloth/Qwen3-14B-GGUF","file":"Qwen3-14B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":4.064814464,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-14B-GGUF","file":"Qwen3-14B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":5.753984384,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS"]},
+    {"repo":"unsloth/Qwen3-14B-GGUF","file":"Qwen3-14B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":7.321313664,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"Qwen/Qwen3-14B-GGUF","file":"Qwen3-14B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":9.00175296,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"Qwen/Qwen3-14B-GGUF","file":"Qwen3-14B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":10.514569568,"alternatives":["Q5_0","Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"Qwen/Qwen3-14B-GGUF","file":"Qwen3-14B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":12.121937248,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"Qwen/Qwen3-14B-GGUF","file":"Qwen3-14B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":15.698533728,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B": [
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF","file":"DeepSeek-R1-Distill-Qwen-14B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":5.770497184,"alternatives":["Q2_K_L","IQ2_M","IQ2_S","IQ2_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF","file":"DeepSeek-R1-Distill-Qwen-14B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":7.339203744,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF","file":"DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":8.988109984,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF","file":"DeepSeek-R1-Distill-Qwen-14B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":10.508872864,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF","file":"DeepSeek-R1-Distill-Qwen-14B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":12.124683424,"alternatives":["Q6_K_L"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF","file":"DeepSeek-R1-Distill-Qwen-14B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":15.701597344}
+  ],
+  "Qwen/Qwen3-32B": [
+    {"repo":"unsloth/Qwen3-32B-GGUF","file":"Qwen3-32B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":8.302084768,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-32B-GGUF","file":"Qwen3-32B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":12.344652448,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-32B-GGUF","file":"Qwen3-32B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":15.971778208,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"Qwen/Qwen3-32B-GGUF","file":"Qwen3-32B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":19.762149024,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"Qwen/Qwen3-32B-GGUF","file":"Qwen3-32B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":23.214831232,"alternatives":["Q5_0","Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"Qwen/Qwen3-32B-GGUF","file":"Qwen3-32B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":26.883306112,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"Qwen/Qwen3-32B-GGUF","file":"Qwen3-32B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":34.817718912,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen2.5-Coder-32B-Instruct": [
+    {"repo":"Qwen/Qwen2.5-Coder-32B-Instruct-GGUF","file":"qwen2.5-coder-32b-instruct-q2_k-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":12.31309856,"alternatives":["Q2_K_L","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"Qwen/Qwen2.5-Coder-32B-Instruct-GGUF","file":"qwen2.5-coder-32b-instruct-q3_k_m-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":15.935048,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"Qwen/Qwen2.5-Coder-32B-Instruct-GGUF","file":"qwen2.5-coder-32b-instruct-q4_k_m-00001-of-00003.gguf","format":"Q4_K_M","bits":4,"gb":19.851336128,"alternatives":["Q4_K_S","Q4_0","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"Qwen/Qwen2.5-Coder-32B-Instruct-GGUF","file":"qwen2.5-coder-32b-instruct-q5_k_m-00001-of-00003.gguf","format":"Q5_K_M","bits":5,"gb":23.262157216,"alternatives":["Q5_0","Q5_K_L","Q5_K_S"]},
+    {"repo":"Qwen/Qwen2.5-Coder-32B-Instruct-GGUF","file":"qwen2.5-coder-32b-instruct-q6_k-00001-of-00004.gguf","format":"Q6_K","bits":6,"gb":26.886154816,"alternatives":["Q6_K_L"]},
+    {"repo":"Qwen/Qwen2.5-Coder-32B-Instruct-GGUF","file":"qwen2.5-coder-32b-instruct-q8_0-00001-of-00005.gguf","format":"Q8_0","bits":8,"gb":34.820885152}
+  ],
+  "meta-llama/Llama-3.3-70B-Instruct": [
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":17.14587504,"alternatives":["UD-IQ1_S","IQ1_M"]},
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":26.375113312,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":34.267499104,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":42.520398432,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":49.949821536,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-Q6_K/Llama-3.3-70B-Instruct-Q6_K-00001-of-00002.gguf","format":"Q6_K","bits":6,"gb":57.888147872,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Llama-3.3-70B-Instruct-GGUF","file":"Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf","format":"Q8_0","bits":8,"gb":74.97505424,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.8-27B": [
+    {"repo":"unsloth/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":6.729166848,"alternatives":["UD-IQ1_S"]},
+    {"repo":"bartowski/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":10.821543648,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_S","UD-IQ2_XS","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":13.404051168,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"ggml-org/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":19.403678976,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":20.923877088,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":23.860565728,"alternatives":["Q6_K_L","Q6_K_S","UD-Q6_K","UD-Q6_K_L","UD-Q6_K_M","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.8-27B-GGUF","file":"Qwen3.8-27B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":29.047086048,"alternatives":["UD-Q8_K_L","UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.6-27B": [
+    {"repo":"bartowski/Qwen_Qwen3.6-27B-GGUF","file":"Qwen_Qwen3.6-27B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":12.051776,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3.6-27B-GGUF","file":"Qwen3.6-27B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":13.586217184,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.6-27B-GGUF","file":"Qwen3.6-27B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":16.817244384,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.6-27B-GGUF","file":"Qwen3.6-27B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":19.509790944,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.6-27B-GGUF","file":"Qwen3.6-27B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":22.523238624,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.6-27B-GGUF","file":"Qwen3.6-27B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":28.595763424,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.6-35B-A3B": [
+    {"repo":"unsloth/Qwen3.6-35B-A3B-GGUF","file":"Qwen3.6-35B-A3B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":10.047749088,"alternatives":["IQ1_M"]},
+    {"repo":"bartowski/Qwen_Qwen3.6-35B-A3B-GGUF","file":"Qwen_Qwen3.6-35B-A3B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":13.506778752,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/Qwen_Qwen3.6-35B-A3B-GGUF","file":"Qwen_Qwen3.6-35B-A3B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":17.117951616,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_S","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"ggml-org/Qwen3.6-35B-A3B-GGUF","file":"Qwen3.6-35B-A3B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":20.542732576,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_NL_XL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/Qwen_Qwen3.6-35B-A3B-GGUF","file":"Qwen_Qwen3.6-35B-A3B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":25.91318592,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/Qwen_Qwen3.6-35B-A3B-GGUF","file":"Qwen_Qwen3.6-35B-A3B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":30.947309184,"alternatives":["Q6_K_L","UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.6-35B-A3B-GGUF","file":"Qwen3.6-35B-A3B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":36.90314032,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-0.8B": [
+    {"repo":"bartowski/Qwen_Qwen3.5-0.8B-GGUF","file":"Qwen_Qwen3.5-0.8B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.46423152,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Qwen3.5-0.8B-GGUF","file":"Qwen3.5-0.8B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.470167808,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-0.8B-GGUF","file":"Qwen3.5-0.8B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":0.53251712,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-0.8B-GGUF","file":"Qwen3.5-0.8B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":0.590057728,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-0.8B-GGUF","file":"Qwen3.5-0.8B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":0.639029504,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-0.8B-GGUF","file":"Qwen3.5-0.8B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":0.81184384,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-2B": [
+    {"repo":"bartowski/Qwen_Qwen3.5-2B-GGUF","file":"Qwen_Qwen3.5-2B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.073515616,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Qwen3.5-2B-GGUF","file":"Qwen3.5-2B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":1.107149056,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-2B-GGUF","file":"Qwen3.5-2B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":1.28083584,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-2B-GGUF","file":"Qwen3.5-2B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":1.435238656,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-2B-GGUF","file":"Qwen3.5-2B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.574961408,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-2B-GGUF","file":"Qwen3.5-2B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":2.0120128,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-4B": [
+    {"repo":"bartowski/Qwen_Qwen3.5-4B-GGUF","file":"Qwen_Qwen3.5-4B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":2.191779808,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Qwen3.5-4B-GGUF","file":"Qwen3.5-4B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.293388448,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-4B-GGUF","file":"Qwen3.5-4B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.740937888,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-4B-GGUF","file":"Qwen3.5-4B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":3.143656608,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-4B-GGUF","file":"Qwen3.5-4B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":3.525956768,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-4B-GGUF","file":"Qwen3.5-4B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":4.482403488,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-9B": [
+    {"repo":"bartowski/Qwen_Qwen3.5-9B-GGUF","file":"Qwen_Qwen3.5-9B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":4.322832416,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S"]},
+    {"repo":"unsloth/Qwen3.5-9B-GGUF","file":"Qwen3.5-9B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.673643744,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-9B-GGUF","file":"Qwen3.5-9B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.680522464,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-9B-GGUF","file":"Qwen3.5-9B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":6.577841376,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-9B-GGUF","file":"Qwen3.5-9B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":7.458301152,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-9B-GGUF","file":"Qwen3.5-9B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":9.527502048,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-27B": [
+    {"repo":"bartowski/Qwen_Qwen3.5-27B-GGUF","file":"Qwen_Qwen3.5-27B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":12.051775968,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3.5-27B-GGUF","file":"Qwen3.5-27B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":13.505116064,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-27B-GGUF","file":"Qwen3.5-27B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":16.740812704,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-27B-GGUF","file":"Qwen3.5-27B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":19.608995744,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-27B-GGUF","file":"Qwen3.5-27B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":22.453933984,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-27B-GGUF","file":"Qwen3.5-27B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":28.595763104,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-35B-A3B": [
+    {"repo":"bartowski/Qwen_Qwen3.5-35B-A3B-GGUF","file":"Qwen_Qwen3.5-35B-A3B-IQ1_M.gguf","format":"IQ1_M","bits":1,"gb":9.421649728},
+    {"repo":"bartowski/Qwen_Qwen3.5-35B-A3B-GGUF","file":"Qwen_Qwen3.5-35B-A3B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":13.506778944,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3.5-35B-A3B-GGUF","file":"Qwen3.5-35B-A3B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":16.356375168,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-35B-A3B-GGUF","file":"Qwen3.5-35B-A3B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":22.016023168,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_L","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-35B-A3B-GGUF","file":"Qwen3.5-35B-A3B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":26.249607808,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-35B-A3B-GGUF","file":"Qwen3.5-35B-A3B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":28.852861568,"alternatives":["Q6_K_L","UD-Q6_K_S","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-35B-A3B-GGUF","file":"Qwen3.5-35B-A3B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":36.903139968,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-122B-A10B": [
+    {"repo":"unsloth/Qwen3.5-122B-A10B-GGUF","file":"Qwen3.5-122B-A10B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":34.22174944,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/Qwen_Qwen3.5-122B-A10B-GGUF","file":"Qwen_Qwen3.5-122B-A10B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":46.391154816,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3.5-122B-A10B-GGUF","file":"Q3_K_M/Qwen3.5-122B-A10B-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":56.420881952,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-122B-A10B-GGUF","file":"Q4_K_M/Qwen3.5-122B-A10B-Q4_K_M-00001-of-00003.gguf","format":"Q4_K_M","bits":4,"gb":76.536964608,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-122B-A10B-GGUF","file":"Q5_K_M/Qwen3.5-122B-A10B-Q5_K_M-00001-of-00003.gguf","format":"Q5_K_M","bits":5,"gb":91.5192192,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-122B-A10B-GGUF","file":"Q6_K/Qwen3.5-122B-A10B-Q6_K-00001-of-00004.gguf","format":"Q6_K","bits":6,"gb":101.009782432,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-122B-A10B-GGUF","file":"Q8_0/Qwen3.5-122B-A10B-Q8_0-00001-of-00004.gguf","format":"Q8_0","bits":8,"gb":129.871935104,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.5-397B-A17B": [
+    {"repo":"unsloth/Qwen3.5-397B-A17B-GGUF","file":"UD-IQ1_M/Qwen3.5-397B-A17B-UD-IQ1_M-00001-of-00004.gguf","format":"UD-IQ1_M","bits":1,"gb":106.819877056,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/Qwen_Qwen3.5-397B-A17B-GGUF","file":"Qwen_Qwen3.5-397B-A17B-Q2_K/Qwen_Qwen3.5-397B-A17B-Q2_K-00001-of-00004.gguf","format":"Q2_K","bits":2,"gb":146.284913792,"alternatives":["Q2_K_L","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3.5-397B-A17B-GGUF","file":"Q3_K_M/Qwen3.5-397B-A17B-Q3_K_M-00001-of-00005.gguf","format":"Q3_K_M","bits":3,"gb":177.409522016,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_S","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3.5-397B-A17B-GGUF","file":"Q4_K_M/Qwen3.5-397B-A17B-Q4_K_M-00001-of-00006.gguf","format":"Q4_K_M","bits":4,"gb":244.093630912,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.5-397B-A17B-GGUF","file":"Q5_K_M/Qwen3.5-397B-A17B-Q5_K_M-00001-of-00008.gguf","format":"Q5_K_M","bits":5,"gb":293.664979584,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-397B-A17B-GGUF","file":"Q6_K/Qwen3.5-397B-A17B-Q6_K-00001-of-00008.gguf","format":"Q6_K","bits":6,"gb":326.595345056,"alternatives":["Q6_K_L","UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.5-397B-A17B-GGUF","file":"Q8_0/Qwen3.5-397B-A17B-Q8_0-00001-of-00010.gguf","format":"Q8_0","bits":8,"gb":421.507365824,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/gemma-4-E2B-it": [
+    {"repo":"bartowski/google_gemma-4-E2B-it-GGUF","file":"google_gemma-4-E2B-it-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.020053984,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","IQ2_M"]},
+    {"repo":"unsloth/gemma-4-E2B-it-GGUF","file":"gemma-4-E2B-it-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.536786016,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS"]},
+    {"repo":"unsloth/gemma-4-E2B-it-GGUF","file":"gemma-4-E2B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":3.106738272,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/gemma-4-E2B-it-GGUF","file":"gemma-4-E2B-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":3.356037216,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/gemma-4-E2B-it-GGUF","file":"gemma-4-E2B-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":4.501721184,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gemma-4-E2B-it-GGUF","file":"gemma-4-E2B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":5.048352864,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/gemma-4-E4B-it": [
+    {"repo":"bartowski/google_gemma-4-E4B-it-GGUF","file":"google_gemma-4-E4B-it-Q2_K.gguf","format":"Q2_K","bits":2,"gb":4.458093024,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","IQ2_M"]},
+    {"repo":"unsloth/gemma-4-E4B-it-GGUF","file":"gemma-4-E4B-it-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.058137728,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS"]},
+    {"repo":"unsloth/gemma-4-E4B-it-GGUF","file":"gemma-4-E4B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":4.977171584,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/gemma-4-E4B-it-GGUF","file":"gemma-4-E4B-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.481798784,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/gemma-4-E4B-it-GGUF","file":"gemma-4-E4B-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":7.074929792,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gemma-4-E4B-it-GGUF","file":"gemma-4-E4B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.192953472,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/gemma-4-12B-it": [
+    {"repo":"bartowski/gemma-4-12B-it-GGUF","file":"gemma-4-12B-it-Q2_K.gguf","format":"Q2_K","bits":2,"gb":5.077875168,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","IQ2_M","IQ2_S"]},
+    {"repo":"unsloth/gemma-4-12b-it-GGUF","file":"gemma-4-12b-it-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":5.69387296,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/gemma-4-12b-it-GGUF","file":"gemma-4-12b-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":7.12186144,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/gemma-4-12b-it-GGUF","file":"gemma-4-12b-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":8.413576,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/gemma-4-12b-it-GGUF","file":"gemma-4-12b-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":9.78602272,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gemma-4-12b-it-GGUF","file":"gemma-4-12b-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":12.66964768,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/gemma-4-26B-A4B-it": [
+    {"repo":"bartowski/google_gemma-4-26B-A4B-it-GGUF","file":"google_gemma-4-26B-A4B-it-Q2_K.gguf","format":"Q2_K","bits":2,"gb":10.951927936,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/google_gemma-4-26B-A4B-it-GGUF","file":"google_gemma-4-26B-A4B-it-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":13.01998144,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/google_gemma-4-26B-A4B-it-GGUF","file":"google_gemma-4-26B-A4B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":17.035039872,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/google_gemma-4-26B-A4B-it-GGUF","file":"google_gemma-4-26B-A4B-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":19.319198848,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/google_gemma-4-26B-A4B-it-GGUF","file":"google_gemma-4-26B-A4B-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":22.86257728,"alternatives":["Q6_K_L","UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gemma-4-26B-A4B-it-GGUF","file":"gemma-4-26B-A4B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":26.859861728,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/gemma-4-31B-it": [
+    {"repo":"bartowski/google_gemma-4-31B-it-GGUF","file":"google_gemma-4-31B-it-IQ1_M.gguf","format":"IQ1_M","bits":1,"gb":10.112172384},
+    {"repo":"bartowski/google_gemma-4-31B-it-GGUF","file":"google_gemma-4-31B-it-Q2_K.gguf","format":"Q2_K","bits":2,"gb":12.631624032,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/gemma-4-31B-it-GGUF","file":"gemma-4-31B-it-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":14.736608192,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/gemma-4-31B-it-GGUF","file":"gemma-4-31B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":18.32373344,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/gemma-4-31B-it-GGUF","file":"gemma-4-31B-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":21.658401728,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/gemma-4-31B-it-GGUF","file":"gemma-4-31B-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":25.201486784,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gemma-4-31B-it-GGUF","file":"gemma-4-31B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":32.635677632,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-Coder-Next": [
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Qwen3-Coder-Next-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":21.70169344,"alternatives":["UD-IQ1_S","UD-TQ1_0","IQ1_M","IQ1_S"]},
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Qwen3-Coder-Next-Q2_K.gguf","format":"Q2_K","bits":2,"gb":29.22445008,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Qwen3-Coder-Next-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":38.322487328,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_S","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Qwen3-Coder-Next-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":48.528320544,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","IQ4_NL","IQ4_XS","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Q5_K_M/Qwen3-Coder-Next-Q5_K_M-00001-of-00003.gguf","format":"Q5_K_M","bits":5,"gb":56.847886688,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Q6_K/Qwen3-Coder-Next-Q6_K-00001-of-00003.gguf","format":"Q6_K","bits":6,"gb":65.613992288,"alternatives":["Q6_K_L","UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3-Coder-Next-GGUF","file":"Q8_0/Qwen3-Coder-Next-Q8_0-00001-of-00003.gguf","format":"Q8_0","bits":8,"gb":84.812255584,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "zai-org/GLM-4.7-Flash": [
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":9.808507232,"alternatives":["UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-Q2_K.gguf","format":"Q2_K","bits":2,"gb":11.344720224,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":14.614624608,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":18.312339808,"alternatives":["Q4_K_S","Q4_K","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS","MXFP4_MOE"]},
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":21.408850272,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-Q6_K.gguf","format":"Q6_K","bits":6,"gb":24.693098848,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-4.7-Flash-GGUF","file":"GLM-4.7-Flash-Q8_0.gguf","format":"Q8_0","bits":8,"gb":31.842799968,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/Mistral-Small-4-119B-2603": [
+    {"repo":"unsloth/Mistral-Small-4-119B-2603-GGUF","file":"Mistral-Small-4-119B-2603-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":32.306941632,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF","file":"mistralai_Mistral-Small-4-119B-2603-Q2_K.gguf","format":"Q2_K","bits":2,"gb":42.069830912,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF","file":"mistralai_Mistral-Small-4-119B-2603-Q3_K_M/mistralai_Mistral-Small-4-119B-2603-Q3_K_M-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":54.562565568,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_S","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF","file":"mistralai_Mistral-Small-4-119B-2603-Q4_K_M/mistralai_Mistral-Small-4-119B-2603-Q4_K_M-00001-of-00002.gguf","format":"Q4_K_M","bits":4,"gb":72.636771776,"alternatives":["Q4_K_S","Q4_0","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF","file":"mistralai_Mistral-Small-4-119B-2603-Q5_K_M/mistralai_Mistral-Small-4-119B-2603-Q5_K_M-00001-of-00003.gguf","format":"Q5_K_M","bits":5,"gb":85.039164992,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF","file":"mistralai_Mistral-Small-4-119B-2603-Q6_K/mistralai_Mistral-Small-4-119B-2603-Q6_K-00001-of-00003.gguf","format":"Q6_K","bits":6,"gb":102.808727104,"alternatives":["Q6_K_L","UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Mistral-Small-4-119B-2603-GGUF","file":"Q8_0/Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf","format":"Q8_0","bits":8,"gb":126.472999072,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/Ministral-3-3B-Instruct-2512": [
+    {"repo":"unsloth/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":1.019196704,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.458959648,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":1.795552544,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"mistralai/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.147023008,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"mistralai/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":2.47417872,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-Q6_K.gguf","format":"Q6_K","bits":6,"gb":2.82125648,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"mistralai/Ministral-3-3B-Instruct-2512-GGUF","file":"Ministral-3-3B-Instruct-2512-Q8_0.gguf","format":"Q8_0","bits":8,"gb":3.652204704,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/Ministral-3-8B-Instruct-2512": [
+    {"repo":"unsloth/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":2.411238944,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.352925728,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.24205264,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"mistralai/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.198911904,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"mistralai/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":6.059268512,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.972872224,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"mistralai/Ministral-3-8B-Instruct-2512-GGUF","file":"Ministral-3-8B-Instruct-2512-Q8_0.gguf","format":"Q8_0","bits":8,"gb":9.0293928,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/Ministral-3-14B-Instruct-2512": [
+    {"repo":"unsloth/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":3.67112672,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-Q2_K.gguf","format":"Q2_K","bits":2,"gb":5.24653024,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":6.68209632,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"mistralai/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":8.239593024,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"mistralai/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":9.621091904,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-Q6_K.gguf","format":"Q6_K","bits":6,"gb":11.08840928,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"mistralai/Ministral-3-14B-Instruct-2512-GGUF","file":"Ministral-3-14B-Instruct-2512-Q8_0.gguf","format":"Q8_0","bits":8,"gb":14.359836224,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "openai/gpt-oss-20b": [
+    {"repo":"unsloth/gpt-oss-20b-GGUF","file":"gpt-oss-20b-Q2_K.gguf","format":"Q2_K","bits":2,"gb":11.468317888,"alternatives":["Q2_K_L","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/gpt-oss-20b-GGUF","file":"gpt-oss-20b-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":11.506103488,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/gpt-oss-20b-GGUF","file":"gpt-oss-20b-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":11.624759488,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","MXFP4","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/gpt-oss-20b-GGUF","file":"gpt-oss-20b-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":11.717357248,"alternatives":["Q5_K_S","Q5_K_L"]},
+    {"repo":"unsloth/gpt-oss-20b-GGUF","file":"gpt-oss-20b-Q6_K.gguf","format":"Q6_K","bits":6,"gb":12.041000128,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/gpt-oss-20b-GGUF","file":"gpt-oss-20b-Q8_0.gguf","format":"Q8_0","bits":8,"gb":12.109567168,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "openai/gpt-oss-120b": [
+    {"repo":"unsloth/gpt-oss-120b-GGUF","file":"Q2_K/gpt-oss-120b-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":62.570256992,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"unsloth/gpt-oss-120b-GGUF","file":"Q3_K_M/gpt-oss-120b-Q3_K_M-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":62.626843232,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","IQ3_M"]},
+    {"repo":"unsloth/gpt-oss-120b-GGUF","file":"Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf","format":"Q4_K_M","bits":4,"gb":62.768723552,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","MXFP4","IQ4_NL","IQ4_XS","MXFP4_MOE"]},
+    {"repo":"unsloth/gpt-oss-120b-GGUF","file":"Q5_K_M/gpt-oss-120b-Q5_K_M-00001-of-00002.gguf","format":"Q5_K_M","bits":5,"gb":62.889522272,"alternatives":["Q5_K_S"]},
+    {"repo":"unsloth/gpt-oss-120b-GGUF","file":"Q6_K/gpt-oss-120b-Q6_K-00001-of-00002.gguf","format":"Q6_K","bits":6,"gb":63.28449696,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/gpt-oss-120b-GGUF","file":"Q8_0/gpt-oss-120b-Q8_0-00001-of-00002.gguf","format":"Q8_0","bits":8,"gb":63.38734752,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "zai-org/GLM-4.5-Air": [
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"GLM-4.5-Air-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":40.06152096,"alternatives":["UD-IQ1_S","UD-TQ1_0","IQ1_M"]},
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"GLM-4.5-Air-Q2_K.gguf","format":"Q2_K","bits":2,"gb":45.322103872,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"Q3_K_M/GLM-4.5-Air-Q3_K_M-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":57.203694848,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"Q4_K_M/GLM-4.5-Air-Q4_K_M-00001-of-00002.gguf","format":"Q4_K_M","bits":4,"gb":72.975748384,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"Q5_K_M/GLM-4.5-Air-Q5_K_M-00001-of-00002.gguf","format":"Q5_K_M","bits":5,"gb":83.519589632,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"Q6_K/GLM-4.5-Air-Q6_K-00001-of-00002.gguf","format":"Q6_K","bits":6,"gb":99.007528192,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-4.5-Air-GGUF","file":"Q8_0/GLM-4.5-Air-Q8_0-00001-of-00003.gguf","format":"Q8_0","bits":8,"gb":117.45650624,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "microsoft/Phi-4-mini-instruct": [
+    {"repo":"unsloth/Phi-4-mini-instruct-GGUF","file":"Phi-4-mini-instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.682635744,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"unsloth/Phi-4-mini-instruct-GGUF","file":"Phi-4-mini-instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.11753264,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Phi-4-mini-instruct-GGUF","file":"Phi-4-mini-instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.491874272,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Phi-4-mini-instruct-GGUF","file":"Phi-4-mini-instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":2.848127968,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"unsloth/Phi-4-mini-instruct-GGUF","file":"Phi-4-mini-instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":3.15562288,"alternatives":["Q6_K_L"]},
+    {"repo":"unsloth/Phi-4-mini-instruct-GGUF","file":"Phi-4-mini-instruct.Q8_0.gguf","format":"Q8_0","bits":8,"gb":4.08461104}
+  ],
+  "microsoft/Phi-4-reasoning-plus": [
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":3.83108576,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-Q2_K.gguf","format":"Q2_K","bits":2,"gb":5.54735072,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S"]},
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":7.36327136,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":9.05311712,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":10.6041904,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-Q6_K.gguf","format":"Q6_K","bits":6,"gb":12.03025376,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Phi-4-reasoning-plus-GGUF","file":"Phi-4-reasoning-plus-Q8_0.gguf","format":"Q8_0","bits":8,"gb":15.58050272,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": [
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":2.390985216,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.281734144,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.12416256,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.027785216,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.851113984,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.7259008,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF","file":"DeepSeek-R1-0528-Qwen3-8B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.709519872,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "deepseek-ai/DeepSeek-R1-0528": [
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"DeepSeek-R1-0528-UD-TQ1_0.gguf","format":"UD-TQ1_0","bits":1,"gb":161.616887808,"alternatives":["UD-IQ1_M","UD-IQ1_S","IQ1_M"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"Q2_K/DeepSeek-R1-0528-Q2_K-00001-of-00005.gguf","format":"Q2_K","bits":2,"gb":244.779918912,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"Q3_K_M/DeepSeek-R1-0528-Q3_K_M-00001-of-00007.gguf","format":"Q3_K_M","bits":3,"gb":319.846030656,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"Q4_K_M/DeepSeek-R1-0528-Q4_K_M-00001-of-00009.gguf","format":"Q4_K_M","bits":4,"gb":404.941900832,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"Q5_K_M/DeepSeek-R1-0528-Q5_K_M-00001-of-00010.gguf","format":"Q5_K_M","bits":5,"gb":475.780344992,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"Q6_K/DeepSeek-R1-0528-Q6_K-00001-of-00012.gguf","format":"Q6_K","bits":6,"gb":551.046192128,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/DeepSeek-R1-0528-GGUF","file":"Q8_0/DeepSeek-R1-0528-Q8_0-00001-of-00015.gguf","format":"Q8_0","bits":8,"gb":713.286522336,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-0.6B": [
+    {"repo":"unsloth/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":0.220754624,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.296238784,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.347127488,"alternatives":["Q3_K_S","Q3_K_L","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":0.396705472,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":0.44441568,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":0.495107776,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"Qwen/Qwen3-0.6B-GGUF","file":"Qwen3-0.6B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":0.639446688,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-1.7B": [
+    {"repo":"unsloth/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":0.5619472,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.77779616,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.939539008,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":1.107409472,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":1.257880128,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.4177552,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"Qwen/Qwen3-1.7B-GGUF","file":"Qwen3-1.7B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":1.834426016,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-4B-Instruct-2507": [
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":1.143484,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.6695,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.0756184,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.49728112,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":2.88951408,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-Q6_K.gguf","format":"Q6_K","bits":6,"gb":3.3062616,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3-4B-Instruct-2507-GGUF","file":"Qwen3-4B-Instruct-2507-Q8_0.gguf","format":"Q8_0","bits":8,"gb":4.2804056,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-30B-A3B-Instruct-2507": [
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":9.685733792,"alternatives":["UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-Q2_K.gguf","format":"Q2_K","bits":2,"gb":11.25861008,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":14.711847328,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":18.556686752,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":21.725581728,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-Q6_K.gguf","format":"Q6_K","bits":6,"gb":25.09253264,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF","file":"Qwen3-30B-A3B-Instruct-2507-Q8_0.gguf","format":"Q8_0","bits":8,"gb":32.483932576,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-235B-A22B-Instruct-2507": [
+    {"repo":"bartowski/Qwen_Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Qwen_Qwen3-235B-A22B-Instruct-2507-IQ1_M/Qwen_Qwen3-235B-A22B-Instruct-2507-IQ1_M-00001-of-00002.gguf","format":"IQ1_M","bits":1,"gb":53.226813664},
+    {"repo":"unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Q2_K/Qwen3-235B-A22B-Instruct-2507-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":85.691001472,"alternatives":["Q2_K_L","UD-Q2_K_XL","IQ2_M","IQ2_S","IQ2_XS"]},
+    {"repo":"unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Q3_K_M/Qwen3-235B-A22B-Instruct-2507-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":112.447380192,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Q4_K_M/Qwen3-235B-A22B-Instruct-2507-Q4_K_M-00001-of-00003.gguf","format":"Q4_K_M","bits":4,"gb":142.15407488,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_XS","IQ4_NL"]},
+    {"repo":"unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Q5_K_M/Qwen3-235B-A22B-Instruct-2507-Q5_K_M-00001-of-00004.gguf","format":"Q5_K_M","bits":5,"gb":166.814157632,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Q6_K/Qwen3-235B-A22B-Instruct-2507-Q6_K-00001-of-00004.gguf","format":"Q6_K","bits":6,"gb":193.015495552,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","file":"Q8_0/Qwen3-235B-A22B-Instruct-2507-Q8_0-00001-of-00006.gguf","format":"Q8_0","bits":8,"gb":249.940106336,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": [
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":9.62754064,"alternatives":["UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":11.258612896,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":14.711850144,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":18.556689568,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":21.725584544,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":25.092535456,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF","file":"Qwen3-Coder-30B-A3B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":32.483935392,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3-Next-80B-A3B-Instruct": [
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Qwen3-Next-80B-A3B-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":24.409996064,"alternatives":["UD-IQ1_S","UD-TQ1_0","IQ1_M","IQ1_S"]},
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Qwen3-Next-80B-A3B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":29.171165984,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Qwen3-Next-80B-A3B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":38.29987408,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Qwen3-Next-80B-A3B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":48.506100512,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Q5_K_M/Qwen3-Next-80B-A3B-Instruct-Q5_K_M-00001-of-00002.gguf","format":"Q5_K_M","bits":5,"gb":56.807578592,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Q6_K/Qwen3-Next-80B-A3B-Instruct-Q6_K-00001-of-00002.gguf","format":"Q6_K","bits":6,"gb":65.540654048,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF","file":"Q8_0/Qwen3-Next-80B-A3B-Instruct-Q8_0-00001-of-00002.gguf","format":"Q8_0","bits":8,"gb":84.81205552,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "MiniMaxAI/MiniMax-M2.5": [
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"MiniMax-M2.5-UD-TQ1_0.gguf","format":"UD-TQ1_0","bits":1,"gb":55.765943424,"alternatives":["UD-IQ1_M","UD-IQ1_S","IQ1_M"]},
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"Q2_K/MiniMax-M2.5-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":83.30268208,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_XXS"]},
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"Q3_K_M/MiniMax-M2.5-Q3_K_M-00001-of-00004.gguf","format":"Q3_K_M","bits":3,"gb":109.272482368,"alternatives":["Q3_K_S","Q3_K_L","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"Q4_K_M/MiniMax-M2.5-Q4_K_M-00001-of-00004.gguf","format":"Q4_K_M","bits":4,"gb":138.342385216,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS","MXFP4_MOE"]},
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"Q5_K_M/MiniMax-M2.5-Q5_K_M-00001-of-00005.gguf","format":"Q5_K_M","bits":5,"gb":162.303936224,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"Q6_K/MiniMax-M2.5-Q6_K-00001-of-00005.gguf","format":"Q6_K","bits":6,"gb":187.763083968,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/MiniMax-M2.5-GGUF","file":"Q8_0/MiniMax-M2.5-Q8_0-00001-of-00006.gguf","format":"Q8_0","bits":8,"gb":243.13687328,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "MiniMaxAI/MiniMax-M2.7": [
+    {"repo":"unsloth/MiniMax-M2.7-GGUF","file":"UD-IQ1_M/MiniMax-M2.7-UD-IQ1_M-00001-of-00003.gguf","format":"UD-IQ1_M","bits":1,"gb":60.700770496,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/MiniMaxAI_MiniMax-M2.7-GGUF","file":"MiniMaxAI_MiniMax-M2.7-Q2_K/MiniMaxAI_MiniMax-M2.7-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":80.051669856,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/MiniMaxAI_MiniMax-M2.7-GGUF","file":"MiniMaxAI_MiniMax-M2.7-Q3_K_M/MiniMaxAI_MiniMax-M2.7-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":104.127004512,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_S","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/MiniMaxAI_MiniMax-M2.7-GGUF","file":"MiniMaxAI_MiniMax-M2.7-Q4_K_M/MiniMaxAI_MiniMax-M2.7-Q4_K_M-00001-of-00004.gguf","format":"Q4_K_M","bits":4,"gb":138.805347296,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/MiniMaxAI_MiniMax-M2.7-GGUF","file":"MiniMaxAI_MiniMax-M2.7-Q5_K_M/MiniMaxAI_MiniMax-M2.7-Q5_K_M-00001-of-00005.gguf","format":"Q5_K_M","bits":5,"gb":162.66829936,"alternatives":["Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/MiniMaxAI_MiniMax-M2.7-GGUF","file":"MiniMaxAI_MiniMax-M2.7-Q6_K/MiniMaxAI_MiniMax-M2.7-Q6_K-00001-of-00005.gguf","format":"Q6_K","bits":6,"gb":197.054679168,"alternatives":["UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/MiniMax-M2.7-GGUF","file":"Q8_0/MiniMax-M2.7-Q8_0-00001-of-00006.gguf","format":"Q8_0","bits":8,"gb":243.136872992,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "MiniMaxAI/MiniMax-M3": [
+    {"repo":"unsloth/MiniMax-M3-GGUF","file":"UD-IQ1_M/MiniMax-M3-UD-IQ1_M-00001-of-00004.gguf","format":"UD-IQ1_M","bits":1,"gb":129.313886816,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/MiniMax-M3-GGUF","file":"MiniMax-M3-Q2_K/MiniMax-M3-Q2_K-00001-of-00004.gguf","format":"Q2_K","bits":2,"gb":151.886604736,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/MiniMax-M3-GGUF","file":"MiniMax-M3-Q3_K_M/MiniMax-M3-Q3_K_M-00001-of-00005.gguf","format":"Q3_K_M","bits":3,"gb":196.614525536,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/MiniMax-M3-GGUF","file":"MiniMax-M3-Q4_K_M/MiniMax-M3-Q4_K_M-00001-of-00007.gguf","format":"Q4_K_M","bits":4,"gb":261.282110272,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/MiniMax-M3-GGUF","file":"MiniMax-M3-Q5_K_M/MiniMax-M3-Q5_K_M-00001-of-00008.gguf","format":"Q5_K_M","bits":5,"gb":305.348746176,"alternatives":["Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/MiniMax-M3-GGUF","file":"MiniMax-M3-Q6_K/MiniMax-M3-Q6_K-00001-of-00010.gguf","format":"Q6_K","bits":6,"gb":369.400554688,"alternatives":["UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/MiniMax-M3-GGUF","file":"Q8_0/MiniMax-M3-Q8_0-00001-of-00011.gguf","format":"Q8_0","bits":8,"gb":453.611165056,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "moonshotai/Kimi-K2.5": [
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"UD-IQ1_M/Kimi-K2.5-UD-IQ1_M-00001-of-00007.gguf","format":"UD-IQ1_M","bits":1,"gb":300.581903456,"alternatives":["UD-IQ1_S","UD-TQ1_0","IQ1_M","IQ1_S"]},
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"Q2_K/Kimi-K2.5-Q2_K-00001-of-00008.gguf","format":"Q2_K","bits":2,"gb":373.777038496,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"Q3_K_M/Kimi-K2.5-Q3_K_M-00001-of-00011.gguf","format":"Q3_K_M","bits":3,"gb":489.771716096,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"Q4_K_M/Kimi-K2.5-Q4_K_M-00001-of-00013.gguf","format":"Q4_K_M","bits":4,"gb":621.245226816,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS","MXFP4_MOE"]},
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"Q5_K_M/Kimi-K2.5-Q5_K_M-00001-of-00016.gguf","format":"Q5_K_M","bits":5,"gb":728.735735936,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"Q6_K/Kimi-K2.5-Q6_K-00001-of-00018.gguf","format":"Q6_K","bits":6,"gb":842.909135232,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Kimi-K2.5-GGUF","file":"Q8_0/Kimi-K2.5-Q8_0-00001-of-00023.gguf","format":"Q8_0","bits":8,"gb":1091.053888,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "moonshotai/Kimi-K2.7-Code": [
+    {"repo":"unsloth/Kimi-K2.7-Code-GGUF","file":"UD-IQ1_M/Kimi-K2.7-Code-UD-IQ1_M-00001-of-00008.gguf","format":"UD-IQ1_M","bits":1,"gb":303.909170464},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.7-Code-GGUF","file":"moonshotai.Kimi-K2.7-Code.Q2_K-00001-of-00026.gguf","format":"Q2_K","bits":2,"gb":372.863389408,"alternatives":["UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_XS"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.7-Code-GGUF","file":"moonshotai.Kimi-K2.7-Code.Q3_K_M-00001-of-00037.gguf","format":"Q3_K_M","bits":3,"gb":489.088545312,"alternatives":["Q3_K_L","Q3_K_S","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.7-Code-GGUF","file":"moonshotai.Kimi-K2.7-Code.Q4_K_M-00001-of-00042.gguf","format":"Q4_K_M","bits":4,"gb":620.557904448,"alternatives":["Q4_K_S","UD-Q4_K_XL","UD-IQ4_XS","IQ4_XS"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.7-Code-GGUF","file":"moonshotai.Kimi-K2.7-Code.Q6_K-00001-of-00061.gguf","format":"Q6_K","bits":6,"gb":842.572859328},
+    {"repo":"unsloth/Kimi-K2.7-Code-GGUF","file":"UD-Q8_K_XL/Kimi-K2.7-Code-UD-Q8_K_XL-00001-of-00014.gguf","format":"UD-Q8_K_XL","bits":8,"gb":594.54465216}
+  ],
+  "XiaomiMiMo/MiMo-V2.5": [
+    {"repo":"unsloth/MiMo-V2.5-GGUF","file":"UD-IQ1_M/MiMo-V2.5-UD-IQ1_M-00001-of-00003.gguf","format":"UD-IQ1_M","bits":1,"gb":92.520742176,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/MiMo-V2.5-GGUF","file":"MiMo-V2.5-Q2_K/MiMo-V2.5-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":108.937657184,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/MiMo-V2.5-GGUF","file":"MiMo-V2.5-Q3_K_M/MiMo-V2.5-Q3_K_M-00001-of-00004.gguf","format":"Q3_K_M","bits":3,"gb":142.240857056,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/MiMo-V2.5-GGUF","file":"MiMo-V2.5-Q4_K_M/MiMo-V2.5-Q4_K_M-00001-of-00005.gguf","format":"Q4_K_M","bits":4,"gb":188.768721984,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/MiMo-V2.5-GGUF","file":"MiMo-V2.5-Q5_K_M/MiMo-V2.5-Q5_K_M-00001-of-00006.gguf","format":"Q5_K_M","bits":5,"gb":221.448486048,"alternatives":["Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/MiMo-V2.5-GGUF","file":"MiMo-V2.5-Q6_K/MiMo-V2.5-Q6_K-00001-of-00007.gguf","format":"Q6_K","bits":6,"gb":267.556633888,"alternatives":["UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/MiMo-V2.5-GGUF","file":"Q8_0/MiMo-V2.5-Q8_0-00001-of-00008.gguf","format":"Q8_0","bits":8,"gb":329.279160192,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "XiaomiMiMo/MiMo-V2.5-Pro": [
+    {"repo":"unsloth/MiMo-V2.5-Pro-GGUF","file":"UD-IQ1_M/MiMo-V2.5-Pro-UD-IQ1_M-00001-of-00008.gguf","format":"UD-IQ1_M","bits":1,"gb":304.091696608,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/MiMo-V2.5-Pro-GGUF","file":"MiMo-V2.5-Pro-Q2_K/MiMo-V2.5-Pro-Q2_K-00001-of-00010.gguf","format":"Q2_K","bits":2,"gb":358.336064832,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/MiMo-V2.5-Pro-GGUF","file":"MiMo-V2.5-Pro-Q3_K_M/MiMo-V2.5-Pro-Q3_K_M-00001-of-00012.gguf","format":"Q3_K_M","bits":3,"gb":466.652179936,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/MiMo-V2.5-Pro-GGUF","file":"MiMo-V2.5-Pro-Q4_K_M/MiMo-V2.5-Pro-Q4_K_M-00001-of-00017.gguf","format":"Q4_K_M","bits":4,"gb":622.865272992,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"DevQuasar/XiaomiMiMo.MiMo-V2.5-Pro-GGUF","file":"XiaomiMiMo.MiMo-V2.5-Pro.Q5_K_M-00001-of-00052.gguf","format":"Q5_K_M","bits":5,"gb":726.161055776,"alternatives":["UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"DevQuasar/XiaomiMiMo.MiMo-V2.5-Pro-GGUF","file":"XiaomiMiMo.MiMo-V2.5-Pro.Q6_K-00001-of-00069.gguf","format":"Q6_K","bits":6,"gb":839.856466464,"alternatives":["UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/MiMo-V2.5-Pro-GGUF","file":"Q8_0/MiMo-V2.5-Pro-Q8_0-00001-of-00024.gguf","format":"Q8_0","bits":8,"gb":1087.618889024,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": [
+    {"repo":"bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF","file":"MiMo-V2.6-Distill-Qwen-9B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.644380704,"alternatives":["IQ2_M"]},
+    {"repo":"bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF","file":"MiMo-V2.6-Distill-Qwen-9B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.47994832,"alternatives":["Q3_K_L","Q3_K_S","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF","file":"MiMo-V2.6-Distill-Qwen-9B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.84104912,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF","file":"MiMo-V2.6-Distill-Qwen-9B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":6.876124704,"alternatives":["Q5_K_S"]},
+    {"repo":"bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF","file":"MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":7.793710624,"alternatives":["Q6_K_L","Q6_K_S"]},
+    {"repo":"ggml-org/MiMo-V2.6-Distill-Qwen-9B-GGUF","file":"MiMo-V2.6-Distill-Qwen-9B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":9.527498048}
+  ],
+  "zai-org/GLM-5": [
+    {"repo":"unsloth/GLM-5-GGUF","file":"GLM-5-UD-TQ1_0.gguf","format":"UD-TQ1_0","bits":1,"gb":176.142433184,"alternatives":["UD-IQ1_M","UD-IQ1_S"]},
+    {"repo":"unsloth/GLM-5-GGUF","file":"Q2_K/GLM-5-Q2_K-00001-of-00007.gguf","format":"Q2_K","bits":2,"gb":275.953473216,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/GLM-5-GGUF","file":"Q3_K_M/GLM-5-Q3_K_M-00001-of-00009.gguf","format":"Q3_K_M","bits":3,"gb":360.308302304,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/GLM-5-GGUF","file":"Q4_K_M/GLM-5-Q4_K_M-00001-of-00011.gguf","format":"Q4_K_M","bits":4,"gb":455.879275712,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS","MXFP4_MOE"]},
+    {"repo":"unsloth/GLM-5-GGUF","file":"Q5_K_M/GLM-5-Q5_K_M-00001-of-00012.gguf","format":"Q5_K_M","bits":5,"gb":535.169914112,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/GLM-5-GGUF","file":"Q6_K/GLM-5-Q6_K-00001-of-00014.gguf","format":"Q6_K","bits":6,"gb":619.377928352,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-5-GGUF","file":"Q8_0/GLM-5-Q8_0-00001-of-00018.gguf","format":"Q8_0","bits":8,"gb":801.344964608,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "zai-org/GLM-5.1": [
+    {"repo":"unsloth/GLM-5.1-GGUF","file":"UD-IQ1_M/GLM-5.1-UD-IQ1_M-00001-of-00006.gguf","format":"UD-IQ1_M","bits":1,"gb":205.540357824,"alternatives":["IQ1_M","IQ1_S"]},
+    {"repo":"bartowski/zai-org_GLM-5.1-GGUF","file":"zai-org_GLM-5.1-Q2_K/zai-org_GLM-5.1-Q2_K-00001-of-00007.gguf","format":"Q2_K","bits":2,"gb":265.81474272,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/zai-org_GLM-5.1-GGUF","file":"zai-org_GLM-5.1-Q3_K_M/zai-org_GLM-5.1-Q3_K_M-00001-of-00009.gguf","format":"Q3_K_M","bits":3,"gb":344.63034912,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_M","UD-Q3_K_S","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/zai-org_GLM-5.1-GGUF","file":"zai-org_GLM-5.1-Q4_K_M/zai-org_GLM-5.1-Q4_K_M-00001-of-00012.gguf","format":"Q4_K_M","bits":4,"gb":459.676727616,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","MXFP4_MOE","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/zai-org_GLM-5.1-GGUF","file":"zai-org_GLM-5.1-Q5_K_M/zai-org_GLM-5.1-Q5_K_M-00001-of-00014.gguf","format":"Q5_K_M","bits":5,"gb":538.61268528,"alternatives":["Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/zai-org_GLM-5.1-GGUF","file":"zai-org_GLM-5.1-Q6_K/zai-org_GLM-5.1-Q6_K-00001-of-00017.gguf","format":"Q6_K","bits":6,"gb":652.470732128,"alternatives":["UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-5.1-GGUF","file":"Q8_0/GLM-5.1-Q8_0-00001-of-00017.gguf","format":"Q8_0","bits":8,"gb":801.344965472,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "zai-org/GLM-5.2": [
+    {"repo":"unsloth/GLM-5.2-GGUF","file":"UD-IQ1_M/GLM-5.2-UD-IQ1_M-00001-of-00006.gguf","format":"UD-IQ1_M","bits":1,"gb":228.492966624,"alternatives":["UD-IQ1_S"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.2-GGUF","file":"zai-org.GLM-5.2.Q2_K-00001-of-00018.gguf","format":"Q2_K","bits":2,"gb":274.01580176,"alternatives":["UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.2-GGUF","file":"zai-org.GLM-5.2.Q3_K_M-00001-of-00023.gguf","format":"Q3_K_M","bits":3,"gb":358.734908416,"alternatives":["UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.2-GGUF","file":"zai-org.GLM-5.2.Q4_K_M-00001-of-00030.gguf","format":"Q4_K_M","bits":4,"gb":454.552364896,"alternatives":["UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","UD-IQ4_NL","UD-IQ4_XS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.2-GGUF","file":"zai-org.GLM-5.2.Q5_K_M-00001-of-00038.gguf","format":"Q5_K_M","bits":5,"gb":533.973052256,"alternatives":["UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.2-GGUF","file":"zai-org.GLM-5.2.Q6_K-00001-of-00046.gguf","format":"Q6_K","bits":6,"gb":618.479847264,"alternatives":["UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-5.2-GGUF","file":"Q8_0/GLM-5.2-Q8_0-00001-of-00017.gguf","format":"Q8_0","bits":8,"gb":801.357672256,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "deepseek-ai/DeepSeek-V3.2": [
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"DeepSeek-V3.2-UD-TQ1_0.gguf","format":"UD-TQ1_0","bits":1,"gb":161.280830528,"alternatives":["UD-IQ1_M","UD-IQ1_S","IQ1_M"]},
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"Q2_K/DeepSeek-V3.2-Q2_K-00001-of-00005.gguf","format":"Q2_K","bits":2,"gb":245.363998336,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_XXS"]},
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"Q3_K_M/DeepSeek-V3.2-Q3_K_M-00001-of-00007.gguf","format":"Q3_K_M","bits":3,"gb":320.231581568,"alternatives":["Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"Q4_K_M/DeepSeek-V3.2-Q4_K_M-00001-of-00009.gguf","format":"Q4_K_M","bits":4,"gb":405.39802432,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"Q5_K_M/DeepSeek-V3.2-Q5_K_M-00001-of-00010.gguf","format":"Q5_K_M","bits":5,"gb":476.161405152,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"Q6_K/DeepSeek-V3.2-Q6_K-00001-of-00012.gguf","format":"Q6_K","bits":6,"gb":551.313406528,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/DeepSeek-V3.2-GGUF","file":"Q8_0/DeepSeek-V3.2-Q8_0-00001-of-00015.gguf","format":"Q8_0","bits":8,"gb":713.286531616,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": [
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":0.71626864,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.752880736,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.924456544,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":1.117321312,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":1.28549488,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.464179296,"alternatives":["Q6_K_L"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF","file":"DeepSeek-R1-Distill-Qwen-1.5B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":1.894532416}
+  ],
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B": [
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF","file":"DeepSeek-R1-Distill-Qwen-7B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.015939808,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF","file":"DeepSeek-R1-Distill-Qwen-7B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":3.80839088,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF","file":"DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":4.683073248,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF","file":"DeepSeek-R1-Distill-Qwen-7B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.444830944,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF","file":"DeepSeek-R1-Distill-Qwen-7B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.254198496,"alternatives":["Q6_K_L"]},
+    {"repo":"unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF","file":"DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.098524896}
+  ],
+  "tencent/Hunyuan-0.5B-Instruct": [
+    {"repo":"bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF","file":"tencent_Hunyuan-0.5B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.259664736,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF","file":"tencent_Hunyuan-0.5B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.307669856,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF","file":"tencent_Hunyuan-0.5B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":0.354970464,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF","file":"tencent_Hunyuan-0.5B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":0.399797088,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF","file":"tencent_Hunyuan-0.5B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":0.447425376,"alternatives":["Q6_K_L"]},
+    {"repo":"bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF","file":"tencent_Hunyuan-0.5B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":0.577953216}
+  ],
+  "tencent/Hunyuan-1.8B-Instruct": [
+    {"repo":"bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF","file":"tencent_Hunyuan-1.8B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.777486528,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF","file":"tencent_Hunyuan-1.8B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.951025856,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF","file":"tencent_Hunyuan-1.8B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":1.133084864,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF","file":"tencent_Hunyuan-1.8B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":1.298759872,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF","file":"tencent_Hunyuan-1.8B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.474789568,"alternatives":["Q6_K_L"]},
+    {"repo":"bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF","file":"tencent_Hunyuan-1.8B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":1.90853264}
+  ],
+  "tencent/Hunyuan-4B-Instruct": [
+    {"repo":"bartowski/tencent_Hunyuan-4B-Instruct-GGUF","file":"tencent_Hunyuan-4B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.738456576,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"bartowski/tencent_Hunyuan-4B-Instruct-GGUF","file":"tencent_Hunyuan-4B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.167553536,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/tencent_Hunyuan-4B-Instruct-GGUF","file":"tencent_Hunyuan-4B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.607709696,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/tencent_Hunyuan-4B-Instruct-GGUF","file":"tencent_Hunyuan-4B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":3.025305088,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"bartowski/tencent_Hunyuan-4B-Instruct-GGUF","file":"tencent_Hunyuan-4B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":3.469000192,"alternatives":["Q6_K_L"]},
+    {"repo":"bartowski/tencent_Hunyuan-4B-Instruct-GGUF","file":"tencent_Hunyuan-4B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":4.491400512}
+  ],
+  "tencent/Hunyuan-7B-Instruct": [
+    {"repo":"bartowski/tencent_Hunyuan-7B-Instruct-GGUF","file":"tencent_Hunyuan-7B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.003515904,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"bartowski/tencent_Hunyuan-7B-Instruct-GGUF","file":"tencent_Hunyuan-7B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":3.789947904,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/tencent_Hunyuan-7B-Instruct-GGUF","file":"tencent_Hunyuan-7B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":4.62199296,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/tencent_Hunyuan-7B-Instruct-GGUF","file":"tencent_Hunyuan-7B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.368579072,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"bartowski/tencent_Hunyuan-7B-Instruct-GGUF","file":"tencent_Hunyuan-7B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.161826816,"alternatives":["Q6_K_L"]},
+    {"repo":"bartowski/tencent_Hunyuan-7B-Instruct-GGUF","file":"tencent_Hunyuan-7B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":7.979272992}
+  ],
+  "baidu/ERNIE-4.5-0.3B-PT": [
+    {"repo":"unsloth/ERNIE-4.5-0.3B-PT-GGUF","file":"ERNIE-4.5-0.3B-PT-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.183709152,"alternatives":["Q2_K_L","UD-Q2_K_XL","IQ2_M"]},
+    {"repo":"unsloth/ERNIE-4.5-0.3B-PT-GGUF","file":"ERNIE-4.5-0.3B-PT-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.21251632,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/ERNIE-4.5-0.3B-PT-GGUF","file":"ERNIE-4.5-0.3B-PT-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":0.2406456,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/ERNIE-4.5-0.3B-PT-GGUF","file":"ERNIE-4.5-0.3B-PT-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":0.26866224,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/ERNIE-4.5-0.3B-PT-GGUF","file":"ERNIE-4.5-0.3B-PT-Q6_K.gguf","format":"Q6_K","bits":6,"gb":0.29842992,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/ERNIE-4.5-0.3B-PT-GGUF","file":"ERNIE-4.5-0.3B-PT-Q8_0.gguf","format":"Q8_0","bits":8,"gb":0.385789408,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "baidu/ERNIE-4.5-21B-A3B-PT": [
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":7.235276576,"alternatives":["UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-Q2_K.gguf","format":"Q2_K","bits":2,"gb":8.152596256,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":10.524815136,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":13.331015456,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":15.585330976,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-Q6_K.gguf","format":"Q6_K","bits":6,"gb":17.972039456,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-PT-GGUF","file":"ERNIE-4.5-21B-A3B-PT-Q8_0.gguf","format":"Q8_0","bits":8,"gb":23.205355296,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "baidu/ERNIE-4.5-21B-A3B-Thinking": [
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":7.243082624,"alternatives":["UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-Q2_K.gguf","format":"Q2_K","bits":2,"gb":8.152599424,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":10.524818304,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":13.331018624,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":15.585334144,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-Q6_K.gguf","format":"Q6_K","bits":6,"gb":17.972042624,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF","file":"ERNIE-4.5-21B-A3B-Thinking-Q8_0.gguf","format":"Q8_0","bits":8,"gb":23.205358464,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "01-ai/Yi-Coder-1.5B-Chat": [
+    {"repo":"bartowski/Yi-Coder-1.5B-Chat-GGUF","file":"Yi-Coder-1.5B-Chat-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.634699968,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"bartowski/Yi-Coder-1.5B-Chat-GGUF","file":"Yi-Coder-1.5B-Chat-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.785719488,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_S"]},
+    {"repo":"bartowski/Yi-Coder-1.5B-Chat-GGUF","file":"Yi-Coder-1.5B-Chat-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":0.963674304,"alternatives":["Q4_K_S","Q4_0","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","IQ4_XS"]},
+    {"repo":"bartowski/Yi-Coder-1.5B-Chat-GGUF","file":"Yi-Coder-1.5B-Chat-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":1.100185792,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"bartowski/Yi-Coder-1.5B-Chat-GGUF","file":"Yi-Coder-1.5B-Chat-Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.27851744,"alternatives":["Q6_K_L"]},
+    {"repo":"bartowski/Yi-Coder-1.5B-Chat-GGUF","file":"Yi-Coder-1.5B-Chat-Q8_0.gguf","format":"Q8_0","bits":8,"gb":1.57056224}
+  ],
+  "01-ai/Yi-Coder-9B-Chat": [
+    {"repo":"bartowski/Yi-Coder-9B-Chat-GGUF","file":"Yi-Coder-9B-Chat-Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.354325824,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"bartowski/Yi-Coder-9B-Chat-GGUF","file":"Yi-Coder-9B-Chat-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.32440608,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_S"]},
+    {"repo":"bartowski/Yi-Coder-9B-Chat-GGUF","file":"Yi-Coder-9B-Chat-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.328958272,"alternatives":["Q4_K_S","Q4_0","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","IQ4_XS"]},
+    {"repo":"bartowski/Yi-Coder-9B-Chat-GGUF","file":"Yi-Coder-9B-Chat-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":6.258258752,"alternatives":["Q5_K_L","Q5_K_S"]},
+    {"repo":"bartowski/Yi-Coder-9B-Chat-GGUF","file":"Yi-Coder-9B-Chat-Q6_K.gguf","format":"Q6_K","bits":6,"gb":7.245640512,"alternatives":["Q6_K_L"]},
+    {"repo":"bartowski/Yi-Coder-9B-Chat-GGUF","file":"Yi-Coder-9B-Chat-Q8_0.gguf","format":"Q8_0","bits":8,"gb":9.383916352}
+  ],
+  "internlm/internlm3-8b-instruct": [
+    {"repo":"internlm/internlm3-8b-instruct-gguf","file":"internlm3-8b-instruct-q2_k.gguf","format":"Q2_K","bits":2,"gb":3.4506416,"alternatives":["Q2_K_L","IQ2_M"]},
+    {"repo":"internlm/internlm3-8b-instruct-gguf","file":"internlm3-8b-instruct-q3_k_m.gguf","format":"Q3_K_M","bits":3,"gb":4.390280384,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS"]},
+    {"repo":"internlm/internlm3-8b-instruct-gguf","file":"internlm3-8b-instruct-q4_k_m.gguf","format":"Q4_K_M","bits":4,"gb":5.358623936,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"internlm/internlm3-8b-instruct-gguf","file":"internlm3-8b-instruct-q5_k_m.gguf","format":"Q5_K_M","bits":5,"gb":6.264331456,"alternatives":["Q5_0","Q5_K_L","Q5_K_S"]},
+    {"repo":"internlm/internlm3-8b-instruct-gguf","file":"internlm3-8b-instruct-q6_k.gguf","format":"Q6_K","bits":6,"gb":7.226645696,"alternatives":["Q6_K_L"]},
+    {"repo":"internlm/internlm3-8b-instruct-gguf","file":"internlm3-8b-instruct-q8_0.gguf","format":"Q8_0","bits":8,"gb":9.358826688}
+  ],
+  "internlm/internlm2_5-7b-chat": [
+    {"repo":"mradermacher/internlm2_5-7b-chat-GGUF","file":"internlm2_5-7b-chat.Q2_K.gguf","format":"Q2_K","bits":2,"gb":3.00544976},
+    {"repo":"mradermacher/internlm2_5-7b-chat-GGUF","file":"internlm2_5-7b-chat.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":3.830380064,"alternatives":["Q3_K_L","Q3_K_S"]},
+    {"repo":"mradermacher/internlm2_5-7b-chat-GGUF","file":"internlm2_5-7b-chat.Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":4.712769056,"alternatives":["Q4_K_S","Q4_0_4_4","IQ4_XS"]},
+    {"repo":"mradermacher/internlm2_5-7b-chat-GGUF","file":"internlm2_5-7b-chat.Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.506737696,"alternatives":["Q5_K_S"]},
+    {"repo":"mradermacher/internlm2_5-7b-chat-GGUF","file":"internlm2_5-7b-chat.Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.350329376},
+    {"repo":"mradermacher/internlm2_5-7b-chat-GGUF","file":"internlm2_5-7b-chat.Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.224241184}
+  ],
+  "Qwen/Qwen4-35B-A3B": [
+    {"repo":"unsloth/Qwen4-35B-A3B-GGUF","file":"UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf","format":"UD-IQ1_M","bits":1,"gb":22.984134944,"alternatives":["UD-IQ1_S","IQ1_M"]},
+    {"repo":"ggml-org/Qwen4-35B-A3B-GGUF","file":"Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":27.86467392,"alternatives":["UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_S","UD-IQ2_XS","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS"]},
+    {"repo":"bartowski/Qwen4-35B-A3B-GGUF","file":"Qwen4-35B-A3B-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":29.715747104,"alternatives":["Q3_K_L","Q3_K_S","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"ggml-org/Qwen4-35B-A3B-GGUF","file":"Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf","format":"Q4_K_M","bits":4,"gb":32.897838496,"alternatives":["Q4_K_S","Q4_K","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_M","UD-Q4_K_S","UD-Q4_K_XL","UD-IQ4_NL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/Qwen4-35B-A3B-GGUF","file":"Qwen4-35B-A3B-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":43.149517088,"alternatives":["Q5_K_S","UD-Q5_K_M","UD-Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/Qwen4-35B-A3B-GGUF","file":"Qwen4-35B-A3B-Q6_K.gguf","format":"Q6_K","bits":6,"gb":53.339214112,"alternatives":["Q6_K_L","Q6_K_S","UD-Q6_K","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen4-35B-A3B-GGUF","file":"Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf","format":"Q8_0","bits":8,"gb":59.993231392,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "Qwen/Qwen3.8-Flash-Next": [
+    {"repo":"unsloth/Qwen3.8-Flash-Next-GGUF","file":"UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf","format":"UD-IQ1_M","bits":1,"gb":68.007094938,"alternatives":["UD-IQ1_S","IQ1_M","IQ1_S"]},
+    {"repo":"ggml-org/Qwen3.8-Flash-Next-GGUF","file":"Qwen3.8-Flash-Next-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":83.128768576,"alternatives":["Q2_K_L","UD-Q2_0","UD-Q2_K_XL","UD-IQ2_XS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/Qwen3.8-Flash-Next-GGUF","file":"Qwen3.8-Flash-Next-Q3_K_M/Qwen3.8-Flash-Next-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":91.957778112,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/Qwen3.8-Flash-Next-GGUF","file":"Qwen3.8-Flash-Next-Q4_K_M/Qwen3.8-Flash-Next-Q4_K_M-00001-of-00004.gguf","format":"Q4_K_M","bits":4,"gb":119.59903008,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","UD-IQ4_XS","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/Qwen3.8-Flash-Next-GGUF","file":"Qwen3.8-Flash-Next-Q5_K_M/Qwen3.8-Flash-Next-Q5_K_M-00001-of-00004.gguf","format":"Q5_K_M","bits":5,"gb":134.66863904,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"bartowski/Qwen3.8-Flash-Next-GGUF","file":"Qwen3.8-Flash-Next-Q6_K/Qwen3.8-Flash-Next-Q6_K-00001-of-00005.gguf","format":"Q6_K","bits":6,"gb":168.113805248,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Qwen3.8-Flash-Next-GGUF","file":"Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf","format":"Q8_0","bits":8,"gb":188.225033248}
+  ],
+  "Qwen/Qwen3.8-2.4T-A95B": [
+    {"repo":"unsloth/Qwen3.8-2.4T-A95B-GGUF","file":"UD-Q1_0/Qwen3.8-2.4T-A95B-UD-Q1_0-00001-of-00010.gguf","format":"UD-Q1_0","bits":1,"gb":397.256393248,"alternatives":["UD-IQ1_M","UD-IQ1_S"]},
+    {"repo":"DevQuasar/Qwen.Qwen3.8-2.4T-A95B-GGUF","file":"Q2_K/Qwen.Qwen3.8-2.4T-A95B.Q2_K-00001-of-00062.gguf","format":"Q2_K","bits":2,"gb":889.508305184,"alternatives":["UD-IQ2_XS","UD-IQ2_XXS"]},
+    {"repo":"DevQuasar/Qwen.Qwen3.8-2.4T-A95B-GGUF","file":"Q3_K_M/Qwen.Qwen3.8-2.4T-A95B.Q3_K_M-00001-of-00094.gguf","format":"Q3_K_M","bits":3,"gb":1167.040604288,"alternatives":["UD-IQ3_XXS"]},
+    {"repo":"DevQuasar/Qwen.Qwen3.8-2.4T-A95B-GGUF","file":"Q4_K_M/Qwen.Qwen3.8-2.4T-A95B.Q4_K_M-00001-of-00116.gguf","format":"Q4_K_M","bits":4,"gb":1481.448502048,"alternatives":["UD-IQ4_XS"]},
+    {"repo":"unsloth/Qwen3.8-2.4T-A95B-GGUF","file":"Q8_0/Qwen3.8-2.4T-A95B-Q8_0-00001-of-00056.gguf","format":"Q8_0","bits":8,"gb":2600.249563264}
+  ],
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": [
+    {"repo":"unsloth/DeepSeek-V4.1-Flash-1214-GGUF","file":"UD-IQ1_M/DeepSeek-V4.1-Flash-1214-UD-IQ1_M-00001-of-00005.gguf","format":"UD-IQ1_M","bits":1,"gb":250.404355421,"alternatives":["UD-IQ1_S"]},
+    {"repo":"ggml-org/DeepSeek-V4.1-Flash-1214-GGUF","file":"DeepSeek-V4.1-Flash-1214-Q2_K-00001-of-00006.gguf","format":"Q2_K","bits":2,"gb":334.819290272,"alternatives":["Q2_K_S","UD-Q2_K_XL","UD-IQ2_XXS"]},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4.1-Flash-1214-GGUF","file":"Q3_K_M/deepseek-ai.DeepSeek-V4.1-Flash-1214.f16.gguf.Q3_K_M.gguf-00001-of-00023.gguf","format":"Q3_K_M","bits":3,"gb":347.428899552,"alternatives":["UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS"]},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4.1-Flash-1214-GGUF","file":"Q4_K_M/deepseek-ai.DeepSeek-V4.1-Flash-1214.f16.gguf.Q4_K_M.gguf-00001-of-00030.gguf","format":"Q4_K_M","bits":4,"gb":444.894871584,"alternatives":["UD-Q4_K_XL","MXFP4_MOE"]},
+    {"repo":"unsloth/DeepSeek-V4.1-Flash-1214-GGUF","file":"Q8_0/DeepSeek-V4.1-Flash-1214-Q8_0-00001-of-00009.gguf","format":"Q8_0","bits":8,"gb":514.520947494,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "deepseek-ai/DeepSeek-V4-Pro-0813": [
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Pro-0813-GGUF","file":"Q2_K/deepseek-ai.DeepSeek-V4-Pro-0813.Q2_K-00001-of-00037.gguf","format":"Q2_K","bits":2,"gb":569.417385408},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Pro-0813-GGUF","file":"Q3_K_M/deepseek-ai.DeepSeek-V4-Pro-0813.Q3_K_M-00001-of-00061.gguf","format":"Q3_K_M","bits":3,"gb":748.403475872},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Pro-0813-GGUF","file":"Q4_K_M/deepseek-ai.DeepSeek-V4-Pro-0813.Q4_K_M-00001-of-00076.gguf","format":"Q4_K_M","bits":4,"gb":950.879580768,"alternatives":["UD-Q4_K_XL"]},
+    {"repo":"unsloth/DeepSeek-V4-Pro-0813-GGUF","file":"UD-Q8_K_XL/DeepSeek-V4-Pro-0813-UD-Q8_K_XL-00001-of-00020.gguf","format":"UD-Q8_K_XL","bits":8,"gb":873.445601295}
+  ],
+  "deepseek-ai/DeepSeek-V4-Flash-0731": [
+    {"repo":"unsloth/DeepSeek-V4-Flash-0731-GGUF","file":"UD-IQ1_M/DeepSeek-V4-Flash-0731-UD-IQ1_M-00001-of-00003.gguf","format":"UD-IQ1_M","bits":1,"gb":86.901313952,"alternatives":["UD-IQ1_S"]},
+    {"repo":"ggml-org/DeepSeek-V4-Flash-0731-GGUF","file":"DeepSeek-V4-Flash-0731-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":117.349438592,"alternatives":["Q2_K_S","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Flash-0731-GGUF","file":"Q3_K_M/deepseek-ai.DeepSeek-V4-Flash-0731.f16.gguf.Q3_K_M.gguf-00001-of-00010.gguf","format":"Q3_K_M","bits":3,"gb":135.31897392,"alternatives":["UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS"]},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Flash-0731-GGUF","file":"Q4_K_M/deepseek-ai.DeepSeek-V4-Flash-0731.f16.gguf.Q4_K_M.gguf-00001-of-00014.gguf","format":"Q4_K_M","bits":4,"gb":171.826479328,"alternatives":["UD-Q4_K_XL","UD-IQ4_NL","UD-IQ4_XS","MXFP4","MXFP4_MOE"]},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Flash-0731-GGUF","file":"Q5_K_M/deepseek-ai.DeepSeek-V4-Flash-0731.f16.gguf.Q5_K_M.gguf-00001-of-00015.gguf","format":"Q5_K_M","bits":5,"gb":201.636959712},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Flash-0731-GGUF","file":"Q6_K/deepseek-ai.DeepSeek-V4-Flash-0731.f16.gguf.Q6_K.gguf-00001-of-00019.gguf","format":"Q6_K","bits":6,"gb":233.310596096},
+    {"repo":"DevQuasar/deepseek-ai.DeepSeek-V4-Flash-0731-GGUF","file":"Q8_0/deepseek-ai.DeepSeek-V4-Flash-0731.f16.gguf.Q8_0.gguf-00001-of-00023.gguf","format":"Q8_0","bits":8,"gb":302.161278752,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "zai-org/GLM-5.4": [
+    {"repo":"DevQuasar/zai-org.GLM-5.4-GGUF","file":"IQ1_M/zai-org.GLM-5.4-BF16.f16.gguf.IQ1_M.gguf-00001-of-00013.gguf","format":"IQ1_M","bits":1,"gb":174.913835552},
+    {"repo":"DevQuasar/zai-org.GLM-5.4-GGUF","file":"Q2_K/zai-org.GLM-5.4-BF16.f16.gguf.Q2_K.gguf-00001-of-00021.gguf","format":"Q2_K","bits":2,"gb":270.404022624,"alternatives":["IQ2_XS","IQ2_XXS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.4-GGUF","file":"Q3_K_M/zai-org.GLM-5.4-BF16.f16.gguf.Q3_K_M.gguf-00001-of-00028.gguf","format":"Q3_K_M","bits":3,"gb":354.817337888},
+    {"repo":"DevQuasar/zai-org.GLM-5.4-GGUF","file":"Q4_K_M/zai-org.GLM-5.4-BF16.f16.gguf.Q4_K_M.gguf-00001-of-00033.gguf","format":"Q4_K_M","bits":4,"gb":444.779010688},
+    {"repo":"DevQuasar/zai-org.GLM-5.4-GGUF","file":"Q6_K/zai-org.GLM-5.4-BF16.f16.gguf.Q6_K.gguf-00001-of-00046.gguf","format":"Q6_K","bits":6,"gb":610.308763744}
+  ],
+  "zai-org/GLM-5.3": [
+    {"repo":"unsloth/GLM-5.3-GGUF","file":"UD-IQ1_M/GLM-5.3-UD-IQ1_M-00001-of-00006.gguf","format":"UD-IQ1_M","bits":1,"gb":228.492971557,"alternatives":["UD-IQ1_S","IQ1_S"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.3-GGUF","file":"Q2_K/zai-org.GLM-5.3.Q2_K-00001-of-00018.gguf","format":"Q2_K","bits":2,"gb":274.01580736,"alternatives":["UD-Q2_K_XL","UD-IQ2_M","IQ2_XXS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.3-GGUF","file":"Q3_K_M/zai-org.GLM-5.3.Q3_K_M-00001-of-00023.gguf","format":"Q3_K_M","bits":3,"gb":358.734913984,"alternatives":["UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.3-GGUF","file":"Q4_K_M/zai-org.GLM-5.3.Q4_K_M-00001-of-00030.gguf","format":"Q4_K_M","bits":4,"gb":454.552370496,"alternatives":["UD-Q4_K_XL","UD-IQ4_XS"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.3-GGUF","file":"Q5_K_M/zai-org.GLM-5.3.Q5_K_M-00001-of-00038.gguf","format":"Q5_K_M","bits":5,"gb":533.973057824,"alternatives":["UD-Q5_K_XL"]},
+    {"repo":"DevQuasar/zai-org.GLM-5.3-GGUF","file":"Q6_K/zai-org.GLM-5.3.Q6_K-00001-of-00046.gguf","format":"Q6_K","bits":6,"gb":618.479852832,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-5.3-GGUF","file":"Q8_0/GLM-5.3-Q8_0-00001-of-00017.gguf","format":"Q8_0","bits":8,"gb":801.357677216}
+  ],
+  "zai-org/GLM-5.3-Flash": [
+    {"repo":"unsloth/GLM-5.3-Flash-GGUF","file":"UD-IQ1_M/GLM-5.3-Flash-UD-IQ1_M-00001-of-00003.gguf","format":"UD-IQ1_M","bits":1,"gb":97.579344672,"alternatives":["UD-IQ1_S"]},
+    {"repo":"mradermacher/GLM-5.3-Flash-GGUF","file":"GLM-5.3-Flash.Q2_K.gguf.part1of3","format":"Q2_K","bits":2,"gb":117.858206528,"alternatives":["UD-Q2_K_XL","UD-IQ2_XXS"]},
+    {"repo":"mradermacher/GLM-5.3-Flash-GGUF","file":"GLM-5.3-Flash.Q3_K_M.gguf.part1of4","format":"Q3_K_M","bits":3,"gb":153.655944,"alternatives":["Q3_K_L","Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"mradermacher/GLM-5.3-Flash-GGUF","file":"GLM-5.3-Flash.Q4_K_M.gguf.part1of5","format":"Q4_K_M","bits":4,"gb":193.81382432,"alternatives":["Q4_K_S","UD-Q4_K_XL","UD-IQ4_XS","IQ4_XS"]},
+    {"repo":"mradermacher/GLM-5.3-Flash-GGUF","file":"GLM-5.3-Flash.Q5_K_M.gguf.part1of5","format":"Q5_K_M","bits":5,"gb":227.864888128,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"mradermacher/GLM-5.3-Flash-GGUF","file":"GLM-5.3-Flash.Q6_K.gguf.part1of6","format":"Q6_K","bits":6,"gb":264.044143424,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/GLM-5.3-Flash-GGUF","file":"Q8_0/GLM-5.3-Flash-Q8_0-00001-of-00008.gguf","format":"Q8_0","bits":8,"gb":340.981966208}
+  ],
+  "moonshotai/Kimi-K3.1-Pro": [
+    {"repo":"KarLexAI/Kimi-K3.1-Pro-GGUF","file":"KLX-IQ1_M/Kimi-K3.1-Pro-KLX-IQ1_M-00001-of-00015.gguf","format":"IQ1_M","bits":1,"gb":647.86983296,"alternatives":["IQ1_S"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K3.1-Pro-GGUF","file":"Q2_K/moonshotai.Kimi-K3.1-Pro-Q2_K-00001-of-00033.gguf","format":"Q2_K","bits":2,"gb":1009.315027936,"alternatives":["IQ2_XXS"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K3.1-Pro-GGUF","file":"MXFP4_MOE/moonshotai.Kimi-K3.1-Pro-MXFP4_MOE-00001-of-00033.gguf","format":"MXFP4_MOE","bits":4,"gb":1508.89728048}
+  ],
+  "moonshotai/Kimi-K3": [
+    {"repo":"unsloth/Kimi-K3-GGUF","file":"UD-Q1_0/Kimi-K3-UD-Q1_0-00001-of-00011.gguf","format":"UD-Q1_0","bits":1,"gb":466.36945632,"alternatives":["UD-IQ1_M","UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K3-GGUF","file":"Q2_K/moonshotai.Kimi-K3.Q2_K-00001-of-00070.gguf","format":"Q2_K","bits":2,"gb":1008.946934368,"alternatives":["UD-Q2_K_XL","UD-IQ2_XXS","UD-TQ2_0"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K3-GGUF","file":"Q3_K_M/moonshotai.Kimi-K3.Q3_K_M-00001-of-00093.gguf","format":"Q3_K_M","bits":3,"gb":1324.97990416},
+    {"repo":"unsloth/Kimi-K3-GGUF","file":"UD-Q4_K_XL/Kimi-K3-UD-Q4_K_XL-00001-of-00032.gguf","format":"UD-Q4_K_XL","bits":4,"gb":1508.668683104},
+    {"repo":"unsloth/Kimi-K3-GGUF","file":"UD-Q8_K_XL/Kimi-K3-UD-Q8_K_XL-00001-of-00034.gguf","format":"UD-Q8_K_XL","bits":8,"gb":1561.157884384}
+  ],
+  "moonshotai/Kimi-K2.6": [
+    {"repo":"bartowski/moonshotai_Kimi-K2.6-GGUF","file":"moonshotai_Kimi-K2.6-IQ1_M/moonshotai_Kimi-K2.6-IQ1_M-00001-of-00006.gguf","format":"IQ1_M","bits":1,"gb":232.42577376,"alternatives":["IQ1_S"]},
+    {"repo":"bartowski/moonshotai_Kimi-K2.6-GGUF","file":"moonshotai_Kimi-K2.6-Q2_K/moonshotai_Kimi-K2.6-Q2_K-00001-of-00010.gguf","format":"Q2_K","bits":2,"gb":358.189980864,"alternatives":["Q2_K_L","UD-Q2_K_XL","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/moonshotai_Kimi-K2.6-GGUF","file":"moonshotai_Kimi-K2.6-Q3_K_M/moonshotai_Kimi-K2.6-Q3_K_M-00001-of-00013.gguf","format":"Q3_K_M","bits":3,"gb":466.874179168,"alternatives":["Q3_K_L","Q3_K_S","Q3_K_XL","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.6-GGUF","file":"moonshotai.Kimi-K2.6.Q4_K_M-00001-of-00042.gguf","format":"Q4_K_M","bits":4,"gb":620.554699488,"alternatives":["Q4_0","UD-Q4_K_XL"]},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.6-GGUF","file":"moonshotai.Kimi-K2.6.Q5_K_M-00001-of-00053.gguf","format":"Q5_K_M","bits":5,"gb":728.167786496},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.6-GGUF","file":"moonshotai.Kimi-K2.6.Q6_K-00001-of-00061.gguf","format":"Q6_K","bits":6,"gb":842.569654336},
+    {"repo":"DevQuasar/moonshotai.Kimi-K2.6-GGUF","file":"moonshotai.Kimi-K2.6.Q8_0-00001-of-00090.gguf","format":"Q8_0","bits":8,"gb":1091.050690624,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "MiniMaxAI/MiniMax-M3.1-Flash": [
+    {"repo":"unsloth/MiniMax-M3.1-Flash-GGUF","file":"UD-IQ1_M/MiniMax-M3.1-Flash-UD-IQ1_M-00001-of-00004.gguf","format":"UD-IQ1_M","bits":1,"gb":129.361076548},
+    {"repo":"DevQuasar/MiniMaxAI.MiniMax-M3.1-Flash-GGUF","file":"Q2_K/MiniMaxAI.MiniMax-M3.1-Flash.f16.gguf.Q2_K.gguf-00001-of-00012.gguf","format":"Q2_K","bits":2,"gb":155.958606656,"alternatives":["UD-Q2_K_XL","UD-IQ2_XXS"]},
+    {"repo":"DevQuasar/MiniMaxAI.MiniMax-M3.1-Flash-GGUF","file":"Q3_K_M/MiniMaxAI.MiniMax-M3.1-Flash.f16.gguf.Q3_K_M.gguf-00001-of-00016.gguf","format":"Q3_K_M","bits":3,"gb":203.53808112,"alternatives":["UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS"]},
+    {"repo":"unsloth/MiniMax-M3.1-Flash-GGUF","file":"UD-Q4_K_XL/MiniMax-M3.1-Flash-UD-Q4_K_XL-00001-of-00007.gguf","format":"UD-Q4_K_XL","bits":4,"gb":249.40210531},
+    {"repo":"DevQuasar/MiniMaxAI.MiniMax-M3.1-Flash-GGUF","file":"Q5_K_M/MiniMaxAI.MiniMax-M3.1-Flash.f16.gguf.Q5_K_M.gguf-00001-of-00023.gguf","format":"Q5_K_M","bits":5,"gb":302.880927936},
+    {"repo":"unsloth/MiniMax-M3.1-Flash-GGUF","file":"UD-Q8_K_XL/MiniMax-M3.1-Flash-UD-Q8_K_XL-00001-of-00007.gguf","format":"UD-Q8_K_XL","bits":8,"gb":259.081117182}
+  ],
+  "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": [
+    {"repo":"ggml-org/MiMo-V2.6-Flash-MOPD-GGUF","file":"MiMo-V2.6-Flash-MOPD-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":126.365949568,"alternatives":["Q2_K_S"]},
+    {"repo":"ggml-org/MiMo-V2.6-Flash-MOPD-GGUF","file":"MiMo-V2.6-Flash-MOPD-MXFP4-00001-of-00002.gguf","format":"MXFP4","bits":4,"gb":167.369465248}
+  ],
+  "XiaomiMiMo/MiMo-V2.6-Pro-MOPD": [
+    {"repo":"ggml-org/MiMo-V2.6-Pro-MOPD-GGUF","file":"MiMo-V2.6-Pro-MOPD-Q2_K-00001-of-00007.gguf","format":"Q2_K","bits":2,"gb":418.76930016},
+    {"repo":"pcuenq/MiMo-V2.6-Pro-MOPD-GGUF","file":"MiMo-V2.6-Pro-MOPD-Q3_K-00001-of-00015.gguf","format":"Q3_K","bits":3,"gb":486.263500352},
+    {"repo":"ggml-org/MiMo-V2.6-Pro-MOPD-GGUF","file":"MiMo-V2.6-Pro-MOPD-MXFP4-00001-of-00007.gguf","format":"MXFP4","bits":4,"gb":554.211764672}
+  ],
+  "XiaomiMiMo/MiMo-V2.6-Flash-RL": [
+    {"repo":"ggml-org/MiMo-V2.6-Flash-RL-GGUF","file":"MiMo-V2.6-Flash-RL-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":126.365949344,"alternatives":["IQ2_M"]},
+    {"repo":"vultr/MiMo-V2.6-Flash-RL-GGUF","file":"MiMo-V2.6-Flash-RL-IQ3_M.gguf","format":"IQ3_M","bits":3,"gb":148.619352896,"alternatives":["IQ3_S"]},
+    {"repo":"ggml-org/MiMo-V2.6-Flash-RL-GGUF","file":"MiMo-V2.6-Flash-RL-MXFP4-00001-of-00002.gguf","format":"MXFP4","bits":4,"gb":167.369465248}
+  ],
+  "XiaomiMiMo/MiMo-V2.6-Pro-RL": [
+    {"repo":"ggml-org/MiMo-V2.6-Pro-RL-GGUF","file":"MiMo-V2.6-Pro-RL-Q2_K-00001-of-00007.gguf","format":"Q2_K","bits":2,"gb":418.769299904},
+    {"repo":"vultr/MiMo-V2.6-Pro-RL-GGUF","file":"MiMo-V2.6-Pro-RL-IQ3_M-00001-of-00004.gguf","format":"IQ3_M","bits":3,"gb":491.143850176,"alternatives":["IQ3_S"]},
+    {"repo":"DevQuasar/XiaomiMiMo.MiMo-V2.6-Pro-RL-GGUF","file":"Q4_K_M/XiaomiMiMo.MiMo-V2.6-Pro-RL.f16.gguf.Q4_K_M.gguf-00001-of-00048.gguf","format":"Q4_K_M","bits":4,"gb":617.858202816,"alternatives":["MXFP4","MXFP4_MOE"]}
+  ],
+  "tencent/Hy4.1-flash": [
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-IQ1_M/Hy4.1-flash-IQ1_M-00001-of-00002.gguf","format":"IQ1_M","bits":1,"gb":74.985047072,"alternatives":["IQ1_S"]},
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-Q2_K/Hy4.1-flash-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":95.787709632,"alternatives":["IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-Q3_K_M/Hy4.1-flash-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":108.515361952,"alternatives":["Q3_K_L","Q3_K_S","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-Q4_K_M/Hy4.1-flash-Q4_K_M-00001-of-00005.gguf","format":"Q4_K_M","bits":4,"gb":136.305479232,"alternatives":["Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-Q5_K_M/Hy4.1-flash-Q5_K_M-00001-of-00005.gguf","format":"Q5_K_M","bits":5,"gb":158.932292288},
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-Q6_K/Hy4.1-flash-Q6_K-00001-of-00006.gguf","format":"Q6_K","bits":6,"gb":204.467808544,"alternatives":["Q6_K_S"]},
+    {"repo":"bartowski/Hy4.1-flash-GGUF","file":"Hy4.1-flash-Q8_0/Hy4.1-flash-Q8_0-00001-of-00007.gguf","format":"Q8_0","bits":8,"gb":232.819431584}
+  ],
+  "tencent/Hy4-flash": [
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-IQ1_M/Hy4-flash-IQ1_M-00001-of-00002.gguf","format":"IQ1_M","bits":1,"gb":74.9850224,"alternatives":["IQ1_S"]},
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-Q2_K/Hy4-flash-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":95.787684928,"alternatives":["IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-Q3_K_M/Hy4-flash-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":111.043716128,"alternatives":["Q3_K_L","Q3_K_S","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-Q4_K_M/Hy4-flash-Q4_K_M-00001-of-00005.gguf","format":"Q4_K_M","bits":4,"gb":141.901704704,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","IQ4_NL","IQ4_XS"]},
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-Q5_K_M/Hy4-flash-Q5_K_M-00001-of-00005.gguf","format":"Q5_K_M","bits":5,"gb":166.151713344,"alternatives":["Q5_K_S"]},
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-Q6_K/Hy4-flash-Q6_K-00001-of-00006.gguf","format":"Q6_K","bits":6,"gb":204.467783872,"alternatives":["Q6_K_S"]},
+    {"repo":"bartowski/Hy4-flash-GGUF","file":"Hy4-flash-Q8_0/Hy4-flash-Q8_0-00001-of-00007.gguf","format":"Q8_0","bits":8,"gb":232.819406912}
+  ],
+  "baidu/ERNIE-5.5-Flash-Preview": [
+    {"repo":"Xylolabs/ERNIE-5.5-Flash-Preview-GGUF","file":"ERNIE-5.5-Flash-Preview-IQ1_M-00001-of-00005.gguf","format":"IQ1_M","bits":1,"gb":72.974502368},
+    {"repo":"Xylolabs/ERNIE-5.5-Flash-Preview-GGUF","file":"ERNIE-5.5-Flash-Preview-Q2_K-00001-of-00005.gguf","format":"Q2_K","bits":2,"gb":108.206655968,"alternatives":["IQ2_XXS"]},
+    {"repo":"Xylolabs/ERNIE-5.5-Flash-Preview-GGUF","file":"ERNIE-5.5-Flash-Preview-Q3_K_M-00001-of-00005.gguf","format":"Q3_K_M","bits":3,"gb":138.506308064,"alternatives":["IQ3_XXS"]},
+    {"repo":"midagedev/ERNIE-5.5-Flash-Preview-GGUF","file":"ERNIE-5.5-Flash-Preview-F8M4-00001-of-00004.gguf","format":"F8M4","bits":4,"gb":155.077929376}
+  ],
+  "internlm/Sage-S2.1-Flash": [
+    {"repo":"mradermacher/Sage-S2.1-Flash-GGUF","file":"Sage-S2.1-Flash.Q2_K.gguf.part1of3","format":"Q2_K","bits":2,"gb":117.858206144},
+    {"repo":"mradermacher/Sage-S2.1-Flash-GGUF","file":"Sage-S2.1-Flash.Q3_K_M.gguf.part1of4","format":"Q3_K_M","bits":3,"gb":153.655943616,"alternatives":["Q3_K_L","Q3_K_S"]},
+    {"repo":"mradermacher/Sage-S2.1-Flash-GGUF","file":"Sage-S2.1-Flash.Q4_K_M.gguf.part1of5","format":"Q4_K_M","bits":4,"gb":193.813823936,"alternatives":["Q4_K_S","IQ4_XS"]},
+    {"repo":"mradermacher/Sage-S2.1-Flash-GGUF","file":"Sage-S2.1-Flash.Q5_K_M.gguf.part1of5","format":"Q5_K_M","bits":5,"gb":227.864887744,"alternatives":["Q5_K_S"]},
+    {"repo":"mradermacher/Sage-S2.1-Flash-GGUF","file":"Sage-S2.1-Flash.Q6_K.gguf.part1of6","format":"Q6_K","bits":6,"gb":264.04414304},
+    {"repo":"mradermacher/Sage-S2.1-Flash-GGUF","file":"Sage-S2.1-Flash.Q8_0.gguf.part1of8","format":"Q8_0","bits":8,"gb":341.50204256}
+  ],
+  "microsoft/Aion-1.0-Instruct-2.3B": [
+    {"repo":"mradermacher/Aion-1.0-Instruct-2.3B-GGUF","file":"Aion-1.0-Instruct-2.3B.Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.032939872},
+    {"repo":"mradermacher/Aion-1.0-Instruct-2.3B-GGUF","file":"Aion-1.0-Instruct-2.3B.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":1.24842224,"alternatives":["Q3_K_L","Q3_K_S"]},
+    {"repo":"mradermacher/Aion-1.0-Instruct-2.3B-GGUF","file":"Aion-1.0-Instruct-2.3B.Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":1.469901152,"alternatives":["Q4_K_S","IQ4_XS"]},
+    {"repo":"mradermacher/Aion-1.0-Instruct-2.3B-GGUF","file":"Aion-1.0-Instruct-2.3B.Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":1.671752032,"alternatives":["Q5_K_S"]},
+    {"repo":"mradermacher/Aion-1.0-Instruct-2.3B-GGUF","file":"Aion-1.0-Instruct-2.3B.Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.886218592},
+    {"repo":"mradermacher/Aion-1.0-Instruct-2.3B-GGUF","file":"Aion-1.0-Instruct-2.3B.Q8_0.gguf","format":"Q8_0","bits":8,"gb":2.440514944}
+  ],
+  "microsoft/Phi-4-reasoning-vision-15B": [
+    {"repo":"DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF","file":"microsoft.Phi-4-reasoning-vision-15B.f16.gguf.Q2_K.gguf","format":"Q2_K","bits":2,"gb":5.547350656},
+    {"repo":"DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF","file":"microsoft.Phi-4-reasoning-vision-15B.f16.gguf.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":7.363271296},
+    {"repo":"DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF","file":"microsoft.Phi-4-reasoning-vision-15B.f16.gguf.Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":9.053117056},
+    {"repo":"DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF","file":"microsoft.Phi-4-reasoning-vision-15B.f16.gguf.Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":10.604190336},
+    {"repo":"DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF","file":"microsoft.Phi-4-reasoning-vision-15B.f16.gguf.Q6_K.gguf","format":"Q6_K","bits":6,"gb":12.030253696},
+    {"repo":"DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF","file":"microsoft.Phi-4-reasoning-vision-15B.f16.gguf.Q8_0.gguf","format":"Q8_0","bits":8,"gb":15.580502656}
+  ],
+  "microsoft/Phi-4-mini-reasoning": [
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":1.195260832,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.682636704,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M"]},
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":2.1175336,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.491875232,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":2.848128928,"alternatives":["Q5_K_L","Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-Q6_K.gguf","format":"Q6_K","bits":6,"gb":3.15562384,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Phi-4-mini-reasoning-GGUF","file":"Phi-4-mini-reasoning-Q8_0.gguf","format":"Q8_0","bits":8,"gb":4.084612,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview": [
+    {"repo":"ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF","file":"NemoChonk-Nano-95B-A7B-Preview-Q2_K.gguf","format":"Q2_K","bits":2,"gb":44.222280096,"alternatives":["UD-Q2_K_XL","UD-IQ2_XXS"]},
+    {"repo":"DevQuasar/mistralai.NemoChonk-Nano-95B-A7B-Preview-GGUF","file":"Q3_K_M/mistralai.NemoChonk-Nano-95B-A7B-Preview.f16.gguf.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":47.567116032,"alternatives":["UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"DevQuasar/mistralai.NemoChonk-Nano-95B-A7B-Preview-GGUF","file":"Q4_K_M/mistralai.NemoChonk-Nano-95B-A7B-Preview.f16.gguf.Q4_K_M.gguf-00001-of-00005.gguf","format":"Q4_K_M","bits":4,"gb":59.052895264,"alternatives":["UD-Q4_K_XL","MXFP4"]},
+    {"repo":"DevQuasar/mistralai.NemoChonk-Nano-95B-A7B-Preview-GGUF","file":"Q6_K/mistralai.NemoChonk-Nano-95B-A7B-Preview.f16.gguf.Q6_K.gguf-00001-of-00006.gguf","format":"Q6_K","bits":6,"gb":78.255157152},
+    {"repo":"DevQuasar/mistralai.NemoChonk-Nano-95B-A7B-Preview-GGUF","file":"Q8_0/mistralai.NemoChonk-Nano-95B-A7B-Preview.f16.gguf.Q8_0.gguf-00001-of-00009.gguf","format":"Q8_0","bits":8,"gb":101.29827792,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/NemoChonk-Flash-422B-A24B-Preview": [
+    {"repo":"ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF","file":"NemoChonk-Flash-422B-A24B-Preview-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":192.123067488},
+    {"repo":"mrfakename/NemoChonk-Flash-422B-A24B-Preview-GGUF","file":"Q3_K_M/NemoChonk-Flash-422B-A24B-Preview-Q3_K_M-00001-of-00006.gguf","format":"Q3_K_M","bits":3,"gb":210.550486112},
+    {"repo":"mrfakename/NemoChonk-Flash-422B-A24B-Preview-GGUF","file":"Q4_K_M/NemoChonk-Flash-422B-A24B-Preview-Q4_K_M-00001-of-00008.gguf","format":"Q4_K_M","bits":4,"gb":263.998422368,"alternatives":["MXFP4_MOE","MXFP4"]},
+    {"repo":"mrfakename/NemoChonk-Flash-422B-A24B-Preview-GGUF","file":"Q6_K/NemoChonk-Flash-422B-A24B-Preview-Q6_K-00001-of-00010.gguf","format":"Q6_K","bits":6,"gb":347.017324064},
+    {"repo":"mrfakename/NemoChonk-Flash-422B-A24B-Preview-GGUF","file":"Q8_0/NemoChonk-Flash-422B-A24B-Preview-Q8_0-00001-of-00013.gguf","format":"Q8_0","bits":8,"gb":449.072252704}
+  ],
+  "mistralai/Mistral-Large-4-1T-A52B": [
+    {"repo":"unsloth/Mistral-Large-4-1T-A52B-GGUF","file":"UD-IQ1_M/Mistral-Large-4-1T-A52B-UD-IQ1_M-00001-of-00007.gguf","format":"UD-IQ1_M","bits":1,"gb":259.584674562,"alternatives":["UD-IQ1_S"]},
+    {"repo":"ggml-org/Mistral-Large-4-1T-A52B-GGUF","file":"Q2_K/Mistral-Large-4-1T-A52B-Q2_K-00001-of-00008.gguf","format":"Q2_K","bits":2,"gb":380.706433472,"alternatives":["UD-Q2_K_XL","UD-IQ2_XXS","IQ2_XXS"]},
+    {"repo":"DevQuasar/mistralai.Mistral-Large-4-1T-A52B-GGUF","file":"Q3_K_M/mistralai.Mistral-Large-4-1T-A52B.f16.gguf.Q3_K_M.gguf-00001-of-00036.gguf","format":"Q3_K_M","bits":3,"gb":499.896338656,"alternatives":["UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"ggml-org/Mistral-Large-4-1T-A52B-GGUF","file":"Q4_K_M/Mistral-Large-4-1T-A52B-Q4_K_M-00001-of-00013.gguf","format":"Q4_K_M","bits":4,"gb":634.802244608,"alternatives":["UD-Q4_K_XL"]},
+    {"repo":"unsloth/Mistral-Large-4-1T-A52B-GGUF","file":"UD-Q5_K_XL/Mistral-Large-4-1T-A52B-UD-Q5_K_XL-00001-of-00018.gguf","format":"UD-Q5_K_XL","bits":5,"gb":783.754186882},
+    {"repo":"unsloth/Mistral-Large-4-1T-A52B-GGUF","file":"UD-Q6_K_XL/Mistral-Large-4-1T-A52B-UD-Q6_K_XL-00001-of-00020.gguf","format":"UD-Q6_K_XL","bits":6,"gb":890.469863586},
+    {"repo":"unsloth/Mistral-Large-4-1T-A52B-GGUF","file":"Q8_0/Mistral-Large-4-1T-A52B-Q8_0-00001-of-00025.gguf","format":"Q8_0","bits":8,"gb":1115.15034085}
+  ],
+  "mistralai/Mistral-Medium-3.5-128B": [
+    {"repo":"bartowski/mistralai_Mistral-Medium-3.5-128B-GGUF","file":"mistralai_Mistral-Medium-3.5-128B-IQ1_M.gguf","format":"IQ1_M","bits":1,"gb":37.251817312,"alternatives":["IQ1_S"]},
+    {"repo":"unsloth/Mistral-Medium-3.5-128B-GGUF","file":"Mistral-Medium-3.5-128B-Q2_K.gguf","format":"Q2_K","bits":2,"gb":46.590698592,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Mistral-Medium-3.5-128B-GGUF","file":"Q3_K_M/Mistral-Medium-3.5-128B-Q3_K_M-00001-of-00003.gguf","format":"Q3_K_M","bits":3,"gb":60.61985936,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Mistral-Medium-3.5-128B-GGUF","file":"Q4_K_M/Mistral-Medium-3.5-128B-Q4_K_M-00001-of-00003.gguf","format":"Q4_K_M","bits":4,"gb":74.897139136,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Mistral-Medium-3.5-128B-GGUF","file":"Q5_K_M/Mistral-Medium-3.5-128B-Q5_K_M-00001-of-00003.gguf","format":"Q5_K_M","bits":5,"gb":88.316814752,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Mistral-Medium-3.5-128B-GGUF","file":"Q6_K/Mistral-Medium-3.5-128B-Q6_K-00001-of-00004.gguf","format":"Q6_K","bits":6,"gb":102.575220288,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Mistral-Medium-3.5-128B-GGUF","file":"Q8_0/Mistral-Medium-3.5-128B-Q8_0-00001-of-00004.gguf","format":"Q8_0","bits":8,"gb":132.854425088,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/Devstral-2-123B-Instruct-2512": [
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Devstral-2-123B-Instruct-2512-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":30.565310688,"alternatives":["UD-IQ1_S","IQ1_M","IQ1_S"]},
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Devstral-2-123B-Instruct-2512-Q2_K.gguf","format":"Q2_K","bits":2,"gb":46.591221984,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Q3_K_M/Devstral-2-123B-Instruct-2512-Q3_K_M-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":60.620382656,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Q4_K_M/Devstral-2-123B-Instruct-2512-Q4_K_M-00001-of-00002.gguf","format":"Q4_K_M","bits":4,"gb":74.8976624,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Q5_K_M/Devstral-2-123B-Instruct-2512-Q5_K_M-00001-of-00002.gguf","format":"Q5_K_M","bits":5,"gb":88.317338016,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Q6_K/Devstral-2-123B-Instruct-2512-Q6_K-00001-of-00003.gguf","format":"Q6_K","bits":6,"gb":102.575743552,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Devstral-2-123B-Instruct-2512-GGUF","file":"Q8_0/Devstral-2-123B-Instruct-2512-Q8_0-00001-of-00003.gguf","format":"Q8_0","bits":8,"gb":132.854948384,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "mistralai/Devstral-Small-2-24B-Instruct-2512": [
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":6.017846432,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-Q2_K.gguf","format":"Q2_K","bits":2,"gb":8.890862752,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS","IQ2_M","IQ2_S","IQ2_XS","IQ2_XXS"]},
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":11.474619552,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M","IQ3_XS","IQ3_XXS"]},
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":14.334446752,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":16.764521632,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-Q6_K.gguf","format":"Q6_K","bits":6,"gb":19.346476192,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF","file":"Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf","format":"Q8_0","bits":8,"gb":25.055317152,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "meta-llama/Llama-4-Scout-17B-16E-Instruct": [
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Llama-4-Scout-17B-16E-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":34.9884288,"alternatives":["UD-IQ1_S","UD-TQ1_0"]},
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Llama-4-Scout-17B-16E-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":39.56331776,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Q3_K_M/Llama-4-Scout-17B-16E-Instruct-Q3_K_M-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":51.755187392,"alternatives":["Q3_K_S","Q3_K_L","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Q4_K_M/Llama-4-Scout-17B-16E-Instruct-Q4_K_M-00001-of-00002.gguf","format":"Q4_K_M","bits":4,"gb":65.359900352,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Q5_K_M/Llama-4-Scout-17B-16E-Instruct-Q5_K_M-00001-of-00002.gguf","format":"Q5_K_M","bits":5,"gb":76.546444992,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Q6_K/Llama-4-Scout-17B-16E-Instruct-Q6_K-00001-of-00002.gguf","format":"Q6_K","bits":6,"gb":88.432148672,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF","file":"Q8_0/Llama-4-Scout-17B-16E-Instruct-Q8_0-00001-of-00003.gguf","format":"Q8_0","bits":8,"gb":114.531589472,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "meta-llama/Llama-4-Maverick-17B-128E-Instruct": [
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Llama-4-Maverick-17B-128E-Instruct-UD-TQ1_0.gguf","format":"UD-TQ1_0","bits":1,"gb":105.711920832,"alternatives":["UD-IQ1_M","UD-IQ1_S"]},
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Q2_K/Llama-4-Maverick-17B-128E-Instruct-Q2_K-00001-of-00003.gguf","format":"Q2_K","bits":2,"gb":145.645120544,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Q3_K_M/Llama-4-Maverick-17B-128E-Instruct-Q3_K_M-00001-of-00004.gguf","format":"Q3_K_M","bits":3,"gb":191.06898496,"alternatives":["Q3_K_S","Q3_K_L","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Q4_K_M/Llama-4-Maverick-17B-128E-Instruct-Q4_K_M-00001-of-00005.gguf","format":"Q4_K_M","bits":4,"gb":242.76715344,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Q5_K_M/Llama-4-Maverick-17B-128E-Instruct-Q5_K_M-00001-of-00006.gguf","format":"Q5_K_M","bits":5,"gb":284.467259776,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Q6_K/Llama-4-Maverick-17B-128E-Instruct-Q6_K-00001-of-00007.gguf","format":"Q6_K","bits":6,"gb":328.773622752,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF","file":"Q8_0/Llama-4-Maverick-17B-128E-Instruct-Q8_0-00001-of-00009.gguf","format":"Q8_0","bits":8,"gb":425.817094048,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "meta-llama/Llama-3.2-1B-Instruct": [
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":0.439181344,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":0.580874272,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":0.69084368,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M"]},
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":0.807694368,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":0.911503392,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":1.02180048,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Llama-3.2-1B-Instruct-GGUF","file":"Llama-3.2-1B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":1.321082528,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "meta-llama/Llama-3.2-3B-Instruct": [
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-UD-IQ1_M.gguf","format":"UD-IQ1_M","bits":1,"gb":0.960416192,"alternatives":["UD-IQ1_S"]},
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-Q2_K.gguf","format":"Q2_K","bits":2,"gb":1.36393568,"alternatives":["Q2_K_L","UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":1.687159232,"alternatives":["Q3_K_S","Q3_K_L","Q3_K_XL","UD-Q3_K_XL","UD-IQ3_XXS","IQ3_M"]},
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":2.0193776,"alternatives":["Q4_K_S","Q4_0","Q4_1","Q4_0_4_4","Q4_0_4_8","Q4_0_8_8","Q4_K_L","UD-Q4_K_XL","IQ4_NL","IQ4_XS"]},
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":2.32215392,"alternatives":["Q5_K_S","Q5_K_L","UD-Q5_K_XL"]},
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-Q6_K.gguf","format":"Q6_K","bits":6,"gb":2.64385376,"alternatives":["Q6_K_L","UD-Q6_K_XL"]},
+    {"repo":"unsloth/Llama-3.2-3B-Instruct-GGUF","file":"Llama-3.2-3B-Instruct-Q8_0.gguf","format":"Q8_0","bits":8,"gb":3.421898816,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "openai/gpt-oss-safeguard-20b": [
+    {"repo":"unsloth/gpt-oss-safeguard-20b-GGUF","file":"gpt-oss-safeguard-20b-Q2_K.gguf","format":"Q2_K","bits":2,"gb":11.468317632,"alternatives":["Q2_K_L"]},
+    {"repo":"unsloth/gpt-oss-safeguard-20b-GGUF","file":"gpt-oss-safeguard-20b-Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":11.506103232,"alternatives":["Q3_K_S","Q3_K_L"]},
+    {"repo":"unsloth/gpt-oss-safeguard-20b-GGUF","file":"gpt-oss-safeguard-20b-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":11.624759232,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL","IQ4_XS","MXFP4_MOE"]},
+    {"repo":"unsloth/gpt-oss-safeguard-20b-GGUF","file":"gpt-oss-safeguard-20b-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":11.717356992,"alternatives":["Q5_K_S"]},
+    {"repo":"unsloth/gpt-oss-safeguard-20b-GGUF","file":"gpt-oss-safeguard-20b-Q6_K.gguf","format":"Q6_K","bits":6,"gb":12.040999872,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/gpt-oss-safeguard-20b-GGUF","file":"gpt-oss-safeguard-20b-Q8_0.gguf","format":"Q8_0","bits":8,"gb":12.109566912,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "openai/gpt-oss-safeguard-120b": [
+    {"repo":"unsloth/gpt-oss-safeguard-120b-GGUF","file":"Q2_K/gpt-oss-safeguard-120b-Q2_K-00001-of-00002.gguf","format":"Q2_K","bits":2,"gb":62.57025616,"alternatives":["Q2_K_L"]},
+    {"repo":"unsloth/gpt-oss-safeguard-120b-GGUF","file":"Q3_K_M/gpt-oss-safeguard-120b-Q3_K_M-00001-of-00002.gguf","format":"Q3_K_M","bits":3,"gb":62.6268424,"alternatives":["Q3_K_S"]},
+    {"repo":"unsloth/gpt-oss-safeguard-120b-GGUF","file":"Q4_K_M/gpt-oss-safeguard-120b-Q4_K_M-00001-of-00002.gguf","format":"Q4_K_M","bits":4,"gb":62.76872272,"alternatives":["Q4_K_S","Q4_0","Q4_1","UD-Q4_K_XL"]},
+    {"repo":"unsloth/gpt-oss-safeguard-120b-GGUF","file":"Q5_K_M/gpt-oss-safeguard-120b-Q5_K_M-00001-of-00002.gguf","format":"Q5_K_M","bits":5,"gb":62.88952144,"alternatives":["Q5_K_S"]},
+    {"repo":"unsloth/gpt-oss-safeguard-120b-GGUF","file":"Q6_K/gpt-oss-safeguard-120b-Q6_K-00001-of-00002.gguf","format":"Q6_K","bits":6,"gb":63.28449616,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"unsloth/gpt-oss-safeguard-120b-GGUF","file":"Q8_0/gpt-oss-safeguard-120b-Q8_0-00001-of-00002.gguf","format":"Q8_0","bits":8,"gb":63.38734672,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/diffusiongemma-26B-A4B-it": [
+    {"repo":"DevQuasar/google.diffusiongemma-26B-A4B-it-GGUF","file":"google.diffusiongemma-26B-A4B-it.Q2_K.gguf","format":"Q2_K","bits":2,"gb":10.590000896},
+    {"repo":"DevQuasar/google.diffusiongemma-26B-A4B-it-GGUF","file":"google.diffusiongemma-26B-A4B-it.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":13.295205376},
+    {"repo":"unsloth/diffusiongemma-26B-A4B-it-GGUF","file":"diffusiongemma-26B-A4B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":16.806810208},
+    {"repo":"unsloth/diffusiongemma-26B-A4B-it-GGUF","file":"diffusiongemma-26B-A4B-it-Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":19.145543264},
+    {"repo":"unsloth/diffusiongemma-26B-A4B-it-GGUF","file":"diffusiongemma-26B-A4B-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":22.654490464},
+    {"repo":"unsloth/diffusiongemma-26B-A4B-it-GGUF","file":"diffusiongemma-26B-A4B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":26.8788312}
+  ],
+  "google/medgemma-2-E4B-it": [
+    {"repo":"mradermacher/medgemma-2-E4B-it-GGUF","file":"medgemma-2-E4B-it.Q2_K.gguf","format":"Q2_K","bits":2,"gb":4.40777392,"alternatives":["UD-Q2_K_XL","UD-IQ2_M"]},
+    {"repo":"mradermacher/medgemma-2-E4B-it-GGUF","file":"medgemma-2-E4B-it.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":4.8540536,"alternatives":["Q3_K_L","Q3_K_S","UD-Q3_K_XL","UD-IQ3_XXS"]},
+    {"repo":"ggml-org/medgemma-2-E4B-it-GGUF","file":"medgemma-2-E4B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":5.648984352,"alternatives":["Q4_K_S","UD-Q4_K_XL","IQ4_XS"]},
+    {"repo":"mradermacher/medgemma-2-E4B-it-GGUF","file":"medgemma-2-E4B-it.Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":5.75411888,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"mradermacher/medgemma-2-E4B-it-GGUF","file":"medgemma-2-E4B-it.Q6_K.gguf","format":"Q6_K","bits":6,"gb":6.2030712,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"ggml-org/medgemma-2-E4B-it-GGUF","file":"medgemma-2-E4B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":8.003717408,"alternatives":["UD-Q8_K_XL"]}
+  ],
+  "google/medgemma-2-26B-A4B-it": [
+    {"repo":"mradermacher/medgemma-2-26B-A4B-it-GGUF","file":"medgemma-2-26B-A4B-it.Q2_K.gguf","format":"Q2_K","bits":2,"gb":10.582739328,"alternatives":["UD-Q2_K_XL","UD-IQ2_M","UD-IQ2_XXS"]},
+    {"repo":"mradermacher/medgemma-2-26B-A4B-it-GGUF","file":"medgemma-2-26B-A4B-it.Q3_K_M.gguf","format":"Q3_K_M","bits":3,"gb":13.286735744,"alternatives":["Q3_K_L","Q3_K_S","UD-Q3_K_M","UD-Q3_K_XL","UD-IQ3_S","UD-IQ3_XXS"]},
+    {"repo":"ggml-org/medgemma-2-26B-A4B-it-GGUF","file":"medgemma-2-26B-A4B-it-Q4_K_M.gguf","format":"Q4_K_M","bits":4,"gb":16.392451136,"alternatives":["Q4_K_S","UD-Q4_K_XL","IQ4_XS"]},
+    {"repo":"mradermacher/medgemma-2-26B-A4B-it-GGUF","file":"medgemma-2-26B-A4B-it.Q5_K_M.gguf","format":"Q5_K_M","bits":5,"gb":19.132892544,"alternatives":["Q5_K_S","UD-Q5_K_XL"]},
+    {"repo":"ggml-org/medgemma-2-26B-A4B-it-GGUF","file":"medgemma-2-26B-A4B-it-Q6_K.gguf","format":"Q6_K","bits":6,"gb":23.172478016,"alternatives":["UD-Q6_K_XL"]},
+    {"repo":"ggml-org/medgemma-2-26B-A4B-it-GGUF","file":"medgemma-2-26B-A4B-it-Q8_0.gguf","format":"Q8_0","bits":8,"gb":26.859860832,"alternatives":["UD-Q8_K_XL"]}
+  ]
+}

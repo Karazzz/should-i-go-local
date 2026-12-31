@@ -10,6 +10,7 @@ import {
 } from "./setup/capacity";
 import {
   estimate,
+  formatContext,
   monthlyPower,
   ratedLoad,
   type Estimate,
@@ -498,7 +499,7 @@ function Calculator({
                   {c.model.name}
                   <small>
                     {brand(publisher(c.model.repo))} ·{" "}
-                    {Math.round(c.model.context / 1024)}K{" "}
+                    {formatContext(c.model.context)}{" "}
                     {c.model.active ? "· MoE" : ""}
                   </small>
                   <small

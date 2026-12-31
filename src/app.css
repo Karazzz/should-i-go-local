@@ -571,9 +571,156 @@ main:has(.longDog) .intro :is(h1, p) {
 }
 .gauges {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin: 24px 0;
+}
+.lookupNote {
+  flex-basis: 100%;
+  color: #c4dcd1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.lookupNote b {
+  display: inline-block;
+  color: #baffd6;
+  background: #88eab319;
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-right: 4px;
+}
+.gauges [data-state="fits"] {
+  --bar: #7ee4ae;
+}
+.gauges [data-state="tight"] {
+  --bar: #ffd064;
+}
+.gauges [data-state="over"] {
+  --bar: #ff897f;
+}
+.memoryKey {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  color: #d3e7dc;
+  font-size: 13px;
+}
+.memoryKey b {
+  color: white;
+  font-size: 15px;
+}
+.memoryKey span:first-of-type {
+  margin-right: auto;
+}
+.memoryKey [data-state]::before {
+  display: inline-block;
+  content: "";
+  background: var(--bar);
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.gauge.memoryGauge {
+  min-width: 0;
+  container-type: inline-size;
+}
+.gauge.memoryGauge strong {
+  display: inline-block;
+  margin-right: 10px;
+}
+.memoryPlot {
+  height: 134px;
+  margin: 18px 0 34px 38px;
+  position: relative;
+  display: flex;
+  font-variant-numeric: tabular-nums;
+}
+.axisLine,
+.limitLine {
+  position: absolute;
+  width: 100%;
+  pointer-events: none;
+  border-top: 1px solid #d9ffe325;
+}
+.axisLine span {
+  position: absolute;
+  right: calc(100% + 7px);
+  transform: translateY(-55%);
+  color: #c4dcd1;
+  font-size: 11px;
+}
+.limitLine {
+  border-top: 1px dashed white;
+  filter: drop-shadow(0 1px 1px #08231c);
+  z-index: 1;
+}
+.memoryPlot button,
+.memoryPlot button:hover {
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  color: #d3e7dc;
+  font-size: 12px;
+  height: 100%;
+  transform: none;
+}
+.memoryPlot button:focus-visible {
+  outline: 2px solid white;
+}
+.memoryPlot .column {
+  background: var(--bar);
+  width: 65%;
+  max-width: 44px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+}
+.memoryPlot [aria-pressed="true"] .column {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.memoryPlot .tick {
+  position: absolute;
+  top: calc(100% + 7px);
+}
+.memoryPlot [aria-pressed="true"] .tick {
+  color: white;
+  font-weight: 800;
+}
+.barDetail,
+.variants {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+.variants summary {
+  cursor: pointer;
+  color: #adf6ce;
+}
+@container (max-width: 350px) {
+  .memoryPlot {
+    margin-bottom: 46px;
+  }
+  .memoryPlot .tick {
+    font-size: 11px;
+    transform: rotate(-48deg) translateX(-5px);
+  }
+}
+.gauges > .gauge:last-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: auto auto minmax(45px, 1fr) auto;
+  gap: 14px;
+  align-items: center;
 }
 .gauge {
   padding: 18px;
@@ -720,11 +867,14 @@ main:has(.longDog) .intro :is(h1, p) {
 }
 @media (max-width: 760px) {
   .gauges {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 9px;
   }
   .gauge {
     padding: 14px;
+  }
+  .gauges > .gauge:last-child {
+    display: block;
   }
   .specLine {
     grid-template-columns: repeat(2, minmax(0, 1fr));

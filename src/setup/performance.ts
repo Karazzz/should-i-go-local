@@ -1,4 +1,4 @@
-import type { Part, Model, Fit } from "./capacity.js";
+import type { Part, Model, Fit, Variant } from "./capacity.js";
 export type Deployment = "single" | "split" | "cpu" | "offload" | "expert";
 export const userCounts = [1, 2, 4, 8] as const;
 export const gradeTitles = { yes: "Yes 😎", maybe: "Maybe 🤔", no: "No 😢" };
@@ -29,9 +29,32 @@ export function monthlyPower(parts: Part[], rate: string, hours: number) {
 }
 export const kvPerToken = (m: Model) =>
   (m.kvBytes ?? 4 * m.layers * m.kvHeads * (m.headDim ?? 128)) / 1e9;
-const quantSizes = { 4: 1, 3: 0.8, 2: 0.63 };
-type Quant = keyof typeof quantSizes;
 const minContext = 4096;
+export function formatContext(tokens: number) {
+  const k = Math.floor(tokens / 1024);
+  return k >= 1024 && k % 1024 === 0 ? `${k / 1024}M` : `${k}K`;
+}
+
+function choices(
+  model: Model,
+): { bits: number; gb: number; variant?: Variant }[] {
+  const files = model.variants;
+  const q4 = files?.find((v) => v.bits === 4);
+  // A caller overriding the Q4 baseline has supplied a custom model.
+  if (files?.length && (!q4 || q4.gb === model.weights))
+    return files.map((variant) => ({
+      bits: variant.bits,
+      gb: variant.gb,
+      variant,
+    }));
+  if (files) return [{ bits: 4, gb: model.weights }];
+  // Preserve the library's legacy estimate for custom inputs without metadata.
+  return [
+    { bits: 2, gb: model.weights * 0.63 },
+    { bits: 3, gb: model.weights * 0.8 },
+    { bits: 4, gb: model.weights },
+  ];
+}
 // ROCm enumerates each MI250/MI250X die separately. Keep power and price
 // on the physical module and split only its compute resources here.
 export function gpuDevices(parts: Part[]) {
@@ -77,7 +100,6 @@ export function estimate(
     expert: total > 0 && ram > 0 && active < 1,
   };
   const cache = kv * minContext * users;
-  const size = (q: Quant) => model.weights * quantSizes[q] + cache;
   const maxCard = memory[0] ?? 0;
   const capacities: Record<Deployment, number> = {
     single: maxCard,
@@ -91,12 +113,17 @@ export function estimate(
       ? capacities[requested]
       : 0
     : total + ram;
-  // Prefer Q4 with offload over lowering weight quality. Try Q3 and Q2 when necessary.
-  const quant = !parts.length
-    ? 4
-    : (([4, 3, 2] as const).find((q) => size(q) <= capacity) ?? 2);
-  const weights = model.weights * quantSizes[quant];
-  const min = size(quant);
+  const options = choices(model);
+  // Keep 1-bit files visible for comparison, outside the automatic Q4 → Q2 policy.
+  const preferred = options
+    .filter((v) => v.bits >= 2 && v.bits <= 4)
+    .sort((a, b) => b.bits - a.bits);
+  const candidates = preferred.length ? preferred : options;
+  const selected =
+    candidates.find((v) => !parts.length || v.gb + cache <= capacity) ??
+    candidates.reduce((a, b) => (a.gb <= b.gb ? a : b));
+  const { bits: quant, gb: weights, variant } = selected;
+  const min = weights + cache;
   function defaultDeployment(): Deployment {
     if (!total) return "cpu";
     if (maxCard >= min) return "single";
@@ -189,6 +216,9 @@ export function estimate(
       : 0;
   return {
     model,
+    variant,
+    usable,
+    reserve,
     available,
     users,
     deployment,
@@ -210,3 +240,30 @@ export function estimate(
   };
 }
 export type Estimate = ReturnType<typeof estimate>;
+
+export function memoryCharts(x: Estimate) {
+  const perToken = kvPerToken(x.model) * x.users;
+  function bar(
+    label: string,
+    weights: number,
+    tokens: number,
+    variant?: Variant,
+  ) {
+    const payload = weights + perToken * tokens;
+    const state =
+      payload > x.usable ? "over" : payload > x.usable * 0.9 ? "tight" : "fits";
+    return { label, gb: payload + x.reserve, state, variant };
+  }
+  const quant = choices(x.model).map((v) =>
+    bar(`Q${v.bits}`, v.gb, minContext, v.variant),
+  );
+  const lengths = new Map<string, number>();
+  for (let tokens = minContext; tokens < x.model.context; tokens *= 2)
+    lengths.set(formatContext(tokens), tokens);
+  if (x.context) lengths.set(formatContext(x.context), x.context);
+  lengths.set(formatContext(x.model.context), x.model.context);
+  const context = [...lengths]
+    .sort((a, b) => a[1] - b[1])
+    .map(([label, tokens]) => bar(label, x.weights, tokens));
+  return { quant, context };
+}

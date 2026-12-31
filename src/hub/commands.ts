@@ -1,6 +1,6 @@
 import type { Part } from "../setup/capacity";
 import { kvPerToken, type Estimate } from "../setup/performance";
-import { parseRepo, q4File, type HubModel } from "./import";
+import { parseRepo, quantFile } from "./import";
 
 // Exact Q4_K_M file and library tag checks: docs/hub.md. Never derive a
 // download target by appending "-GGUF" to an arbitrary model ID.
@@ -13,16 +13,36 @@ const qwen = new Map([
   ["Qwen/Qwen3-32B", "32"],
 ]);
 
-function source(model: Estimate["model"], quant: number) {
-  const size = qwen.get(model.repo);
-  const { ggufFile, q4Source } = model as Partial<HubModel>;
-  if (quant === 4) {
-    if (q4Source === "gguf" && typeof ggufFile === "string" && q4File(ggufFile))
-      return `-hf ${model.repo} -hff ${ggufFile}`;
-    if (size && ["4", "8", "14", "32"].includes(size))
-      return `-hf Qwen/Qwen3-${size}B-GGUF -hff Qwen3-${size}B-Q4_K_M.gguf`;
-  }
-  return `-m ./model-Q${quant}.gguf`;
+// Above this download size require a manual storage and runtime check.
+export const manualGB = 100;
+
+function source({ model, variant, quant, weights }: Estimate) {
+  if (
+    !variant ||
+    variant.bits !== quant ||
+    variant.gb !== weights ||
+    !(weights > 0 && weights < manualGB) ||
+    parseRepo(variant.repo) !== variant.repo
+  )
+    return;
+  const match = quantFile(variant.file);
+  if (
+    !match ||
+    match[2] ||
+    match[1].toUpperCase() !== variant.format ||
+    !new RegExp(`^Q${quant}_(K(?:_[SML])?|0|1)$`).test(variant.format)
+  )
+    return;
+  const supported = model.architecture
+    ? variant.repo === model.repo &&
+      /^(Llama|Qwen2|Qwen3|Mistral)ForCausalLM$/.test(model.architecture)
+    : qwen.has(model.repo) ||
+      /^meta-llama\/Llama-3\.[123]-\d+B-Instruct$/.test(model.repo) ||
+      /^deepseek-ai\/DeepSeek-R1-(Distill-Qwen|0528-Qwen3)-[\d.]+B$/.test(
+        model.repo,
+      ) ||
+      model.repo === "Qwen/Qwen3-4B-Instruct-2507";
+  if (supported) return `-hf ${variant.repo} -hff ${variant.file}`;
 }
 
 const positive = (n: unknown, max: number): n is number =>
@@ -34,12 +54,17 @@ export function commands(x: Estimate, parts: Part[]) {
   if (
     x.fit === "insufficient" ||
     x.fit === "unknown" ||
+    x.grade === "no" ||
     !x.available[deployment] ||
     model.diffusion ||
+    model.lookup ||
+    model.hybrid ||
+    model.active ||
+    deployment === "expert" ||
     !repo ||
     repo !== model.repo ||
     !positive(model.layers, 1024) ||
-    ![2, 3, 4].includes(quant) ||
+    ![3, 4, 5, 6, 8].includes(quant) ||
     ![1, 2, 4, 8].includes(users) ||
     !positive(x.context, 16_777_216) ||
     x.context < 4096
@@ -49,7 +74,8 @@ export function commands(x: Estimate, parts: Part[]) {
   const context = 4096 * users;
   const entry =
     users === 1 ? "llama-cli" : `llama-server --host 127.0.0.1 -np ${users}`;
-  const file = source(model, quant);
+  const file = source(x);
+  if (!file) return null;
   const args = [entry, file, `-c ${context}`];
   const cpus = parts.filter((p) => p.type === "CPU");
   const cores = cpus.reduce(
@@ -60,6 +86,10 @@ export function commands(x: Estimate, parts: Part[]) {
     args.push(`-t ${cores}`);
   if (deployment === "cpu") args.push("-ngl 0");
   else {
+    const brands = new Set(
+      parts.filter((p) => p.type === "GPU").map((p) => p.brand),
+    );
+    if (brands.size > 1) return null;
     // Preserve rig order: gpuDevices() deliberately sorts for the estimator.
     const memory = parts
       .filter((p) => p.type === "GPU")
@@ -81,7 +111,7 @@ export function commands(x: Estimate, parts: Part[]) {
       args.push(`-sm none -mg ${memory.indexOf(Math.max(...memory))}`);
     else if (memory.length > 1) args.push(`-sm layer -ts ${memory.join(",")}`);
     let layers = model.layers + 1; // Include the output layer.
-    if (deployment === "offload" || deployment === "expert") {
+    if (deployment === "offload") {
       const gb = x.weights + kvPerToken(model) * context;
       const available = memory.reduce((a, b) => a + b, 0);
       // Approximation for equal-size layers; forced offload keeps a portion on CPU.
@@ -95,21 +125,18 @@ export function commands(x: Estimate, parts: Part[]) {
       );
       if (
         !Number.isSafeInteger(partial) ||
-        partial < 0 ||
-        partial > model.layers ||
+        partial < 1 ||
+        partial >= model.layers ||
         partial * gb > model.layers * available
       )
         return null;
-      if (deployment === "expert")
-        args.push(`--n-cpu-moe ${model.layers - partial}`);
-      else layers = partial;
+      layers = partial;
     }
     args.push(`-ngl ${layers}`);
   }
   const size = qwen.get(model.repo);
   return {
     llama: args.join(" "),
-    template: file.startsWith("-m "),
     ollama:
       size && users === 1 && quant === 4
         ? `ollama run qwen3:${size}b`

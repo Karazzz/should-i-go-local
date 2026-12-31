@@ -882,7 +882,8 @@ test("drag → performance with unknown price → owned → reset", async ({
   await expect(large).toBeEnabled({ timeout: 1000 });
   await large.click();
   await expect(p.locator("#performance")).toContainText("Llama 3.3 70B");
-  await expect(p.locator(".hub-launch")).toContainText("No recommended launch");
+  await expect(p.locator(".hub-launch")).toContainText("GB more memory");
+  await expect(p.locator(".hub-launch code")).toHaveCount(0);
   await p.locator("#parts").getByText("Owned").click();
   await expect(p.locator(".settings .costs strong").last()).toHaveText("$0");
   await p.locator("#reset").click();
@@ -987,7 +988,10 @@ test("sort visible models by file size, memory or context while keeping filters 
   const memory = await numbers(/4K ≈ ([\d.]+) GB/);
   expect(memory).toEqual([...memory].sort((a, b) => a - b));
   await sort.selectOption("context");
-  const contexts = await numbers(/· (\d+)K/);
+  const contexts = (await cards.allTextContents()).map((text) => {
+    const [, value, unit] = text.match(/· (\d+)([KM])/)!;
+    return Number(value) * (unit === "M" ? 1024 : 1);
+  });
   expect(contexts).toEqual([...contexts].sort((a, b) => b - a));
   await p.locator("#lang").click();
   await expect(p.getByRole("combobox", { name: "排序方式" })).toHaveValue(

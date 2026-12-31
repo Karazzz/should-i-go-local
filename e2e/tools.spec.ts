@@ -350,8 +350,26 @@ test("confirmed public imports label estimated weights and keep repository dates
   await page.locator("#list button").first().click();
   await page.locator("#reveal").click();
   await expect(page.locator("#performance")).toContainText(id);
-  const run = page.getByRole("region", { name: "Run it now" });
-  await expect(run).toContainText("Template", { timeout: 1000 });
-  await expect(run).toContainText("./model-Q4.gguf");
-  await expect(run).not.toContainText("-hf ");
+  const run = page.getByRole("region", { name: "Deployment guide" });
+  await expect(run).toContainText("GGUF");
+  await expect(run.locator("code")).toHaveCount(0);
+});
+test("Engram, 1M and manual setup remain readable on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/?model=deepseek-ai/DeepSeek-V4.1-Flash-1214");
+  await page.locator("#list button").first().click();
+  await page.locator("#reveal").click();
+  await expect(
+    page.getByRole("group", { name: "Deployment", exact: true }),
+  ).toContainText("Engram");
+  await expect(page.locator(".memoryPlot")).toHaveCount(2);
+  await expect(page.locator(".memoryPlot").first()).toContainText("Q8");
+  await expect(page.locator(".memoryPlot").last()).toContainText("1M");
+  await expect(page.locator("#performance")).not.toContainText("1024K");
+  await expect(page.locator(".hub-launch code")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
 });

@@ -1,0 +1,510 @@
+{
+  "Qwen/Qwen3-4B": {
+    "Qwen/Qwen3-4B-GGUF": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "unsloth/Qwen3-4B-GGUF": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+    "ggml-org/Qwen3-4B-GGUF": "2f3b082b1356a6123f7ed71e65aea340da25d53c"
+  },
+  "meta-llama/Llama-3.1-8B-Instruct": {
+    "unsloth/Llama-3.1-8B-Instruct-GGUF": "600b0020115fd6b17f0752848fe7b5a1be686bcd",
+    "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+    "mradermacher/Meta-Llama-3.1-8B-Instruct-GGUF": "2dc2468402f8a982228a15d7c296d86f7c2b84ff"
+  },
+  "Qwen/Qwen3-8B": {
+    "Qwen/Qwen3-8B-GGUF": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "unsloth/Qwen3-8B-GGUF": "a6adef130ffb23ddaf1a62fec9dced968c9bc482",
+    "bartowski/Qwen_Qwen3-8B-GGUF": "0b69f75b7472688e6808490aa2b85efdb81b5ce7"
+  },
+  "google/gemma-3-12b-it": {
+    "unsloth/gemma-3-12b-it-GGUF": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d",
+    "ggml-org/gemma-3-12b-it-GGUF": "ec0cbabd8dbff316f659876a50202295c3c4a314",
+    "bartowski/google_gemma-3-12b-it-GGUF": "648e3a36a77c8a9f12d86e741f9dcb9089c769c4"
+  },
+  "Qwen/Qwen3-14B": {
+    "Qwen/Qwen3-14B-GGUF": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+    "unsloth/Qwen3-14B-GGUF": "a04a82c4739b3ef5fa6da7d10261db2c67dd1985",
+    "bartowski/Qwen_Qwen3-14B-GGUF": "bd080f768a6401c2d5a7fa53a2e50cd8218a9ce2"
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B": {
+    "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF": "7b05b58b41f623e66fc74cd27b35475267b2f3e3",
+    "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF": "9f5d77d401799416e0702290a691038b44012e0c",
+    "mradermacher/DeepSeek-R1-Distill-Qwen-14B-GGUF": "f5a175069dfb97ab982c8f5d4cd590a242e884ef"
+  },
+  "Qwen/Qwen3-32B": {
+    "Qwen/Qwen3-32B-GGUF": "938a7432affaec9157f883a87164e2646ae17555",
+    "unsloth/Qwen3-32B-GGUF": "931c84066f88693a02ab8de820cfcd066d913241",
+    "bartowski/Qwen_Qwen3-32B-GGUF": "533fbb1ae5f2ce96c9171acc169e1f68f9352eca"
+  },
+  "Qwen/Qwen2.5-Coder-32B-Instruct": {
+    "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF": "9d3053fce650fe1cdbdb75998c2a87add9d178ef",
+    "unsloth/Qwen2.5-Coder-32B-Instruct-GGUF": "638ed91307012a4234ffbec397be520624b4f8f3",
+    "bartowski/Qwen2.5-Coder-32B-Instruct-GGUF": "40b525506a4f98ed425882fa6dfc90cc8139065e"
+  },
+  "meta-llama/Llama-3.3-70B-Instruct": {
+    "unsloth/Llama-3.3-70B-Instruct-GGUF": "8f14c5c5d06fca109ff16f94496147a8479711de",
+    "bartowski/Llama-3.3-70B-Instruct-GGUF": "b6c5c9f176f3279204034e1d16d393105e95cb88",
+    "mradermacher/Llama-3.3-70B-Instruct-GGUF": "272fc5bf5a9b52ccff1b3eaa8ce039a79fa24807"
+  },
+  "Qwen/Qwen3.8-27B": {
+    "unsloth/Qwen3.8-27B-GGUF": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "ggml-org/Qwen3.8-27B-GGUF": "04022f64f79dd60cc01a1916a0021683f6bf5a06",
+    "bartowski/Qwen3.8-27B-GGUF": "87410e7b9a5c21e6ca70c0c9cc5237de909fe621"
+  },
+  "Qwen/Qwen3.6-27B": {
+    "unsloth/Qwen3.6-27B-GGUF": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf",
+    "ggml-org/Qwen3.6-27B-GGUF": "2a220fd65bf206d69f087f315309b5e031892227",
+    "bartowski/Qwen_Qwen3.6-27B-GGUF": "4612927928b49982f8319dc3e2e6f62b9b73b192"
+  },
+  "Qwen/Qwen3.6-35B-A3B": {
+    "unsloth/Qwen3.6-35B-A3B-GGUF": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "ggml-org/Qwen3.6-35B-A3B-GGUF": "52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a",
+    "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF": "5c2410d71524f4f72b023ce8daf7a80528226d5f"
+  },
+  "Qwen/Qwen3.5-0.8B": {
+    "unsloth/Qwen3.5-0.8B-GGUF": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+    "ggml-org/Qwen3.5-0.8B-GGUF": "1c0b5292de5ccd62235595d1557c0d70d46c3d9d",
+    "bartowski/Qwen_Qwen3.5-0.8B-GGUF": "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48"
+  },
+  "Qwen/Qwen3.5-2B": {
+    "unsloth/Qwen3.5-2B-GGUF": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "bartowski/Qwen_Qwen3.5-2B-GGUF": "7d26695454df6de5fbcce2e58681e62dae06ce43",
+    "mradermacher/Qwen3.5-2B-GGUF": "064259e76b8b1f0ab1b0f5d948f58cf911507933"
+  },
+  "Qwen/Qwen3.5-4B": {
+    "unsloth/Qwen3.5-4B-GGUF": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "ggml-org/Qwen3.5-4B-GGUF": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "bartowski/Qwen_Qwen3.5-4B-GGUF": "4168f45a16a1290d65a4ec0fa312ae917a4c15d6"
+  },
+  "Qwen/Qwen3.5-9B": {
+    "unsloth/Qwen3.5-9B-GGUF": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "bartowski/Qwen_Qwen3.5-9B-GGUF": "182be2fd6c7bc44887d88a91cb03ff009cc9f549",
+    "mradermacher/Qwen3.5-9B-GGUF": "664ad08c870c0a6e80798eb4a98e2335ec6e93b4"
+  },
+  "Qwen/Qwen3.5-27B": {
+    "unsloth/Qwen3.5-27B-GGUF": "3221f178a6b842d04f1fb42f1c413534adcc0a6a",
+    "bartowski/Qwen_Qwen3.5-27B-GGUF": "d7b113c40283f4d99f4eb0ec20d126ad653cc736",
+    "mradermacher/Qwen3.5-27B-GGUF": "ae8815803ce3c76cea4143867f7d3de73ce6644c"
+  },
+  "Qwen/Qwen3.5-35B-A3B": {
+    "unsloth/Qwen3.5-35B-A3B-GGUF": "bc014a17be43adabd7066b7a86075ff935c6a4e2",
+    "bartowski/Qwen_Qwen3.5-35B-A3B-GGUF": "3d2a22d4eb631b9c8fd2be94599dc2fd84b4a595",
+    "mradermacher/Qwen3.5-35B-A3B-GGUF": "0d20dbe05c2c9d8460cbae04d170eee6d6ae8b44"
+  },
+  "Qwen/Qwen3.5-122B-A10B": {
+    "unsloth/Qwen3.5-122B-A10B-GGUF": "51eab4d59d53f573fb9206cb3ce613f1d0aa392b",
+    "bartowski/Qwen_Qwen3.5-122B-A10B-GGUF": "fec8b222a2eddc3346d6b6d7f7c85efea93cd6bf",
+    "mradermacher/Qwen3.5-122B-A10B-GGUF": "b23a012e39673dced0af605f126b49397f73cb5c"
+  },
+  "Qwen/Qwen3.5-397B-A17B": {
+    "unsloth/Qwen3.5-397B-A17B-GGUF": "da33c16fa4440f831149fcf53b98a22bc07785e5",
+    "bartowski/Qwen_Qwen3.5-397B-A17B-GGUF": "69ed2f05fdcea0e9a880dd4c518be64c01663157",
+    "mradermacher/Qwen3.5-397B-A17B-GGUF": "b20aca9c356ef5f714598a5ee73e1bdcd5f80a1b"
+  },
+  "google/gemma-4-E2B-it": {
+    "unsloth/gemma-4-E2B-it-GGUF": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "ggml-org/gemma-4-E2B-it-GGUF": "2a8538c2e2d4687953a86c422c7c623cfd022880",
+    "bartowski/google_gemma-4-E2B-it-GGUF": "81012ba3538e061d5ee003f11f25335b17f82e2d"
+  },
+  "google/gemma-4-E4B-it": {
+    "unsloth/gemma-4-E4B-it-GGUF": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "ggml-org/gemma-4-E4B-it-GGUF": "8903cb408c7df39cde2ed15fac397e6d7be92951",
+    "bartowski/google_gemma-4-E4B-it-GGUF": "029e94146666900b08caf49a3b47b413dfa8ec66"
+  },
+  "google/gemma-4-12B-it": {
+    "unsloth/gemma-4-12b-it-GGUF": "fc034cfff751157913579611efad8462ac1be606",
+    "ggml-org/gemma-4-12B-it-GGUF": "501d13dba70e3c02b1b12c78fd9e6b08ad413960",
+    "bartowski/gemma-4-12B-it-GGUF": "2ae7d41be21ca62de00a2d320ee9cec50daa3aa6"
+  },
+  "google/gemma-4-26B-A4B-it": {
+    "unsloth/gemma-4-26B-A4B-it-GGUF": "c099eb48e663fd284577b04978a94ffccb261841",
+    "ggml-org/gemma-4-26B-A4B-it-GGUF": "1ca99aae748b4b01f609fa51eb23682ee5f00b85",
+    "bartowski/google_gemma-4-26B-A4B-it-GGUF": "10f3b41bcf8d3047f4e136e7197ffc2dd1654c9d"
+  },
+  "google/gemma-4-31B-it": {
+    "unsloth/gemma-4-31B-it-GGUF": "c1ac76e99d5513b141e8adde7288b85c3f9c32ec",
+    "ggml-org/gemma-4-31B-it-GGUF": "f39d380138390ea246513ff0f087352f3cfc3a1b",
+    "bartowski/google_gemma-4-31B-it-GGUF": "619aca7589c72be65dd968de8602ad23d68b5c14"
+  },
+  "Qwen/Qwen3-Coder-Next": {
+    "unsloth/Qwen3-Coder-Next-GGUF": "ce09c67b53bc8739eef83fe67b2f5d293c270632",
+    "ggml-org/Qwen3-Coder-Next-GGUF": "805f6576bda47d164dd0d0dcbf7b165ebedcad4e",
+    "bartowski/Qwen_Qwen3-Coder-Next-GGUF": "d32741c4b434bf1f927798d0c093564c7f4e92fd"
+  },
+  "zai-org/GLM-4.7-Flash": {
+    "unsloth/GLM-4.7-Flash-GGUF": "0d32489ecb9db6d2a4fc93bd27ef01519f95474d",
+    "ggml-org/GLM-4.7-Flash-GGUF": "7559e96b7e324ab405897dc2b91492b0f376ad4a",
+    "bartowski/zai-org_GLM-4.7-Flash-GGUF": "464d07505b441959737cd04d900f047469614c8d"
+  },
+  "mistralai/Mistral-Small-4-119B-2603": {
+    "unsloth/Mistral-Small-4-119B-2603-GGUF": "bd93c721735aa32c035c0f19e738cb3371fd56ff",
+    "bartowski/mistralai_Mistral-Small-4-119B-2603-GGUF": "f569d04efea9546de10ec040819908fa4e8f1c92",
+    "mradermacher/Mistral-Small-4-119B-2603-GGUF": "b7e43c0ec3caa4526dab6cc1e9994312d7b7d7f3"
+  },
+  "mistralai/Ministral-3-3B-Instruct-2512": {
+    "mistralai/Ministral-3-3B-Instruct-2512-GGUF": "eb599d408350ea2bb60452cb86be7c7b2fc28227",
+    "unsloth/Ministral-3-3B-Instruct-2512-GGUF": "7564922f37fa5bbb62b87f09a55c12f1f91d7a6a",
+    "DevQuasar/mistralai.Ministral-3-3B-Instruct-2512-GGUF": "51725e98bbf99ebc47ce60c19c345718ed62f872"
+  },
+  "mistralai/Ministral-3-8B-Instruct-2512": {
+    "mistralai/Ministral-3-8B-Instruct-2512-GGUF": "0102285ad796bd99af90f58de616092e5630e970",
+    "unsloth/Ministral-3-8B-Instruct-2512-GGUF": "3731507ec3e867db16d620f73e14d689125758f4",
+    "DevQuasar/mistralai.Ministral-3-8B-Instruct-2512-GGUF": "311fae7ba2fce26f7af16cd61cd62335ffe3a94a"
+  },
+  "mistralai/Ministral-3-14B-Instruct-2512": {
+    "mistralai/Ministral-3-14B-Instruct-2512-GGUF": "74fac473c43357d7fb2671713608183cc72496d0",
+    "unsloth/Ministral-3-14B-Instruct-2512-GGUF": "9b948841b705cc11285ff274b84ba6c885908b19",
+    "DevQuasar/mistralai.Ministral-3-14B-Instruct-2512-GGUF": "e3aab16db6611eabd9ccc5c37299501e59cf8112"
+  },
+  "openai/gpt-oss-20b": {
+    "unsloth/gpt-oss-20b-GGUF": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4",
+    "ggml-org/gpt-oss-20b-GGUF": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+    "bartowski/openai_gpt-oss-20b-GGUF": "e39ba3aa000c47c83dacdc9e1ca2c9dd0808c205"
+  },
+  "openai/gpt-oss-120b": {
+    "unsloth/gpt-oss-120b-GGUF": "ff1a82da6ad466e32284fa3d2b86694db3204789",
+    "ggml-org/gpt-oss-120b-GGUF": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
+    "bartowski/openai_gpt-oss-120b-GGUF": "8d64014efc314685c68ad448590f905fcb20e534"
+  },
+  "zai-org/GLM-4.5-Air": {
+    "unsloth/GLM-4.5-Air-GGUF": "506d64aa8c5cfe9dbbf00bc7a15739438f83204d",
+    "bartowski/zai-org_GLM-4.5-Air-GGUF": "bd907156c1ca4dd837540eda77043fddfd6d5caf",
+    "mradermacher/GLM-4.5-Air-GGUF": "e12fd10c7a5650e1436907cac98869eba6d3bbb4"
+  },
+  "microsoft/Phi-4-mini-instruct": {
+    "unsloth/Phi-4-mini-instruct-GGUF": "78eb92a46fc37e6b524df991ed9aca9bc6aa7b80",
+    "bartowski/microsoft_Phi-4-mini-instruct-GGUF": "7ff82c2aaa4dde30121698a973765f39be5288c0"
+  },
+  "microsoft/Phi-4-reasoning-plus": {
+    "unsloth/Phi-4-reasoning-plus-GGUF": "80fff8542dc7b88dba725b660beefd80e91e80c9",
+    "bartowski/microsoft_Phi-4-reasoning-plus-GGUF": "96b602db19694b8323c8638ad771289fb5be0863",
+    "mradermacher/Phi-4-reasoning-plus-GGUF": "169b3c16b85838a97634d3fa3f40f0782717bfa8"
+  },
+  "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF": "eb48357c179d34dbf515983f798dfb8752a0f261",
+    "bartowski/deepseek-ai_DeepSeek-R1-0528-Qwen3-8B-GGUF": "75b8e3d4ecafa21b1f9a06209712f726d0ed77bc",
+    "mradermacher/DeepSeek-R1-0528-Qwen3-8B-GGUF": "efcbadd1c471119e4e0be1df00756d5fcb1623c7"
+  },
+  "deepseek-ai/DeepSeek-R1-0528": {
+    "unsloth/DeepSeek-R1-0528-GGUF": "72f5d5bd7f0821bc0be039b094cc1501bdbf232a",
+    "bartowski/deepseek-ai_DeepSeek-R1-0528-GGUF": "708d7126c3dd74f547ad8bfa378a8d40fabb9a5c"
+  },
+  "Qwen/Qwen3-0.6B": {
+    "Qwen/Qwen3-0.6B-GGUF": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "unsloth/Qwen3-0.6B-GGUF": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+    "mradermacher/Qwen3-0.6B-GGUF": "c78cc72f00bd0d5f2d5d61085874f6c99e683f26"
+  },
+  "Qwen/Qwen3-1.7B": {
+    "Qwen/Qwen3-1.7B-GGUF": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "unsloth/Qwen3-1.7B-GGUF": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+    "ggml-org/Qwen3-1.7B-GGUF": "daeb8e2d528a760970442092f6bf1e55c3b659eb"
+  },
+  "Qwen/Qwen3-4B-Instruct-2507": {
+    "unsloth/Qwen3-4B-Instruct-2507-GGUF": "a06e946bb6b655725eafa393f4a9745d460374c9",
+    "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "mradermacher/Qwen3-4B-Instruct-2507-GGUF": "b374b9c2b665709d2ef157c4f9e432e8ed9c9745"
+  },
+  "Qwen/Qwen3-30B-A3B-Instruct-2507": {
+    "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF": "eea7b2be5805a5f151f8847ede8e5f9a9284bf77",
+    "bartowski/Qwen_Qwen3-30B-A3B-Instruct-2507-GGUF": "6c6e8692f43e4ca663f7ece8229a1361090d3a4c",
+    "mradermacher/Qwen3-30B-A3B-Instruct-2507-GGUF": "b92cc58f9f91c4e7966a61567a606f23f5c09139"
+  },
+  "Qwen/Qwen3-235B-A22B-Instruct-2507": {
+    "unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF": "437d6915c5c512869e4cf8b16b840bbe3fb172bc",
+    "bartowski/Qwen_Qwen3-235B-A22B-Instruct-2507-GGUF": "88c7cb3896a641944f1210980b3c3e7d4e4aaef6",
+    "DevQuasar/Qwen.Qwen3-235B-A22B-Instruct-2507-GGUF": "1a787b673d490e84ff12bee50e854810a1369ffe"
+  },
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+    "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
+    "ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF": "ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3",
+    "DevQuasar/Qwen.Qwen3-Coder-30B-A3B-Instruct-GGUF": "9fff482477a4078f17a259a32fef44e960313ebb"
+  },
+  "Qwen/Qwen3-Next-80B-A3B-Instruct": {
+    "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF": "6688872b7a4e5eb8a121ceea08009530a024ba1d",
+    "bartowski/Qwen_Qwen3-Next-80B-A3B-Instruct-GGUF": "c07b9268d97d8ba09d0529980627f3bd70f5f90a",
+    "mradermacher/Qwen3-Next-80B-A3B-Instruct-GGUF": "97ded65fcdc67b8606c05ffd985ac96a0dfa4836"
+  },
+  "MiniMaxAI/MiniMax-M2.5": {
+    "unsloth/MiniMax-M2.5-GGUF": "7c50dca0e5592483ad308ecffc876aecac725660",
+    "DevQuasar/MiniMaxAI.MiniMax-M2.5-GGUF": "993d5732bcf7d179253fe5cd9a5ca89c580ee286",
+    "mradermacher/MiniMax-M2.5-GGUF": "bbbda1b61ca2527ac70e2e264bc06112c5abc867"
+  },
+  "MiniMaxAI/MiniMax-M2.7": {
+    "unsloth/MiniMax-M2.7-GGUF": "d2a05ccf69491b03db0cc40b335aec14bdaf7198",
+    "bartowski/MiniMaxAI_MiniMax-M2.7-GGUF": "2b13ec99437c3ddb36f692a3a90be57ed3ba43af",
+    "DevQuasar/MiniMaxAI.MiniMax-M2.7-GGUF": "74ce842c45132d443246d25f1922b046f9246655"
+  },
+  "MiniMaxAI/MiniMax-M3": {
+    "unsloth/MiniMax-M3-GGUF": "abdce34b5ab2e7dd9260130415c01a1f25561210",
+    "bartowski/MiniMax-M3-GGUF": "2ee48e5fcf21a2522ee2fb9ffaa15592ec5498e6",
+    "DevQuasar/MiniMaxAI.MiniMax-M3-GGUF": "1f00dbab867f19dd8eabe834b62ed7b99aedae05"
+  },
+  "moonshotai/Kimi-K2.5": {
+    "unsloth/Kimi-K2.5-GGUF": "386fed8b054275941d6a495a9a7010fbf31b560d",
+    "bartowski/moonshotai_Kimi-K2.5-GGUF": "5b64e856ff9f4d062857d952451f38219dff1382",
+    "DevQuasar/moonshotai.Kimi-K2.5-GGUF": "f32b28d0ec5fb4582ba14d89dcb2ae035ad37de4"
+  },
+  "moonshotai/Kimi-K2.7-Code": {
+    "unsloth/Kimi-K2.7-Code-GGUF": "46352ca8dc32aa60f9754f5bd3fb778deeb9e430",
+    "DevQuasar/moonshotai.Kimi-K2.7-Code-GGUF": "b20b60b296b864df6283c5b37663e64b60e709e0",
+    "mradermacher/Kimi-K2.7-Code-GGUF": "6ab04217eff45005b0d491c293304a55c450e7a6"
+  },
+  "XiaomiMiMo/MiMo-V2.5": {
+    "unsloth/MiMo-V2.5-GGUF": "f7aff7868d5f79da58b505f84626d7a807393c37",
+    "bartowski/MiMo-V2.5-GGUF": "e528cbf4b6197dd642b393acc069fb1cd529e085",
+    "DevQuasar/XiaomiMiMo.MiMo-V2.5-GGUF": "0b50da41b2db0f8c0b8e415b8e1a6e64dba6c1bd"
+  },
+  "XiaomiMiMo/MiMo-V2.5-Pro": {
+    "unsloth/MiMo-V2.5-Pro-GGUF": "21b4976b4d93da48e4d026db23adf26d7e606101",
+    "bartowski/MiMo-V2.5-Pro-GGUF": "691955a47dcfc1e5dbbb5254d2fed422beb95c0f",
+    "DevQuasar/XiaomiMiMo.MiMo-V2.5-Pro-GGUF": "12a5b2ee6c8ee10b29b1c5ec37b531eff7379376"
+  },
+  "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
+    "ggml-org/MiMo-V2.6-Distill-Qwen-9B-GGUF": "81baddc39bc48924a88e87b8d31aceb03058e559",
+    "bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF": "4371da10c84fb26da3592d4cf312d24aa82b7b65",
+    "mradermacher/MiMo-V2.6-Distill-Qwen-9B-GGUF": "88526399a743fecca877b981758a6fff7f9ed628"
+  },
+  "zai-org/GLM-5": {
+    "unsloth/GLM-5-GGUF": "ff5c55c3470d73e038cc33301d66f197b679660e",
+    "DevQuasar/zai-org.GLM-5-GGUF": "c5b6b81fa8d44b9494b39ca592dbd0a510dad6c7"
+  },
+  "zai-org/GLM-5.1": {
+    "unsloth/GLM-5.1-GGUF": "3238253553497e969f3144fda297dac98b99dbbe",
+    "bartowski/zai-org_GLM-5.1-GGUF": "944898043985f50004ccd5ee8200db739345ef7d"
+  },
+  "zai-org/GLM-5.2": {
+    "unsloth/GLM-5.2-GGUF": "abc55e72527792c6e77069c99b4cb7de16fa9f23",
+    "DevQuasar/zai-org.GLM-5.2-GGUF": "823d10f1e11a5fff13a6b9e67f06b96476f7a605"
+  },
+  "deepseek-ai/DeepSeek-V3.2": {
+    "unsloth/DeepSeek-V3.2-GGUF": "a787696863bafd5c736955ef81cc869a0bf6178a",
+    "DevQuasar/deepseek-ai.DeepSeek-V3.2-GGUF": "7d5686c5b5fac67ce1f65b2edb7ffb367c5ee054"
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+    "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF": "3cb4d15544a2a5e07439592b9a0965b6445fbd34",
+    "bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF": "9cc28b17e86fa2415fcb070f8ee5ec27c965aa61",
+    "mradermacher/DeepSeek-R1-Distill-Qwen-1.5B-GGUF": "dcc15b1cfd0973faf5dc043fd405661fe061e7aa"
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B": {
+    "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF": "097680e4eed7a83b3df6b0bb5e5134099cadf1b0",
+    "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f",
+    "mradermacher/DeepSeek-R1-Distill-Qwen-7B-GGUF": "75e791d579161aa4082e642c8b84ea7814829698"
+  },
+  "tencent/Hunyuan-0.5B-Instruct": {
+    "bartowski/tencent_Hunyuan-0.5B-Instruct-GGUF": "13f644b4c489c577f186b77f268e5e598a3ad4c7",
+    "DevQuasar/tencent.Hunyuan-0.5B-Instruct-GGUF": "7e4292422d3afdb657d6ec4bac7c457df3034f25",
+    "mradermacher/Hunyuan-0.5B-Instruct-GGUF": "3482017d4b330122f0548f7c90cee08048691ccf"
+  },
+  "tencent/Hunyuan-1.8B-Instruct": {
+    "bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF": "bc16eeb7f561c3d7937aa2cde457668695c237ca",
+    "DevQuasar/tencent.Hunyuan-1.8B-Instruct-GGUF": "ea4ebbd096cd8c2082952d5cc3006a855c679c7c",
+    "mradermacher/Hunyuan-1.8B-Instruct-GGUF": "cad687c1cf983256824331efba7e980848448541"
+  },
+  "tencent/Hunyuan-4B-Instruct": {
+    "bartowski/tencent_Hunyuan-4B-Instruct-GGUF": "76fc39022a0ddc437cb65ae22d4fca42be134b68",
+    "DevQuasar/tencent.Hunyuan-4B-Instruct-GGUF": "f01b70de397b5b494a5119555a69d11f83dea958",
+    "mradermacher/Hunyuan-4B-Instruct-GGUF": "21dcd44f91d731852ab461cc6653227315ea4733"
+  },
+  "tencent/Hunyuan-7B-Instruct": {
+    "bartowski/tencent_Hunyuan-7B-Instruct-GGUF": "f904d96e244a51562e80925489bc393c319f231d",
+    "DevQuasar/tencent.Hunyuan-7B-Instruct-GGUF": "60cf13e0f5641637d6a642a2d49ff3d820d0ce6a",
+    "mradermacher/Hunyuan-7B-Instruct-GGUF": "f573ae5adc2e53f79331e9345950ea9c33eb2a8c"
+  },
+  "baidu/ERNIE-4.5-0.3B-PT": {
+    "unsloth/ERNIE-4.5-0.3B-PT-GGUF": "32b9743ef4cb56af53d71a6ab4b822d191ccb4fc",
+    "bartowski/baidu_ERNIE-4.5-0.3B-PT-GGUF": "9ef1569487b9e3360c4c548f9d06440d9ebe31bc",
+    "mradermacher/ERNIE-4.5-0.3B-PT-GGUF": "9939d3d83447762b0e767ee3dccf1b83d6ebb869"
+  },
+  "baidu/ERNIE-4.5-21B-A3B-PT": {
+    "unsloth/ERNIE-4.5-21B-A3B-PT-GGUF": "de45a831ceac3c876bb63f39bc60406a7d07e3bb",
+    "bartowski/baidu_ERNIE-4.5-21B-A3B-PT-GGUF": "d311a6bc54a7979dbb4d844683bbbc72f905db04",
+    "mradermacher/ERNIE-4.5-21B-A3B-PT-GGUF": "a9af26dd17f6a83db2b287c175bf78620318cf85"
+  },
+  "baidu/ERNIE-4.5-21B-A3B-Thinking": {
+    "unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF": "b1fa62d9e5864da596c78a0fb5cc02e5ffba336c",
+    "bartowski/baidu_ERNIE-4.5-21B-A3B-Thinking-GGUF": "74454b2e6c542cf84eaf90c1d6e52e126a74e983",
+    "DevQuasar/baidu.ERNIE-4.5-21B-A3B-Thinking-GGUF": "91862004aa69018e64f7c51cf9bb49680daa4fef"
+  },
+  "01-ai/Yi-Coder-1.5B-Chat": {
+    "bartowski/Yi-Coder-1.5B-Chat-GGUF": "442545c4f577cfdab9a70b38fec719c47d393b8b",
+    "mradermacher/Yi-Coder-1.5B-Chat-GGUF": "7c07678e75cfd3216ea81f28ef7b80d3a756bfd6"
+  },
+  "01-ai/Yi-Coder-9B-Chat": {
+    "bartowski/Yi-Coder-9B-Chat-GGUF": "2f28bfc370a5457310f3880202b2ed577e2bcbd8",
+    "mradermacher/Yi-Coder-9B-Chat-GGUF": "20754876862b4d76ea5a83f4e14613cacb42ffb6"
+  },
+  "internlm/internlm3-8b-instruct": {
+    "internlm/internlm3-8b-instruct-gguf": "da5c6e82dacd20a4914fd304658e17d119b02ed5",
+    "bartowski/internlm3-8b-instruct-GGUF": "1961b10a2ace612961ce0a150a44a8b93b907b3e",
+    "mradermacher/internlm3-8b-instruct-GGUF": "49e1bc340086d3a4ff072cc454a02daf341f984c"
+  },
+  "internlm/internlm2_5-7b-chat": {
+    "mradermacher/internlm2_5-7b-chat-GGUF": "adc62b1312f87bd1791721492f0cedf10b388dfb"
+  },
+  "Qwen/Qwen4-35B-A3B": {
+    "unsloth/Qwen4-35B-A3B-GGUF": "e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
+    "ggml-org/Qwen4-35B-A3B-GGUF": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+    "bartowski/Qwen4-35B-A3B-GGUF": "beca70cfdea28322e3ed11e224848936fb0ccfc6"
+  },
+  "Qwen/Qwen3.8-Flash-Next": {
+    "unsloth/Qwen3.8-Flash-Next-GGUF": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+    "ggml-org/Qwen3.8-Flash-Next-GGUF": "77ee938bb7015e380205e0a49760a50fe5bbb046",
+    "bartowski/Qwen3.8-Flash-Next-GGUF": "db3a185731e162be9ffa4d52d20d7509939e60e8"
+  },
+  "Qwen/Qwen3.8-2.4T-A95B": {
+    "unsloth/Qwen3.8-2.4T-A95B-GGUF": "567d3e6ac26c5474b18311e619c04350fb9a5556",
+    "DevQuasar/Qwen.Qwen3.8-2.4T-A95B-GGUF": "068bd8885639feeaaa248d96f835dc0838983d03"
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    "unsloth/DeepSeek-V4.1-Flash-1214-GGUF": "d84dcdef7b153330554f89c54070152486b12b8f",
+    "ggml-org/DeepSeek-V4.1-Flash-1214-GGUF": "61663b492029b3c2211d7f978bcd46767ed491b1",
+    "DevQuasar/deepseek-ai.DeepSeek-V4.1-Flash-1214-GGUF": "ea12e4b8fee7fe3a8a3b20d685f5f394f133b873"
+  },
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+    "unsloth/DeepSeek-V4-Pro-0813-GGUF": "6d053616d152293da72569f56b861466f10ace7d",
+    "DevQuasar/deepseek-ai.DeepSeek-V4-Pro-0813-GGUF": "f8f11efaafc01a87ea99c7e6673027f1cc5eebf6"
+  },
+  "deepseek-ai/DeepSeek-V4-Flash-0731": {
+    "unsloth/DeepSeek-V4-Flash-0731-GGUF": "fbbb5b93fb787c21338159b0af3318bb3f4d9768",
+    "ggml-org/DeepSeek-V4-Flash-0731-GGUF": "64da7c18350c54db6406cd085731f2a34363bf66",
+    "DevQuasar/deepseek-ai.DeepSeek-V4-Flash-0731-GGUF": "5aa9e7bc996eef881498e2420878484338e55807"
+  },
+  "zai-org/GLM-5.4": {
+    "DevQuasar/zai-org.GLM-5.4-GGUF": "55f63a242587a6ec2f961456557cafdd8559e52e"
+  },
+  "zai-org/GLM-5.3": {
+    "unsloth/GLM-5.3-GGUF": "346b3591c7f28d1a23716f97a065ecf12ec14771",
+    "DevQuasar/zai-org.GLM-5.3-GGUF": "549ad5afd127c27084450d49545541803d73c8e6"
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "unsloth/GLM-5.3-Flash-GGUF": "a38483c8cd5df544f53d70fb281afe97369d5ab6",
+    "mradermacher/GLM-5.3-Flash-GGUF": "b092345512ad9165c6bbaae2956b402118758f52"
+  },
+  "moonshotai/Kimi-K3.1-Pro": {
+    "DevQuasar/moonshotai.Kimi-K3.1-Pro-GGUF": "05ecce65bdbf1b84c01e8b33f2e35cd469575373",
+    "KarLexAI/Kimi-K3.1-Pro-GGUF": "0f362b9a0f7072f21571972189142a9ad219811b",
+    "midagedev/Kimi-K3.1-Pro-GGUF": "df48ce38c7ca460e20a1386aff3a2141ce5c2437"
+  },
+  "moonshotai/Kimi-K3": {
+    "unsloth/Kimi-K3-GGUF": "a0836360ce58dfec088d966a97f2ddc8a606279b",
+    "DevQuasar/moonshotai.Kimi-K3-GGUF": "3b5167782bbad27399cd0ccd16da21d1e88eb927"
+  },
+  "moonshotai/Kimi-K2.6": {
+    "unsloth/Kimi-K2.6-GGUF": "47c7cab1e440dd9fcfc57c469e4737983408a6f2",
+    "bartowski/moonshotai_Kimi-K2.6-GGUF": "ed96b238ae6fde4bc0a3918d4d314fc72dc90be8",
+    "DevQuasar/moonshotai.Kimi-K2.6-GGUF": "6d3a82874f13d958ef22150e7ef699cc8f3cef64"
+  },
+  "MiniMaxAI/MiniMax-M3.1-Flash": {
+    "unsloth/MiniMax-M3.1-Flash-GGUF": "b17b7f5459c0b8f127ea12ee774409b282521d6a",
+    "DevQuasar/MiniMaxAI.MiniMax-M3.1-Flash-GGUF": "18fcee55b190ff0acd51b26b18c6a94fbe97a3cf"
+  },
+  "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": {
+    "ggml-org/MiMo-V2.6-Flash-MOPD-GGUF": "fa1fa132b750e66281864dc378d15aac2cf6bf1d"
+  },
+  "XiaomiMiMo/MiMo-V2.6-Pro-MOPD": {
+    "ggml-org/MiMo-V2.6-Pro-MOPD-GGUF": "cd70ac158ea81ca857eb0e6feb9fb46d4996a242",
+    "pcuenq/MiMo-V2.6-Pro-MOPD-GGUF": "6101986d5ff1bfd6bde07dcf1ea1149165c13d8a"
+  },
+  "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
+    "ggml-org/MiMo-V2.6-Flash-RL-GGUF": "1220766716ad53d4121358d60c878fe30cd9c94c",
+    "vultr/MiMo-V2.6-Flash-RL-GGUF": "e38b59b76afa910668352d2a34edfd2d4a80838f",
+    "YanissAmz/MiMo-V2.6-Flash-RL-GGUF": "e7a3bd785397699f2ce01e6459641010b7720277"
+  },
+  "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
+    "ggml-org/MiMo-V2.6-Pro-RL-GGUF": "5f387f5260fc110678396a3076a140c469b41eaa",
+    "DevQuasar/XiaomiMiMo.MiMo-V2.6-Pro-RL-GGUF": "f675ac563765238d699c297560864c722e220ea0",
+    "vultr/MiMo-V2.6-Pro-RL-GGUF": "bb09f6d533154968424bc633564dad6a2e0fde05"
+  },
+  "tencent/Hy4.1-flash": {
+    "bartowski/Hy4.1-flash-GGUF": "4f4b40828727616c0a47fd9d5ae2ab2e5484c03b",
+    "DevQuasar/tencent.Hy4.1-flash-GGUF": "92f771fcd6f1b627ad51fc4ba1ba7074f427bb27"
+  },
+  "tencent/Hy4-flash": {
+    "bartowski/Hy4-flash-GGUF": "3a28d75e940837c2f9b9bb8d50e0da77fad87455"
+  },
+  "baidu/ERNIE-5.5-Flash-Preview": {
+    "midagedev/ERNIE-5.5-Flash-Preview-GGUF": "fa6330082b8d786502cabbdd7b95cdafa26e298b",
+    "Xylolabs/ERNIE-5.5-Flash-Preview-GGUF": "36546096ea05ef5985b3ddaf25d748be73c3e600"
+  },
+  "internlm/Sage-S2.1-Flash": {
+    "mradermacher/Sage-S2.1-Flash-GGUF": "e50df0b7ee98699c7964a302877796c6e199060a"
+  },
+  "microsoft/Aion-1.0-Instruct-2.3B": {
+    "mradermacher/Aion-1.0-Instruct-2.3B-GGUF": "a8d8ea71adc343da64157e51fc52d4c65d449810"
+  },
+  "microsoft/Phi-4-reasoning-vision-15B": {
+    "DevQuasar/microsoft.Phi-4-reasoning-vision-15B-GGUF": "bda883e41b5d6001f2f49bb87d7db93bec119a35"
+  },
+  "microsoft/Phi-4-mini-reasoning": {
+    "unsloth/Phi-4-mini-reasoning-GGUF": "6b9cfad9419cad66996ad42ebddbff9b34446479",
+    "bartowski/microsoft_Phi-4-mini-reasoning-GGUF": "519790c46093945c24bed49875702ad9126c721c",
+    "mradermacher/Phi-4-mini-reasoning-GGUF": "3f4bc2f7805ec432c174bfdbc3635139ba7f052e"
+  },
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+    "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF": "230bd63684ec5070de38c6feecec8ce2767de429",
+    "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF": "f3fb9c7ea5b4f026692ac12c81666e7692a6ed2b",
+    "DevQuasar/mistralai.NemoChonk-Nano-95B-A7B-Preview-GGUF": "21302295e1bb49bb05077b905d95b808941ce03a"
+  },
+  "mistralai/NemoChonk-Flash-422B-A24B-Preview": {
+    "mrfakename/NemoChonk-Flash-422B-A24B-Preview-GGUF": "e7dcbe7dbe008ee91c90974ef849591a2fe5d4b5",
+    "ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF": "0ae3ff0111b4c61970dbc979d863cb626a465179",
+    "DevQuasar/mistralai.NemoChonk-Flash-422B-A24B-Preview-GGUF": "c0c0c36b97dccb93fe5d187900cebacae44f24fb"
+  },
+  "mistralai/Mistral-Large-4-1T-A52B": {
+    "unsloth/Mistral-Large-4-1T-A52B-GGUF": "1eb4373d37e76f6e7b4b8efa20e1b1ca40b3b964",
+    "ggml-org/Mistral-Large-4-1T-A52B-GGUF": "7d4f13b81e55e1223b3c125a58af4c19bb1ddf6a",
+    "DevQuasar/mistralai.Mistral-Large-4-1T-A52B-GGUF": "1ce1bb4aeca5257a22c8f07f3fb2e5dfd4e90def"
+  },
+  "mistralai/Mistral-Medium-3.5-128B": {
+    "unsloth/Mistral-Medium-3.5-128B-GGUF": "c8f5b1477e1b22cd2d819157d450f001f7047298",
+    "bartowski/mistralai_Mistral-Medium-3.5-128B-GGUF": "76e46d966a4272840a2ba9303917baef0a3665cf",
+    "DevQuasar/mistralai.Mistral-Medium-3.5-128B-GGUF": "d5bace7d531b3c4b62f11ef999b50ac7f6a32aa9"
+  },
+  "mistralai/Devstral-2-123B-Instruct-2512": {
+    "unsloth/Devstral-2-123B-Instruct-2512-GGUF": "1f2bfbe35f7f9071d9b318374bf5eeffefab4459",
+    "bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF": "19239829ba3b52ef2f05c99db3cc73486fda768b",
+    "DevQuasar/mistralai.Devstral-2-123B-Instruct-2512-GGUF": "7743ec1c2962365269cd608cc98c60cd55344f9c"
+  },
+  "mistralai/Devstral-Small-2-24B-Instruct-2512": {
+    "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF": "6e458b8add42681bfd023de5eab93637694aaf82",
+    "ggml-org/Devstral-Small-2-24B-Instruct-2512-GGUF": "f7fe27c29bbd52ba0073ccbfe7beefd4de35dd6d",
+    "bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF": "027695770ae1de77c2f6fb19f8e1ba9d65fcd15d"
+  },
+  "meta-llama/Llama-4-Scout-17B-16E-Instruct": {
+    "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF": "72a6853f56a66dc13a3a4b6bdc9cf7ee4c364b47",
+    "ggml-org/Llama-4-Scout-17B-16E-Instruct-GGUF": "42675345da11ade9203a5187595da7b74d4ff2ac",
+    "mradermacher/Llama-4-Scout-17B-16E-Instruct-GGUF": "fcaa6ec646c84429c38d495dcd825c03127fad35"
+  },
+  "meta-llama/Llama-4-Maverick-17B-128E-Instruct": {
+    "unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF": "41032e5471dd6ea5b349062d978626215d6c5bba",
+    "mradermacher/Llama-4-Maverick-17B-128E-Instruct-GGUF": "40f9cea9d5e75d92fb1c1d01a7eab34a49a80fc1"
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+    "unsloth/Llama-3.2-1B-Instruct-GGUF": "b69aef112e9f895e6f98d7ae0949f72ff09aa401",
+    "bartowski/Llama-3.2-1B-Instruct-GGUF": "067b946cf014b7c697f3654f621d577a3e3afd1c"
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+    "unsloth/Llama-3.2-3B-Instruct-GGUF": "e7d0997e49c9cb00d88b4c1a6a16aa894b0bbc31",
+    "bartowski/Llama-3.2-3B-Instruct-GGUF": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8"
+  },
+  "openai/gpt-oss-safeguard-20b": {
+    "unsloth/gpt-oss-safeguard-20b-GGUF": "8663c2039e7dab29d93bdf6d1827c9ce882721da",
+    "DevQuasar/openai.gpt-oss-safeguard-20b-GGUF": "d2c25e28bf5a446f98dc6ac76e46df8ad81e2b5a",
+    "mradermacher/gpt-oss-safeguard-20b-GGUF": "648f2c2e7633f2875e2ef45fd8e65cfbe52d7b03"
+  },
+  "openai/gpt-oss-safeguard-120b": {
+    "unsloth/gpt-oss-safeguard-120b-GGUF": "9a41d614d8fe4d54ef6dd6ea8c20d95749e48e7a"
+  },
+  "google/diffusiongemma-26B-A4B-it": {
+    "unsloth/diffusiongemma-26B-A4B-it-GGUF": "f4183a2c7a354128d02545752303c4354d165bf0",
+    "DevQuasar/google.diffusiongemma-26B-A4B-it-GGUF": "286a2aae3639db2fe7a6c50401727283e97c5f49"
+  },
+  "google/medgemma-2-E4B-it": {
+    "unsloth/medgemma-2-E4B-it-GGUF": "2b6419abdd5464520b48c3e62415c9f18e5dd2c2",
+    "ggml-org/medgemma-2-E4B-it-GGUF": "4f44cb925ca052cb7152d759c0edfcfea68a6116",
+    "mradermacher/medgemma-2-E4B-it-GGUF": "24ee23d68f40d97743ef857a5afb98110b010dec"
+  },
+  "google/medgemma-2-26B-A4B-it": {
+    "unsloth/medgemma-2-26B-A4B-it-GGUF": "355d36e82e0e1758b3c956f283d9352ea75d6d15",
+    "ggml-org/medgemma-2-26B-A4B-it-GGUF": "81e8c820099d82ce84cdc907dcc9618f9749e976",
+    "mradermacher/medgemma-2-26B-A4B-it-GGUF": "421233bab1db67a1b284cf925191205d04b3a63e"
+  }
+}

@@ -3,7 +3,7 @@ import { Modal, useLocale } from "../ui";
 import type { Model, Part } from "../setup/capacity";
 import type { Estimate } from "../setup/performance";
 import { fetchModel, HubError, parseRepo, type HubModel } from "./import";
-import { commands } from "./commands";
+import { commands, manualGB } from "./commands";
 import "./hub.css";
 
 type Props = { initial: string; onModel: (m: Model) => void };
@@ -150,6 +150,33 @@ export function Launch({
 }) {
   const { t } = useLocale();
   const run = commands(estimate, parts);
+  const { model, variant, weights, quant, shortfall } = estimate;
+  const size = (Math.ceil(weights * 100) / 100).toString();
+  const gap = Math.ceil(shortfall * 10) / 10;
+  const guide = !estimate.context
+    ? t(
+        `Q${quant} at 4K per user needs ${gap} GB more memory. Choose a smaller model or change deployment before downloading.`,
+        `每人 4K 上下文时，Q${quant} 还缺 ${gap} GB 内存。下载前请换小模型或调整部署方式。`,
+      )
+    : weights >= manualGB
+      ? t(
+          `Plan for ${size} GB of weights alone. Check free disk space, all shards and device placement with the model's deployment guide before downloading.`,
+          `仅权重就有 ${size} GB。下载前请按模型部署文档核对可用磁盘空间、完整分片和设备分配。`,
+        )
+      : estimate.grade === "no"
+        ? t(
+            "Compression or speed falls below the recommended range. Try a smaller model at Q4.",
+            "压缩程度或速度未达到推荐标准。建议改用较小模型的 Q4 版本。",
+          )
+        : !variant
+          ? t(
+              "No complete GGUF file was verified. Import a public GGUF repository to check its files and sizes.",
+              "未核实完整的 GGUF 文件。可导入公开 GGUF 仓库核对文件和大小。",
+            )
+          : t(
+              `Check ${variant.format} (${size} GB) against the runtime's supported architectures and device placement. Follow the publisher's instructions for this configuration.`,
+              `请核对推理工具对 ${variant.format}（${size} GB）、模型架构和设备分配的支持，并参照发布者的部署说明。`,
+            );
   const desktop =
     estimate.users === 1 &&
     (estimate.fit === "single" || estimate.fit === "cpu");
@@ -185,28 +212,43 @@ export function Launch({
           ", then run this in a terminal (4K per user). ",
           "，然后在终端运行下方命令（每人 4K 上下文）。",
         )}
-        {run.template
-          ? t(
-              `Template: first download a compatible Q${estimate.quant} GGUF for ${estimate.model.name} and replace the file path below.`,
-              `命令模板：请先下载 ${estimate.model.name} 兼容的 Q${estimate.quant} GGUF 文件，并替换下方路径。`,
-            )
-          : t(
-              "This can download model weights from Hugging Face.",
-              "执行时可能从 Hugging Face 下载模型权重。",
-            )}
+        {t(
+          "Check the backend and device order first. Download: ",
+          "请先核对硬件后端和设备顺序。将下载：",
+        )}
+        <a
+          href={`https://huggingface.co/${variant!.repo}/blob/main/${variant!.file}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {variant!.format} · {size} GB ↗
+        </a>
+        {estimate.users > 1 &&
+          t(
+            " · Open http://127.0.0.1:8080 after startup.",
+            " · 启动后打开 http://127.0.0.1:8080。",
+          )}
       </p>
       <Command key={run.llama} text={run.llama} />
     </>
   );
   return (
     <div className="optionRow" role="region" aria-labelledby="launchTitle">
-      <b id="launchTitle">{t("Run it now", "立即运行")}</b>
+      <b id="launchTitle">
+        {run ? t("Run it now", "立即运行") : t("Deployment guide", "部署指南")}
+      </b>
       <div className="hub-launch">
-        {!run || estimate.grade === "no" ? (
+        {!run ? (
           <p>
-            {t(
-              "No recommended launch for this setup. Check memory and software support, or try a smaller model.",
-              "当前配置暂无推荐的启动方案。请检查容量和软件兼容性，或尝试更小的模型。",
+            {guide}{" "}
+            {estimate.context > 0 && (
+              <a
+                href={`https://huggingface.co/${model.repo}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("Model card", "模型说明")} ↗
+              </a>
             )}
           </p>
         ) : desktop ? (
@@ -224,10 +266,10 @@ export function Launch({
               </li>
               <li>
                 {t("In Discover, search for ", "在 Discover 中搜索 ")}
-                <b>{estimate.model.name}</b>
+                <b>{variant!.repo}</b> ({estimate.model.name})
                 {t(
-                  ` and download a compatible Q${estimate.quant} GGUF if available.`,
-                  `，如有兼容的 Q${estimate.quant} GGUF 文件，请下载。`,
+                  ` and select ${variant!.format} (${size} GB). Set context to 4K.`,
+                  `，选择 ${variant!.format}（${size} GB），并将上下文设为 4K。`,
                 )}
               </li>
               <li>

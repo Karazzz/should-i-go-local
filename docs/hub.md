@@ -6,14 +6,14 @@ Confirmation requests public JSON from `huggingface.co`: model metadata, then `c
 
 The importer supports dense causal text models with a standard attention layout and at least 4,096 tokens of context. It rejects gated models, adapters and unsupported configurations such as MoE or multimodal models. The catalog may have manually reviewed entries beyond these limits.
 
-- **File size:** within the submitted repo, prefer Q4_K_M, then Q4_K_S, Q4_K, Q4_0 or Q4_1. A split file counts only if every numbered shard has a size. Sizes use decimal GB. To use a specific conversion, import its GGUF repo directly.
+- **File sizes:** the importer groups complete GGUF variants by bit depth. It prefers Q4_K_M for four-bit weights and counts each numbered shard once. See [quantization sources](model-sources.md) for the selection rules. Sizes use decimal GB. To use a specific conversion, import its GGUF repo directly.
 - **Estimated Q4:** if no qualifying file exists, use the reported parameter count × 0.625 bytes (approximately five bits per parameter including overhead). This does not establish the availability of a conversion. Runtime buffers and KV cache consume additional memory.
 
 ## Commands
 
-**Run it now** follows **Use cases**. For compatible single-user desktop setups, install LM Studio, find a compatible GGUF in Discover and select it in Chat. Terminal commands appear below. Copying a command does not execute it. Review the source, license and support in your installed runtime before running. `-hf` and `ollama run` may download weights. Replace a template such as `./model-Q3.gguf` with a trusted local file of the matching quantization.
+**Run it now** requires a matching single GGUF file, a supported dense architecture and a viable hardware estimate. **Deployment guide** replaces commands for unknown files, unsupported architectures, insufficient memory, a No verdict, mixed GPU vendors, sharded files and downloads of 100 GB or more. The size threshold is a precaution for disk and transfer planning. Larger deployments can work with the appropriate runtime and hardware. Check the license, free space and installed backend. The browser does not verify your drivers or execute commands.
 
-[llama.cpp options](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md) use 4K tokens per user to match the estimator. Multiple users start `llama-server` on loopback with one slot per user. CPU threads use known physical cores. Verify the GPU order with `llama-cli --list-devices`; the split follows rig order, reserving 1 GB per device. Full GPU placement includes the output layer. Partial and expert offload assume roughly equal layer sizes. Adjust placement after checking actual memory use. Unknown hardware, insufficient capacity and diffusion models have no suggested command.
+[llama.cpp options](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md) use 4K tokens per user. `-hf` and `-hff` select the exact repository and filename and can download weights. Multiple users start `llama-server` on loopback with one slot per user. CPU threads use known physical cores. Verify GPU order with `llama-cli --list-devices`; the split follows rig order, reserving 1 GB per device. Full GPU placement includes the output layer. Partial offload assumes roughly equal layers. Inspect actual allocations before increasing context.
 
 For the original Qwen3 dense series, the checked Q4_K_M sources are [4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/main), [8B](https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/main), [14B](https://huggingface.co/Qwen/Qwen3-14B-GGUF/tree/main) and [32B](https://huggingface.co/Qwen/Qwen3-32B-GGUF/tree/main). Single-user Q4 alternatives use verified Ollama tags: [0.6b](https://ollama.com/library/qwen3:0.6b), [1.7b](https://ollama.com/library/qwen3:1.7b), [4b](https://ollama.com/library/qwen3:4b), [8b](https://ollama.com/library/qwen3:8b), [14b](https://ollama.com/library/qwen3:14b), [32b](https://ollama.com/library/qwen3:32b). Ollama manages context and placement independently. Remote files and tags can change.
 
@@ -27,7 +27,7 @@ For the original Qwen3 dense series, the checked Q4_K_M sources are [4B](https:/
 
 优先取当前仓库 Q4_K_M 等常用 Q4 文件的实际大小，分片需齐全，按十进制 GB 统计。没有合适文件时按参数量 × 0.625 字节估算，并标注“Q4 估算”。估算无法保证有对应量化文件。运行时还需要缓存和额外内存。
 
-**立即运行**位于**使用场景**下方。兼容的单人桌面配置可安装 LM Studio，在 Discover 下载兼容的 GGUF 文件后，在 Chat 中选择模型。终端命令直接显示在下方。复制命令不会执行或安装软件。先核验来源、许可证和运行环境；`-hf` 和 `ollama run` 可能下载权重。模板中的 `./model-Q3.gguf` 等路径需换成量化等级匹配的可信本地文件。llama.cpp 按每人 4K 词元配置，多人模式在本机回环地址启动服务；线程数取已知物理核心数。多卡按装机顺序分配，每个设备预留 1 GB。上文列出了已核对的 Qwen3 文件和 Ollama 标签；Ollama 自行管理上下文与设备。
+**立即运行**要求有匹配的单文件 GGUF、受支持的稠密模型架构和可行的硬件配置。容量不足、判定为 No、非 CPU 部署混用不同厂商的显卡、分片文件、兼容性未确认或权重达到 100 GB 时，显示**部署指南**。100 GB 是提醒核对磁盘空间和下载量的保守阈值。运行前请检查来源、许可证、设备顺序和推理后端。复制命令不会执行或安装软件。`-hf` 和 `-hff` 指定仓库及文件，执行时可能下载权重。llama.cpp 按每人 4K 词元配置，多人模式在本机回环地址启动服务；Ollama 自行管理上下文与设备。
 
 ## Node 24 / 自动化接口
 
@@ -42,6 +42,6 @@ if (repo) {
 // Offline / 离线: parseModel(repo, metadata, config)
 ```
 
-`parseRepo(input)` returns `owner/name` or `null`. `fetchModel(input, request = fetch, signal?)` returns `Promise<HubModel>`. `parseModel(input, metadata, config)` accepts `/api/models/{repo}?blobs=true` JSON and the parsed Transformers config. Both return `Model` plus `q4Source: "gguf" | "estimate"`, `ggufFile?` and `configRepo`. Only `fetchModel` resolves linked configs. `HubError.code` is `invalid`, `unsupported` or `network`.
+`parseRepo(input)` returns `owner/name` or `null`. `fetchModel(input, request = fetch, signal?)` returns `Promise<HubModel>`. `parseModel(input, metadata, config)` accepts `/api/models/{repo}?blobs=true` JSON and the parsed Transformers config. Both return `Model` plus `architecture`, `variants`, `q4Source: "gguf" | "estimate"`, `ggufFile?` and `configRepo`. Only `fetchModel` resolves linked configs. `HubError.code` is `invalid`, `unsupported` or `network`.
 
 `repoCreated` records repository creation only. For draft PRs, verify the conversion and runtime, add `release` and `year` from public weight release evidence, then run `npm test`. / `repoCreated` 只表示仓库创建日。审核草稿 PR 时请核验量化文件和运行环境，依据权重公开日期补充 `release`、`year` 和出处，再运行 `npm test`。

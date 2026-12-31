@@ -2,6 +2,16 @@
 
 Snapshot: 2026-12-30 (China time). [Catalog](../src/data/models.json): 109 checkpoints from 15 publisher accounts, including 60 released in 2026. See [release evidence and inputs for entries 71–109](model-releases.md). `release` records public weight availability to the precision supported by the evidence. Some publishers require license acceptance. Estimates cover text inference.
 
+## Quantization inventory · 2027-01-01
+
+The [offline inventory](../src/data/quantizations.json) covers all 109 checkpoints. It supersedes the historical Q4 baselines below for the calculator. Run `node scripts/quantizations.mjs` with Node 24 to reproduce the inventory from [290 pinned conversion trees](../scripts/quantization-sources.json). Only public metadata is requested. Sources were selected from the existing evidence and Hugging Face `base_model:quantized` GGUF listings, preferring publisher and established conversion repositories matching the original checkpoint. Other conversions may exist.
+
+Each of the 688 bars across the catalog represents one complete GGUF set at a nominal bit depth. `gb` sums all file bytes divided by 10⁹. Exclude auxiliary projectors, draft heads and incomplete splits. A `.partNofM` byte split requires assembly; it cannot be launched directly. Prefer Q2_K, Q3_K_M, Q4_K_M, Q5_K_M, Q6_K and Q8_0 where present; ties follow the source order. The chart lists other formats separately. Mixed formats such as MXFP4_MOE and F8M4 are grouped with 4-bit weights. Different tensors can use different precisions, so size may decrease at a higher nominal level. Files and sizes alone cannot confirm runtime support.
+
+The [DeepSeek 1214 config](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json) and both Tencent Hy4 Flash configurations specify Engram. Qwen4 35B and Qwen3.8 Flash Next specify n-gram embeddings. Total file sizes include the bundled lookup tables. Moving tables between RAM and VRAM requires runtime support. Follow the exact conversion's instructions; [Unsloth's DeepSeek table guide](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF/blob/main/engram/README.md) applies to its own files.
+
+量化清单来自 290 个固定版本的公开仓库，覆盖全部 109 个模型。每档用一组完整文件的实际字节数计算权重大小，其他格式单独列出。档位表示标称精度，混合量化可能出现较高档位文件更小的情况。完整权重已包含查找表；卸载 Engram 和卸载专家是不同的操作。
+
 ## Reproduce the inputs for entries 1–70
 
 For each `repo`, read `https://huggingface.co/{repo}` and `https://huggingface.co/{repo}/raw/main/config.json`. Use `text_config` when present. The 61 additions were checked against those official configs. The original nine entries keep their previous Q4 estimates and KV geometry; the public cards for [Llama 3.1](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), [3.3](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) and [Gemma 3](https://huggingface.co/google/gemma-3-12b-it) supply context because their raw configs are gated.

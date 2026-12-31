@@ -9,6 +9,7 @@ import {
   type Users,
 } from "../setup/performance";
 import { Recommendations } from "./Recommendations";
+import { MemoryCharts } from "./MemoryCharts";
 
 function Gauge({
   title,
@@ -66,7 +67,6 @@ export function Report({
   const usersTitle = t("Concurrent users", "并发用户");
   const missing = Math.ceil(x.shortfall * 10) / 10;
   const speed = x.rate ?? 0;
-  const k = (n: number) => `${Math.floor(n / 1024)}K`;
   const title = gradeTitles[x.grade];
   const reason = !x.context
     ? t(
@@ -168,6 +168,24 @@ export function Report({
                 {label}
               </button>
             ))}
+            {m.lookup && (
+              <div className="lookupNote">
+                <b>
+                  {m.lookup} · {t("Table placement", "查找表放置")}
+                </b>{" "}
+                {t(
+                  "Keep the table with the weights. To free VRAM, use a runtime that can place the table in system RAM and check RAM separately. Expert offload alone does not move this table. The total already includes it.",
+                  "默认随权重加载。若要节省显存，请用支持查找表卸载的推理工具将表放入系统内存，并单独核对内存余量。专家卸载不会自动迁移此表。总容量已包含这部分权重。",
+                )}{" "}
+                <a
+                  href={`https://huggingface.co/${m.repo}/blob/main/config.json`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Config", "模型配置")} ↗
+                </a>
+              </div>
+            )}
           </div>
         </div>
         <div className="optionRow" role="group" aria-label={usersTitle}>
@@ -195,38 +213,7 @@ export function Report({
         </div>
       </div>
       <div className="gauges">
-        <Gauge
-          title={t("Quantization", "量化精度")}
-          help={t(
-            "Smaller numbers save memory but may lose detail. Q4 is the starting point. Q2 or below is too aggressive for a recommendation.",
-            "数字越小越省空间，也越容易损失细节。通常从 Q4 开始，Q2 及以下不推荐。",
-          )}
-          value={"Q" + x.quant}
-          good={x.green.quant}
-          fraction={x.quant / 4}
-          note={t(
-            `≈ ${x.weights.toFixed(1)} GB of weights`,
-            `模型权重约 ${x.weights.toFixed(1)} GB`,
-          )}
-        />
-        <Gauge
-          title={
-            users === 1
-              ? t("Usable context", "可用上下文")
-              : t("Context per user", "每人可用上下文")
-          }
-          help={t(
-            "The amount of text kept in one conversation, including your prompt and the reply. We start at 4K and aim for 75% of the model limit.",
-            "一次能记住多少文字，包括你的问题和模型的回答。从 4K 起算，理想值是模型上限的 75% 以上。",
-          )}
-          value={`${k(x.context)} / ${k(m.context)}`}
-          good={x.green.context}
-          fraction={x.share}
-          note={t(
-            `${Math.floor(100 * x.share)}% of native context`,
-            `原生上下文的 ${Math.floor(100 * x.share)}%`,
-          )}
-        />
+        <MemoryCharts estimate={x} />
         <Gauge
           title={
             users === 1

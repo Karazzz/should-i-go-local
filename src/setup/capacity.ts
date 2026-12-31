@@ -4,6 +4,7 @@ import familyPhotos from "../data/family-photos.json";
 import references from "../data/techpowerup.json";
 import processors from "../data/processors.json";
 import catalog from "../data/models.json";
+import inventory from "../data/quantizations.json";
 import { convert, type Currency } from "../usage/summary.js";
 export type Part = {
   name: string;
@@ -61,6 +62,14 @@ export function category(p: Part) {
     return "Workstation";
   return "Desktop";
 }
+export type Variant = {
+  bits: number;
+  format: string;
+  gb: number;
+  repo: string;
+  file: string;
+  alternatives?: string[];
+};
 export type Model = {
   name: string;
   repo: string;
@@ -75,8 +84,19 @@ export type Model = {
   release?: string;
   hybrid?: boolean;
   diffusion?: boolean;
+  lookup?: "Engram" | "n-gram";
+  architecture?: string;
+  variants?: Variant[];
 };
-export const models = catalog as Model[];
+const variants: Record<string, Variant[]> = inventory;
+export const models = (catalog as Model[]).map((model) => {
+  const files = variants[model.repo];
+  return {
+    ...model,
+    weights: files?.find((v) => v.bits === 4)?.gb ?? model.weights,
+    variants: files,
+  };
+});
 const images: Record<string, string> = photos;
 const familyImages = new Set(familyPhotos);
 const links: Record<string, string> = references;

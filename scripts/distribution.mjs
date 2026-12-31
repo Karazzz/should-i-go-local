@@ -1,3 +1,4 @@
+import { formatContext } from "../src/setup/performance.ts";
 const valid = (id) =>
   typeof id === "string" &&
   /^[\w][\w.-]{0,95}\/[\w][\w.-]{0,95}$/.test(id) &&
@@ -67,7 +68,7 @@ export function reports(
       <g font-family="Verdana,sans-serif" font-size="12" text-anchor="middle" fill="white"><text x="57" y="16">Q4 fit · 4K ctx</text><text x="173" y="16">${count}/${gpus.length} GPUs</text></g></svg>`,
     );
     links.push(
-      `<tr><td><a href="${model.repo}/">${name}</a></td><td>${escape(model.release ?? "—")}</td><td>${model.weights} GB</td><td>${count}</td></tr>`,
+      `<tr><td><a href="${model.repo}/">${name}</a></td><td>${escape(model.release ?? "—")}</td><td>${Math.ceil(model.weights * 100) / 100} GB</td><td>${count}</td></tr>`,
     );
     pages.set(
       `reports/${model.repo}/index.html`,
@@ -80,7 +81,7 @@ export function reports(
      ["GPU", "VRAM", "Quantization", "Max context", "Est. tok/s · 4K"],
      rows.map(
        ({ g, x }) =>
-         `<tr><td>${escape(g.name)}</td><td>${g.vram} GB</td><td>Q${x.quant}</td><td>${Math.floor(x.context / 1024)}K</td><td>${x.speed?.join("–") ?? "—"}</td></tr>`,
+         `<tr><td>${escape(g.name)}</td><td>${g.vram} GB</td><td>Q${x.quant}</td><td>${formatContext(x.context)}</td><td>${x.speed?.join("–") ?? "—"}</td></tr>`,
      ),
    )}`,
       ),

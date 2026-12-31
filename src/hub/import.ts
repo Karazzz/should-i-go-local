@@ -1,4 +1,4 @@
-import type { Model } from "../setup/capacity";
+import type { Model, Variant } from "../setup/capacity";
 
 export type HubModel = Model & {
   repoCreated?: string;
@@ -69,9 +69,8 @@ function inspect(repo: string, data: unknown) {
   return { info, files };
 }
 
-const q4Types = ["Q4_K_M", "Q4_K_S", "Q4_K", "Q4_0", "Q4_1"];
 // Only portable relative paths can reach a shell argument in a launch command.
-export function q4File(path: unknown) {
+export function quantFile(path: unknown) {
   if (
     typeof path !== "string" ||
     path.length > 256 ||
@@ -80,56 +79,108 @@ export function q4File(path: unknown) {
       .some(
         (p) => !/^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/.test(p) || p.endsWith("."),
       ) ||
-    /mmproj|adapter|projector|imatrix|vision/i.test(path)
+    /mmproj|adapter|projector|imatrix|dspark|dflash|eagle\d*|draft|(?:^|[./_-])(?:vision(?!-\d+B)|mtp|engram|vocab|audio|tokenizer)(?:[./_-]|$)/i.test(
+      path,
+    )
   )
     return null;
-  return /(?:^|[./_-])(Q4_K_[MS]|Q4_K|Q4_[01])(?:-(\d{5})-of-(\d{5}))?\.gguf$/i.exec(
+  return /(?:^|[./_-])((?:UD-)?(?:[IT]?Q[1-68](?:_(?:K|NL|XXS|XS|S|M|L|XL|0|1|4|8)){0,3}|MXFP4(?:_MOE)?|F8M4))(?:\.gguf)?(?:-(\d{5})-of-(\d{5}))?\.gguf$/i.exec(
     path,
   );
 }
 
-function bestFile(files: Record<string, unknown>[]) {
+export function readVariants(
+  repo: string,
+  files: Record<string, unknown>[],
+): Variant[] {
   const sets = new Map<
     string,
-    { rank: number; count: number; sizes: Map<number, number> }
+    { format: string; count: number; sizes: Map<number, number> }
   >();
   for (const file of files) {
     const path = file.rfilename;
-    const match = q4File(path);
+    // A .partNofM set is a byte split, not a directly runnable GGUF.
+    const part =
+      typeof path === "string" ? /\.part(\d+)of(\d+)$/i.exec(path) : null;
+    const match = quantFile(part ? String(path).slice(0, part.index) : path);
     if (typeof path !== "string" || !match) continue;
     const bytes = file.size ?? record(file.lfs).size;
-    const index = Number(match[2] ?? 1),
-      count = Number(match[3] ?? 1);
+    const index = Number(part?.[1] ?? match[2] ?? 1),
+      count = Number(part?.[2] ?? match[3] ?? 1);
     if (
       typeof bytes !== "number" ||
       !Number.isSafeInteger(bytes) ||
       bytes <= 0 ||
+      !Number.isSafeInteger(count) ||
+      (part && match[2]) ||
       index < 1 ||
       index > count
     )
       continue;
-    const first = path.replace(
-      /-\d{5}-of-(\d{5})\.gguf$/i,
-      "-00001-of-$1.gguf",
-    );
+    const first = part
+      ? path.slice(0, part.index) +
+        `.part${"1".padStart(part[1].length, "0")}of${part[2]}`
+      : path.replace(/-\d{5}-of-(\d{5})\.gguf$/i, "-00001-of-$1.gguf");
     const set = sets.get(first) ?? {
-      rank: q4Types.indexOf(match[1].toUpperCase()),
+      format: match[1].toUpperCase(),
       count,
       sizes: new Map<number, number>(),
     };
     set.sizes.set(index, bytes);
     sets.set(first, set);
   }
-  const best = [...sets]
-    .filter(([, s]) => s.sizes.size === s.count)
-    .sort((a, b) => a[1].rank - b[1].rank)[0];
-  if (!best) return;
-  const bytes = [...best[1].sizes.values()].reduce((sum, n) => sum + n, 0);
-  return {
-    ggufFile: best[0],
-    weights: integer(bytes, 10e12, 1e6) / 1e9,
-    q4Source: "gguf" as const,
+  const variants: Variant[] = [];
+  for (const [file, { format, sizes, count }] of sets) {
+    if (sizes.size !== count) continue;
+    const bytes = [...sizes.values()].reduce((sum, n) => sum + n, 0);
+    if (bytes < 1e6 || bytes > 10e12) continue;
+    const bits = Number(/Q(\d)/.exec(format)?.[1] ?? 4);
+    variants.push({ repo, file, format, bits, gb: bytes / 1e9 });
+  }
+  return variants;
+}
+
+// Prefer comparable K-quants; preserve source priority for identical formats.
+const preferred = [
+  "Q2_K",
+  "Q3_K_M",
+  "Q4_K_M",
+  "Q5_K_M",
+  "Q6_K",
+  "Q8_0",
+  "Q4_K_S",
+  "Q4_K",
+  "Q4_0",
+  "Q4_1",
+];
+export function selectVariants(files: Variant[]): Variant[] {
+  const rank = (format: string) => {
+    const index = preferred.indexOf(format);
+    return index >= 0
+      ? index
+      : /^Q/.test(format)
+        ? 20
+        : /^UD-Q/.test(format)
+          ? 21
+          : 22;
   };
+  const groups = new Map<number, Variant[]>();
+  for (const file of files) {
+    const group = groups.get(file.bits) ?? [];
+    group.push(file);
+    groups.set(file.bits, group);
+  }
+  return [...groups.values()]
+    .map((group) => {
+      const [best, ...rest] = group.sort(
+        (a, b) => rank(a.format) - rank(b.format),
+      );
+      const alternatives = [...new Set(rest.map((v) => v.format))].filter(
+        (f) => f !== best.format,
+      );
+      return alternatives.length ? { ...best, alternatives } : best;
+    })
+    .sort((a, b) => a.bits - b.bits);
 }
 
 /** Parse HF /api/models/{repo}?blobs=true metadata and a Transformers config.json. */
@@ -164,18 +215,22 @@ export function parseModel(
     c.head_dim ?? integer(c.hidden_size, 131072) / heads,
     1024,
   );
-  const size = bestFile(files) ?? {
-    q4Source: "estimate" as const,
-    // Approximate five bits/parameter including scales and higher precision tensors.
-    weights:
-      (integer(
-        record(info.safetensors).total ?? record(info.gguf).total,
-        10e12,
-        1e6,
-      ) *
-        0.625) /
-      1e9,
-  };
+  const variants = selectVariants(readVariants(repo, files));
+  const q4 = variants.find((v) => v.bits === 4);
+  const size = q4
+    ? { ggufFile: q4.file, weights: q4.gb, q4Source: "gguf" as const }
+    : {
+        q4Source: "estimate" as const,
+        // Approximate five bits/parameter including scales and higher precision tensors.
+        weights:
+          (integer(
+            record(info.safetensors).total ?? record(info.gguf).total,
+            10e12,
+            1e6,
+          ) *
+            0.625) /
+          1e9,
+      };
   const date =
     typeof info.createdAt === "string" ? info.createdAt.slice(0, 10) : "";
   const repoCreated =
@@ -188,6 +243,8 @@ export function parseModel(
     repo,
     name: repo,
     configRepo: repo,
+    variants,
+    architecture: c.architectures[0],
     ...size,
     repoCreated,
     layers: integer(c.num_hidden_layers, 1024),
@@ -250,7 +307,7 @@ export async function fetchModel(
       const base = record(info.cardData).base_model;
       const id = Array.isArray(base) && base.length === 1 ? base[0] : base;
       const gguf =
-        bestFile(files) ||
+        readVariants(repo, files).length ||
         (record(info.gguf).total &&
           files.some(
             (f) =>

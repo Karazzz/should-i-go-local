@@ -45,7 +45,7 @@ describe("Hub and Launch panels", () => {
     const view = renderToStaticMarkup(
       <Launch estimate={estimate(parts, model)} parts={parts} />,
     );
-    expect(view).toContain("Run it now");
+    expect(view).not.toContain("Run it now");
     expect(view).toContain("memory");
     expect(view).not.toMatch(/<code|href=/);
   });

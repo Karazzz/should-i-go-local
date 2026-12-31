@@ -38,6 +38,41 @@ const responses = (...data: unknown[]) =>
   );
 
 describe("public HF model import", () => {
+  it("uses complete quantizations only, with one preferred file per bit depth", () => {
+    const result = parseModel(
+      repo,
+      {
+        ...info,
+        siblings: [
+          ...gguf.siblings,
+          { rfilename: "model-Q3_K_M-00001-of-00002.gguf", size: 2e9 },
+          { rfilename: "eagle3-draft-Q8_0.gguf", size: 1e9 },
+          { rfilename: "not-a-model-Q6_METADATA.gguf", size: 1e9 },
+          { rfilename: "UD-IQ2_XXS/model-UD-IQ2_XXS.gguf", size: 3e9 },
+          { rfilename: "model-Q8_0.gguf", size: 8e9 },
+        ],
+      },
+      config,
+    );
+    expect(result.variants?.map((v) => [v.bits, v.gb])).toEqual([
+      [2, 3],
+      [4, 5.027783488],
+      [5, 5.9],
+      [8, 8],
+    ]);
+  });
+  it("counts complete byte splits but never substitutes a missing part", () => {
+    const siblings = [
+      { rfilename: "model.Q4_K_M.gguf.part1of2", size: 3e9 },
+      { rfilename: "model.Q4_K_M.gguf.part2of2", size: 1e9 },
+      { rfilename: "model.Q8_0.gguf.part2of2", size: 4e9 },
+    ];
+    expect(
+      parseModel(repo, { ...info, siblings }, config).variants?.map(
+        (v) => v.gb,
+      ),
+    ).toEqual([4]);
+  });
   it("accepts only a repo ID or its canonical model page", () => {
     expect(parseRepo(repo)).toBe(repo);
     expect(parseRepo("https://huggingface.co/meta-llama/Llama-3.1_8B/")).toBe(

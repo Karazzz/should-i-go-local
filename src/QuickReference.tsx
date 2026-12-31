@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { brand, providers, publisher } from "./providers";
 import { hardware, models, type Model } from "./setup/capacity";
-import { estimate } from "./setup/performance";
+import { estimate, formatContext } from "./setup/performance";
 import { useLocale } from "./ui";
 import "./reference.css";
 
@@ -76,7 +76,7 @@ function CompatibleGPUs({ model }: { model: Model }) {
                     <span>Q{x.quant}</span>
                   </td>
                   <td data-label={t("Context", "上下文")}>
-                    {Math.floor(x.context / 1024)}K
+                    {formatContext(x.context)}
                   </td>
                   <td data-label={t("Est. tok/s · 4K", "预计 tok/s · 4K")}>
                     {x.speed?.join("–") ?? "—"}
@@ -201,7 +201,7 @@ export function QuickReference({
                 <b>{m.name}</b>
                 <span>{brand(publisher(m.repo))}</span>
                 <span>{m.release ?? "—"}</span>
-                <span>{m.weights} GB</span>
+                <span>{Math.ceil(m.weights * 100) / 100} GB</span>
                 <svg
                   aria-hidden="true"
                   width="18"

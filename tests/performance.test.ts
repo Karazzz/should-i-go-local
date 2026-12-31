@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import { estimate, grade, monthlyPower } from "../src/setup/performance";
+import {
+  estimate,
+  grade,
+  monthlyPower,
+  memoryCharts,
+  formatContext,
+} from "../src/setup/performance";
+import { models } from "../src/setup/capacity";
 import type { Part, Model } from "../src/setup/capacity";
 const model: Model = {
   name: "Sample",
@@ -32,6 +39,68 @@ const cpu: Part = {
   memorySpeed: 4800,
   channels: 2,
 };
+test("every catalog entry has measured variants and no auxiliary or duplicate bars", () => {
+  for (const m of models) {
+    const bits = m.variants?.map((v) => v.bits) ?? [];
+    expect(bits, m.repo).toContain(4);
+    expect(bits).toEqual([...new Set(bits)].sort((a, b) => a - b));
+    for (const v of m.variants!) {
+      expect(v.gb, m.repo).toBeGreaterThan(m.weights * 0.18);
+      expect(v.file).not.toMatch(/mmproj|dspark|dflash|eagle3|draft|imatrix/i);
+    }
+  }
+  const qwen = models.find((m) => m.repo === "Qwen/Qwen3-8B")!;
+  expect(qwen.variants?.map((v) => v.bits)).toEqual(
+    expect.arrayContaining([2, 3, 4, 5, 6, 8]),
+  );
+  expect(estimate([gpu], qwen).weights).toBe(5.027783488);
+});
+test("bars include one reserve, shared weights, per-user caches and effective device capacity", () => {
+  const m = {
+    ...model,
+    context: 1048576,
+    kvBytes: 122070,
+    variants: [2, 4, 8].map((bits, i) => ({
+      bits,
+      gb: [3, 5, 9][i],
+      repo: model.repo,
+      file: `test-Q${bits}_0.gguf`,
+      format: `Q${bits}_0`,
+    })),
+  };
+  const x = estimate([{ ...gpu, vram: 11 }, cpu], m, {
+    deployment: "single",
+    users: 2,
+  });
+  const bars = memoryCharts(x);
+  expect(bars.quant.map((b) => b.label)).toEqual(["Q2", "Q4", "Q8"]);
+  expect(bars.quant.map((b) => b.state)).toEqual(["fits", "fits", "tight"]);
+  expect(bars.context[0].gb).toBeCloseTo(7);
+  expect(bars.context[1].gb).toBeCloseTo(8);
+  expect(bars.context.at(-1)).toMatchObject({ label: "1M", state: "over" });
+  expect(formatContext(1048575)).toBe("1023K");
+  expect(
+    memoryCharts(estimate([gpu], { ...m, context: 40960 })).context.at(-1)
+      ?.label,
+  ).toBe("40K");
+  expect(estimate([{ ...gpu, vram: 6 }], m).quant).toBe(2);
+});
+test("includes the usable context between presets without duplicate labels near a boundary", () => {
+  const x = estimate([{ ...gpu, vram: 9 }], model);
+  expect(memoryCharts(x).context.map((b) => b.label)).toEqual([
+    "4K",
+    "8K",
+    "16K",
+    "22K",
+    "32K",
+  ]);
+  const rounded = estimate([gpu], { ...model, context: 16385 });
+  expect(memoryCharts(rounded).context.map((b) => b.label)).toEqual([
+    "4K",
+    "8K",
+    "16K",
+  ]);
+});
 test.each([
   [4, 0.75, 50, "yes"],
   [4, 0.749, 50, "maybe"],
